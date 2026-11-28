@@ -1,0 +1,933 @@
+P2 STP cost capability check, Packet Tracer 9.0.1.0858, 2026-11-24.
+Observed cost configuration and operational root selection differed. The user approved default STP costs with DIST-01 primary and DIST-02 backup on 2026-11-24. The diagnostic checkpoint with the temporary C2 cost profile is incomplete recovery material. The no spanning-tree cost attempts recorded below left the stored cost lines present. Final restoration explicitly sets both uplinks to cost 4, matching the operational GigabitEthernet default. Final configuration and operational reads are recorded in p2-prototype-switching-final.txt.
+
+p2stp-cost-reapply-ACC-02
+ACC-02 (CLI) — 18 command(s): 18 ok
+
+> enable    [ok]
+
+ACC-02#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-02(config)#interface GigabitEthernet0/1    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 20 cost 4    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 30 cost 4    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 40 cost 4    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 50 cost 4    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 999 cost 4    [ok]
+
+ACC-02(config-if)#exit    [ok]
+
+ACC-02(config)#interface GigabitEthernet0/2    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 20 cost 8    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 30 cost 8    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 40 cost 8    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 50 cost 8    [ok]
+
+ACC-02(config-if)#spanning-tree vlan 999 cost 8    [ok]
+
+ACC-02(config-if)#exit    [ok]
+
+ACC-02(config)#end    [ok]
+
+ACC-02#show spanning-tree vlan 50    [ok]
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2cost-global-read
+ACC-02 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-02#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2357 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-02
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.8580.A669
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1718.B754
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6464.30CA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+
+%LINK-5-CHANGED: Interface FastEthernet0/19, changed state to administratively down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/19, changed state to down
+
+%LINK-5-CHANGED: Interface FastEthernet0/19, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/19, changed state to up
+
+%SYS-5-CONFIG_I: Configured from console by console
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 8
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2stp-C2-profile-test
+ACC-02 (CLI) — 9 command(s): 9 ok
+
+> enable    [ok]
+
+ACC-02#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-02(config)#interface GigabitEthernet0/1    [ok]
+
+ACC-02(config-if)#spanning-tree cost 8    [ok]
+
+ACC-02(config-if)#exit    [ok]
+
+ACC-02(config)#interface GigabitEthernet0/2    [ok]
+
+ACC-02(config-if)#spanning-tree cost 4    [ok]
+
+ACC-02(config-if)#end    [ok]
+
+ACC-02#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2357 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-02
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.8580.A669
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1718.B754
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6464.30CA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 8
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2stp-C2-profile-observed
+{"devices":[{"device":"ACC-02","instances":[{"vlan":20,"is_root":false,"root_id":"4116 / 00E0.8F7E.4BBE","root_priority":4116,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32788 / 0060.5C46.CBCB","priority":32788,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2},{"vlan":30,"is_root":false,"root_id":"4126 / 00E0.8F7E.4BBE","root_priority":4126,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32798 / 0060.5C46.CBCB","priority":32798,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":40,"is_root":false,"root_id":"4136 / 00E0.8F7E.4BBE","root_priority":4136,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32808 / 0060.5C46.CBCB","priority":32808,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":50,"is_root":false,"root_id":"4146 / 00E0.8F7E.4BBE","root_priority":4146,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32818 / 0060.5C46.CBCB","priority":32818,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":999,"is_root":false,"root_id":"5095 / 00E0.8F7E.4BBE","root_priority":5095,"root_mac":"00E0.8F7E.4BBE","bridge_id":"33767 / 0060.5C46.CBCB","priority":33767,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2}]}],"root_by_vlan":{"20":["4116 / 00E0.8F7E.4BBE"],"30":["4126 / 00E0.8F7E.4BBE"],"40":["4136 / 00E0.8F7E.4BBE"],"50":["4146 / 00E0.8F7E.4BBE"],"999":["5095 / 00E0.8F7E.4BBE"]},"root_disagreements":{},"multiple_roots":{},"summary":"✅ 1 switch(es) agree on the root: VLAN 20 root 4116 / 00E0.8F7E.4BBE, VLAN 30 root 4126 / 00E0.8F7E.4BBE, VLAN 40 root 4136 / 00E0.8F7E.4BBE, VLAN 50 root 4146 / 00E0.8F7E.4BBE, VLAN 999 root 5095 / 00E0.8F7E.4BBE."}
+
+p2stp-C2-reopened-observed
+ACC-02 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-02#show spanning-tree vlan 50    [ok]
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/2            Altn BLK 4         128.26   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Fa0/19           Desg BLK 19        128.19   P2p
+
+ACC-02#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2357 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-02
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.8580.A669
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1718.B754
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6464.30CA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 8
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2stp-C1-restore
+ACC-02 (CLI) — 9 command(s): 9 ok
+
+> enable    [ok]
+
+ACC-02#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-02(config)#interface GigabitEthernet0/1    [ok]
+
+ACC-02(config-if)#spanning-tree cost 4    [ok]
+
+ACC-02(config-if)#exit    [ok]
+
+ACC-02(config)#interface GigabitEthernet0/2    [ok]
+
+ACC-02(config-if)#spanning-tree cost 8    [ok]
+
+ACC-02(config-if)#end    [ok]
+
+ACC-02#write memory    [ok]
+Building configuration...
+[OK]
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2stp-default-restored-ACC-01
+ACC-01 (CLI) — 7 command(s): 7 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-01(config)#interface range GigabitEthernet0/1 - 2    [ok]
+
+ACC-01(config-if-range)#no spanning-tree cost    [ok]
+
+ACC-01(config-if-range)#end    [ok]
+
+ACC-01#write memory    [ok]
+Building configuration...
+[OK]
+
+ACC-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2357 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-01
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1601.C464
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6491.511B
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.63EE.87C1
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+
+%SYS-5-CONFIG_I: Configured from console by console
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 8
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2stp-default-restored-ACC-02
+ACC-02 (CLI) — 7 command(s): 7 ok
+
+> enable    [ok]
+
+ACC-02#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-02(config)#interface range GigabitEthernet0/1 - 2    [ok]
+
+ACC-02(config-if-range)#no spanning-tree cost    [ok]
+
+ACC-02(config-if-range)#end    [ok]
+
+ACC-02#write memory    [ok]
+Building configuration...
+[OK]
+
+ACC-02#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2357 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-02
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.8580.A669
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+
+%SYS-5-CONFIG_I: Configured from console by console
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1718.B754
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6464.30CA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 8
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-02#  (mode: enable)

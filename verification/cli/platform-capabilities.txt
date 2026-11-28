@@ -1,0 +1,32 @@
+Read-only discovery for P1, 2026-11-24, Asia/Ho_Chi_Minh
+Sources: supported Packet Tracer MCP tools, exact output retained below.
+Catalog results describe candidate ports. No device-level IOS or service tests were run.
+No simulation checkpoint was created by these reads.
+
+pt_bridge_status
+CONNECTED over both channels:
+  • HTTP (window open) — http://127.0.0.1:54321
+  • file-bridge (Script Engine, keeps working if you close the window)
+PT client headers: {'Origin': 'pt-sm:', 'Sec-Fetch-Site': 'cross-site', 'Sec-Fetch-Mode': 'cors', 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.8.7 Chrome/130.0.0.0 Safari/537.36'}
+
+pt_query_topology
+DEVICES:0|LINKS:0
+
+
+pt_project_metadata
+{"found":true,"saved_filename":"","pt_version":"9.0.1.0858","description":"","devices":0,"links":0,"updated_description":false,"summary":"0 device(s), 0 link(s). Project NOT saved — use pt_save_project to persist it."}
+
+pt_get_device_details 3650-24PS
+{"display_name":"Cisco 3650-24PS","category":"switch","ports":[{"name":"GigabitEthernet1/0/1","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/2","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/3","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/4","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/5","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/6","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/7","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/8","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/9","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/10","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/11","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/12","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/13","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/14","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/15","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/16","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/17","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/18","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/19","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/20","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/21","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/22","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/23","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/0/24","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/1/1","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/1/2","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/1/3","speed":"GigabitEthernet"},{"name":"GigabitEthernet1/1/4","speed":"GigabitEthernet"}],"total_ports":28}
+
+pt_get_device_details 2960-24TT
+{"display_name":"Cisco 2960-24TT","category":"switch","ports":[{"name":"FastEthernet0/1","speed":"FastEthernet"},{"name":"FastEthernet0/2","speed":"FastEthernet"},{"name":"FastEthernet0/3","speed":"FastEthernet"},{"name":"FastEthernet0/4","speed":"FastEthernet"},{"name":"FastEthernet0/5","speed":"FastEthernet"},{"name":"FastEthernet0/6","speed":"FastEthernet"},{"name":"FastEthernet0/7","speed":"FastEthernet"},{"name":"FastEthernet0/8","speed":"FastEthernet"},{"name":"FastEthernet0/9","speed":"FastEthernet"},{"name":"FastEthernet0/10","speed":"FastEthernet"},{"name":"FastEthernet0/11","speed":"FastEthernet"},{"name":"FastEthernet0/12","speed":"FastEthernet"},{"name":"FastEthernet0/13","speed":"FastEthernet"},{"name":"FastEthernet0/14","speed":"FastEthernet"},{"name":"FastEthernet0/15","speed":"FastEthernet"},{"name":"FastEthernet0/16","speed":"FastEthernet"},{"name":"FastEthernet0/17","speed":"FastEthernet"},{"name":"FastEthernet0/18","speed":"FastEthernet"},{"name":"FastEthernet0/19","speed":"FastEthernet"},{"name":"FastEthernet0/20","speed":"FastEthernet"},{"name":"FastEthernet0/21","speed":"FastEthernet"},{"name":"FastEthernet0/22","speed":"FastEthernet"},{"name":"FastEthernet0/23","speed":"FastEthernet"},{"name":"FastEthernet0/24","speed":"FastEthernet"},{"name":"GigabitEthernet0/1","speed":"GigabitEthernet"},{"name":"GigabitEthernet0/2","speed":"GigabitEthernet"}],"total_ports":26}
+
+pt_get_device_details 2911
+{"display_name":"Cisco 2911","category":"router","ports":[{"name":"GigabitEthernet0/0","speed":"GigabitEthernet"},{"name":"GigabitEthernet0/1","speed":"GigabitEthernet"},{"name":"GigabitEthernet0/2","speed":"GigabitEthernet"}],"total_ports":3}
+
+pt_get_device_details PC-PT
+{"display_name":"PC","category":"pc","ports":[{"name":"FastEthernet0","speed":"FastEthernet"}],"total_ports":1}
+
+pt_get_device_details Server-PT
+{"display_name":"Server","category":"server","ports":[{"name":"FastEthernet0","speed":"FastEthernet"}],"total_ports":1}

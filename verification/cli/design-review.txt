@@ -1,0 +1,84 @@
+P1 document consistency review, 2026-11-24, Asia/Ho_Chi_Minh
+Scope: document checks only. Simulator configuration and traffic tests were not run.
+User approved the P1 package and assumptions A-01 through A-05 in this chat on 2026-11-24. Approval is recorded in PLAN.md and checklist DES-03.
+
+PASS Exactly 32 building rows
+PASS Building ordinals 01 through 32 are complete
+PASS Building identifiers are unique
+PASS Exactly 36 unique representative PCs
+PASS All PC switch/port assignments are unique
+PASS Access budgets match four buildings and four or five PCs per switch
+PASS Address table covers every representative PC exactly once
+PASS Representative PC IPv4 addresses are unique
+PASS Seven routed VLANs have named subnets and gateways
+PASS All nine routed subnets are non-overlapping
+PASS SVI gateway addresses and VLAN identifiers agree
+PASS Every PC IPv4 is usable and belongs to its access-class VLAN
+PASS The five authorized PCs agree with the explicit security policy
+PASS Five discovered model port lists are available as raw evidence
+PASS Eight Access switches each have two explicitly mapped uplinks
+PASS Inventory and parsed physical link totals are 51 devices and 60 links
+PASS No physical interface is assigned twice
+PASS Every planned physical interface exists in the discovered model catalog
+PASS Every planned device participates in a physical link
+PASS Allowed-VLAN profiles cover every Access switch
+PASS Every Access uplink carries the VLANs required by its PC groups
+PASS Management-access VLAN appears only on the four Access switches with authorized PCs
+PASS Native VLAN is common and server VLANs stay local to Core
+PASS Ordered ACL policies and intended ingress/egress bindings are specified
+PASS Checklist IDs are unique
+PASS All 36 PCs have individual building-path acceptance tests
+PASS Every building maps its PCs to the exact checklist IDs
+PASS REQ-01 through REQ-08 are traced to design and acceptance coverage
+PASS Local link from README.md resolves: references/TKM.pdf
+PASS Local link from README.md resolves: PLAN.md
+PASS Local link from README.md resolves: design/topology.md
+PASS Local link from README.md resolves: verification/cli/p1-capabilities.txt
+PASS Local link from README.md resolves: AGENTS.md
+PASS Local link from README.md resolves: PLAN.md
+PASS Local link from README.md resolves: references/TKM.pdf
+PASS Local link from README.md resolves: references/TKM.md
+PASS Local link from README.md resolves: design/topology.md
+PASS Local link from README.md resolves: design/buildings.md
+PASS Local link from README.md resolves: design/vlan-ip.md
+PASS Local link from README.md resolves: design/security.md
+PASS Local link from README.md resolves: verification/checklist.md
+PASS Local link from PLAN.md resolves: AGENTS.md
+PASS Local link from PLAN.md resolves: references/TKM.pdf
+PASS Local link from PLAN.md resolves: references/TKM.md
+PASS Local link from PLAN.md resolves: verification/cli/p1-capabilities.txt
+PASS Local link from PLAN.md resolves: design/topology.md
+PASS Local link from PLAN.md resolves: verification/cli/p1-design-review.txt
+PASS Local link from design/buildings.md resolves: ../references/TKM.pdf
+PASS Local link from design/buildings.md resolves: topology.md
+PASS Local link from design/buildings.md resolves: security.md
+PASS Local link from design/buildings.md resolves: vlan-ip.md
+PASS Local link from design/buildings.md resolves: ../verification/checklist.md
+PASS Local link from design/security.md resolves: ../references/TKM.pdf
+PASS Local link from design/security.md resolves: buildings.md
+PASS Local link from design/security.md resolves: vlan-ip.md
+PASS Local link from design/security.md resolves: topology.md
+PASS Local link from design/topology.md resolves: ../PLAN.md
+PASS Local link from design/topology.md resolves: ../references/TKM.pdf
+PASS Local link from design/topology.md resolves: buildings.md
+PASS Local link from design/topology.md resolves: vlan-ip.md
+PASS Local link from design/topology.md resolves: security.md
+PASS Local link from design/topology.md resolves: ../verification/cli/p1-capabilities.txt
+PASS Local link from design/vlan-ip.md resolves: topology.md
+PASS Local link from design/vlan-ip.md resolves: buildings.md
+PASS Local link from design/vlan-ip.md resolves: security.md
+PASS Local link from design/vlan-ip.md resolves: ../PLAN.md
+PASS Local link from verification/checklist.md resolves: ../PLAN.md
+PASS Local link from verification/checklist.md resolves: ../references/TKM.pdf
+PASS Local link from verification/checklist.md resolves: ../design/topology.md
+PASS Local link from verification/checklist.md resolves: cli/p1-design-review.txt
+PASS Local link from verification/checklist.md resolves: cli/p1-design-review.txt
+PASS Local link from verification/checklist.md resolves: ../PLAN.md#p1--requirements-analysis-and-network-design
+PASS Local link from verification/checklist.md resolves: cli/p1-capabilities.txt
+PASS Local link from verification/checklist.md resolves: cli/p1-capabilities.txt
+PASS Official PDF SHA-256 is unchanged
+PASS Assignment Markdown excerpt is unchanged
+
+76 document assertions passed.
+Pending: all prototype and operational tests from P2 onward.
+No PASS in this report establishes simulator behavior.

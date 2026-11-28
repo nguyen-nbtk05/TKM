@@ -1,0 +1,1837 @@
+P3, campus-dlu-working.pkt — VLAN learning and cluster commissioning on PT 9.0.1.0858, 2026-11-25. See p3-vtp-before.txt for the six isolated VLAN databases and p2-prototype-vtp.txt for the original four clients' learning experiment. No VLAN was created at any Access switch. The rejected manual speed setting on DIST-01 Gi1/0/5–6 is followed by the operational status readback.
+
+DIST-01 (CLI) — 20 command(s): 18 ok, 2 ERROR
+
+> enable    [ok]
+
+DIST-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+DIST-01(config)#interface GigabitEthernet1/0/5    [ok]
+
+DIST-01(config-if)#switchport mode trunk    [ok]
+
+DIST-01(config-if)#switchport trunk native vlan 999    [ok]
+
+DIST-01(config-if)#switchport trunk allowed vlan 10,20,30,40,50,999    [ok]
+
+DIST-01(config-if)#switchport nonegotiate    [ok]
+
+DIST-01(config-if)#speed 1000    [ERROR]
+                            ^
+% Invalid input detected at '^' marker.
+
+DIST-01(config-if)#no shutdown    [ok]
+
+DIST-01(config-if)#exit    [ok]
+
+DIST-01(config)#interface GigabitEthernet1/0/6    [ok]
+
+DIST-01(config-if)#switchport mode trunk    [ok]
+
+DIST-01(config-if)#switchport trunk native vlan 999    [ok]
+
+DIST-01(config-if)#switchport trunk allowed vlan 20,30,40,50,999    [ok]
+
+DIST-01(config-if)#switchport nonegotiate    [ok]
+
+DIST-01(config-if)#speed 1000    [ERROR]
+                            ^
+% Invalid input detected at '^' marker.
+
+DIST-01(config-if)#no shutdown    [ok]
+
+DIST-01(config-if)#exit    [ok]
+
+DIST-01(config)#end    [ok]
+
+DIST-01#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+Gig1/0/3    on           802.1q         trunking      999
+Gig1/0/4    on           802.1q         trunking      999
+Gig1/0/5    on           802.1q         trunking      999
+Gig1/0/6    on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    none
+Gig1/0/6    none
+
+Final prompt: DIST-01#  (mode: enable)
+DIST-01 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+DIST-01#show interfaces status    [ok]
+Port      Name               Status       Vlan       Duplex  Speed Type
+Po1                          connected    trunk      a-full  a-1000
+Gig1/0/1                     connected    trunk      a-full  1000  10/100/1000BaseTX
+Gig1/0/2                     connected    trunk      a-full  1000  10/100/1000BaseTX
+Gig1/0/3                     connected    trunk      a-full  1000  10/100/1000BaseTX
+Gig1/0/4                     connected    trunk      a-full  1000  10/100/1000BaseTX
+Gig1/0/5                     connected    trunk      a-full  a-100010/100/1000BaseTX
+Gig1/0/6                     connected    trunk      a-full  a-100010/100/1000BaseTX
+Gig1/0/7                     disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/8                     disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/9                     disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/10                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/11                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/12                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/13                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/14                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/15                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/16                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/17                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/18                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/19                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/20                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/21                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/22                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/23                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/0/24                    disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/1/1                     disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/1/2                     disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/1/3                     disabled 1          auto    auto  10/100/1000BaseTX
+Gig1/1/4                     disabled 1          auto    auto  10/100/1000BaseTX
+
+
+
+ACC-01 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-01#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-01#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/7, Fa0/8, Fa0/9
+                                                Fa0/10, Fa0/11, Fa0/12, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/19
+                                                Fa0/20, Fa0/21, Fa0/22, Fa0/23
+                                                Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    Fa0/1, Fa0/14
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-01#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,50,999
+Gig0/2      10,20,30,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,50,999
+Gig0/2      10,20,30,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,50,999
+Gig0/2      none
+
+Final prompt: ACC-01#  (mode: enable)
+ACC-01 (CLI) — 27 command(s): 27 ok
+
+> enable    [ok]
+
+ACC-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-01(config)#interface FastEthernet0/7    [ok]
+
+ACC-01(config-if)#switchport mode access    [ok]
+
+ACC-01(config-if)#switchport access vlan 30    [ok]
+
+ACC-01(config-if)#switchport port-security    [ok]
+
+ACC-01(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-01(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-01(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-01(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-01(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-01(config-if)#no shutdown    [ok]
+
+ACC-01(config-if)#exit    [ok]
+
+ACC-01(config)#interface FastEthernet0/19    [ok]
+
+ACC-01(config-if)#switchport mode access    [ok]
+
+ACC-01(config-if)#switchport access vlan 50    [ok]
+
+ACC-01(config-if)#switchport port-security    [ok]
+
+ACC-01(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-01(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-01(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-01(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-01(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-01(config-if)#no shutdown    [ok]
+
+ACC-01(config-if)#exit    [ok]
+
+ACC-01(config)#end    [ok]
+
+ACC-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    Fa0/1, Fa0/14
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-01#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/14        1          1                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-01#  (mode: enable)
+
+ACC-02 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-02#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-02#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/20, Fa0/21, Fa0/22, Fa0/23
+                                                Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-02#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-02#  (mode: enable)
+ACC-02 (CLI) — 16 command(s): 16 ok
+
+> enable    [ok]
+
+ACC-02#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-02(config)#interface FastEthernet0/13    [ok]
+
+ACC-02(config-if)#switchport mode access    [ok]
+
+ACC-02(config-if)#switchport access vlan 20    [ok]
+
+ACC-02(config-if)#switchport port-security    [ok]
+
+ACC-02(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-02(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-02(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-02(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-02(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-02(config-if)#no shutdown    [ok]
+
+ACC-02(config-if)#exit    [ok]
+
+ACC-02(config)#end    [ok]
+
+ACC-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/14, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-02#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-02#  (mode: enable)
+
+ACC-03 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-03#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-03#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-03#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-03#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-03#  (mode: enable)
+ACC-03 (CLI) — 60 command(s): 60 ok
+
+> enable    [ok]
+
+ACC-03#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-03(config)#interface FastEthernet0/1    [ok]
+
+ACC-03(config-if)#switchport mode access    [ok]
+
+ACC-03(config-if)#switchport access vlan 40    [ok]
+
+ACC-03(config-if)#switchport port-security    [ok]
+
+ACC-03(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-03(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-03(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-03(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/1 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-03(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-03(config-if)#no shutdown    [ok]
+
+ACC-03(config-if)#exit    [ok]
+
+ACC-03(config)#interface FastEthernet0/7    [ok]
+
+ACC-03(config-if)#switchport mode access    [ok]
+
+ACC-03(config-if)#switchport access vlan 30    [ok]
+
+ACC-03(config-if)#switchport port-security    [ok]
+
+ACC-03(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-03(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-03(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-03(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-03(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-03(config-if)#no shutdown    [ok]
+
+ACC-03(config-if)#exit    [ok]
+
+ACC-03(config)#interface FastEthernet0/13    [ok]
+
+ACC-03(config-if)#switchport mode access    [ok]
+
+ACC-03(config-if)#switchport access vlan 20    [ok]
+
+ACC-03(config-if)#switchport port-security    [ok]
+
+ACC-03(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-03(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-03(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-03(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-03(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-03(config-if)#no shutdown    [ok]
+
+ACC-03(config-if)#exit    [ok]
+
+ACC-03(config)#interface FastEthernet0/14    [ok]
+
+ACC-03(config-if)#switchport mode access    [ok]
+
+ACC-03(config-if)#switchport access vlan 10    [ok]
+
+ACC-03(config-if)#switchport port-security    [ok]
+
+ACC-03(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-03(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-03(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-03(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/14 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-03(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-03(config-if)#no shutdown    [ok]
+
+ACC-03(config-if)#exit    [ok]
+
+ACC-03(config)#interface FastEthernet0/19    [ok]
+
+ACC-03(config-if)#switchport mode access    [ok]
+
+ACC-03(config-if)#switchport access vlan 50    [ok]
+
+ACC-03(config-if)#switchport port-security    [ok]
+
+ACC-03(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-03(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-03(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-03(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-03(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-03(config-if)#no shutdown    [ok]
+
+ACC-03(config-if)#exit    [ok]
+
+ACC-03(config)#end    [ok]
+
+ACC-03#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    Fa0/14
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-03#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          0                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/14        1          0                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-03#  (mode: enable)
+
+ACC-04 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-04#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-04#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-04#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-04#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-04#  (mode: enable)
+ACC-04 (CLI) — 49 command(s): 49 ok
+
+> enable    [ok]
+
+ACC-04#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-04(config)#interface FastEthernet0/1    [ok]
+
+ACC-04(config-if)#switchport mode access    [ok]
+
+ACC-04(config-if)#switchport access vlan 40    [ok]
+
+ACC-04(config-if)#switchport port-security    [ok]
+
+ACC-04(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-04(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-04(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-04(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/1 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-04(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-04(config-if)#no shutdown    [ok]
+
+ACC-04(config-if)#exit    [ok]
+
+ACC-04(config)#interface FastEthernet0/7    [ok]
+
+ACC-04(config-if)#switchport mode access    [ok]
+
+ACC-04(config-if)#switchport access vlan 30    [ok]
+
+ACC-04(config-if)#switchport port-security    [ok]
+
+ACC-04(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-04(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-04(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-04(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-04(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-04(config-if)#no shutdown    [ok]
+
+ACC-04(config-if)#exit    [ok]
+
+ACC-04(config)#interface FastEthernet0/13    [ok]
+
+ACC-04(config-if)#switchport mode access    [ok]
+
+ACC-04(config-if)#switchport access vlan 20    [ok]
+
+ACC-04(config-if)#switchport port-security    [ok]
+
+ACC-04(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-04(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-04(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-04(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-04(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-04(config-if)#no shutdown    [ok]
+
+ACC-04(config-if)#exit    [ok]
+
+ACC-04(config)#interface FastEthernet0/19    [ok]
+
+ACC-04(config-if)#switchport mode access    [ok]
+
+ACC-04(config-if)#switchport access vlan 50    [ok]
+
+ACC-04(config-if)#switchport port-security    [ok]
+
+ACC-04(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-04(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-04(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-04(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-04(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-04(config-if)#no shutdown    [ok]
+
+ACC-04(config-if)#exit    [ok]
+
+ACC-04(config)#end    [ok]
+
+ACC-04#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/14, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-04#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          0                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-04#  (mode: enable)
+
+ACC-05 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-05#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-05#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-05#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-05#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-05#  (mode: enable)
+ACC-05 (CLI) — 60 command(s): 60 ok
+
+> enable    [ok]
+
+ACC-05#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-05(config)#interface FastEthernet0/1    [ok]
+
+ACC-05(config-if)#switchport mode access    [ok]
+
+ACC-05(config-if)#switchport access vlan 40    [ok]
+
+ACC-05(config-if)#switchport port-security    [ok]
+
+ACC-05(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-05(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-05(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-05(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/1 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-05(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-05(config-if)#no shutdown    [ok]
+
+ACC-05(config-if)#exit    [ok]
+
+ACC-05(config)#interface FastEthernet0/7    [ok]
+
+ACC-05(config-if)#switchport mode access    [ok]
+
+ACC-05(config-if)#switchport access vlan 30    [ok]
+
+ACC-05(config-if)#switchport port-security    [ok]
+
+ACC-05(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-05(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-05(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-05(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-05(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-05(config-if)#no shutdown    [ok]
+
+ACC-05(config-if)#exit    [ok]
+
+ACC-05(config)#interface FastEthernet0/13    [ok]
+
+ACC-05(config-if)#switchport mode access    [ok]
+
+ACC-05(config-if)#switchport access vlan 20    [ok]
+
+ACC-05(config-if)#switchport port-security    [ok]
+
+ACC-05(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-05(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-05(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-05(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-05(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-05(config-if)#no shutdown    [ok]
+
+ACC-05(config-if)#exit    [ok]
+
+ACC-05(config)#interface FastEthernet0/14    [ok]
+
+ACC-05(config-if)#switchport mode access    [ok]
+
+ACC-05(config-if)#switchport access vlan 10    [ok]
+
+ACC-05(config-if)#switchport port-security    [ok]
+
+ACC-05(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-05(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-05(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-05(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/14 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-05(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-05(config-if)#no shutdown    [ok]
+
+ACC-05(config-if)#exit    [ok]
+
+ACC-05(config)#interface FastEthernet0/19    [ok]
+
+ACC-05(config-if)#switchport mode access    [ok]
+
+ACC-05(config-if)#switchport access vlan 50    [ok]
+
+ACC-05(config-if)#switchport port-security    [ok]
+
+ACC-05(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-05(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-05(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-05(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-05(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-05(config-if)#no shutdown    [ok]
+
+ACC-05(config-if)#exit    [ok]
+
+ACC-05(config)#end    [ok]
+
+ACC-05#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    Fa0/14
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-05#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          0                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/14        1          0                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-05#  (mode: enable)
+
+ACC-06 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-06#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-06#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-06#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-06#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-06#  (mode: enable)
+ACC-06 (CLI) — 49 command(s): 49 ok
+
+> enable    [ok]
+
+ACC-06#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-06(config)#interface FastEthernet0/1    [ok]
+
+ACC-06(config-if)#switchport mode access    [ok]
+
+ACC-06(config-if)#switchport access vlan 40    [ok]
+
+ACC-06(config-if)#switchport port-security    [ok]
+
+ACC-06(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-06(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-06(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-06(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/1 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-06(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-06(config-if)#no shutdown    [ok]
+
+ACC-06(config-if)#exit    [ok]
+
+ACC-06(config)#interface FastEthernet0/7    [ok]
+
+ACC-06(config-if)#switchport mode access    [ok]
+
+ACC-06(config-if)#switchport access vlan 30    [ok]
+
+ACC-06(config-if)#switchport port-security    [ok]
+
+ACC-06(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-06(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-06(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-06(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-06(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-06(config-if)#no shutdown    [ok]
+
+ACC-06(config-if)#exit    [ok]
+
+ACC-06(config)#interface FastEthernet0/13    [ok]
+
+ACC-06(config-if)#switchport mode access    [ok]
+
+ACC-06(config-if)#switchport access vlan 20    [ok]
+
+ACC-06(config-if)#switchport port-security    [ok]
+
+ACC-06(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-06(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-06(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-06(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-06(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-06(config-if)#no shutdown    [ok]
+
+ACC-06(config-if)#exit    [ok]
+
+ACC-06(config)#interface FastEthernet0/19    [ok]
+
+ACC-06(config-if)#switchport mode access    [ok]
+
+ACC-06(config-if)#switchport access vlan 50    [ok]
+
+ACC-06(config-if)#switchport port-security    [ok]
+
+ACC-06(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-06(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-06(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-06(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-06(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-06(config-if)#no shutdown    [ok]
+
+ACC-06(config-if)#exit    [ok]
+
+ACC-06(config)#end    [ok]
+
+ACC-06#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/14, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-06#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          0                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-06#  (mode: enable)
+
+ACC-07 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-07#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-07#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-07#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-07#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-07#  (mode: enable)
+ACC-07 (CLI) — 60 command(s): 60 ok
+
+> enable    [ok]
+
+ACC-07#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-07(config)#interface FastEthernet0/1    [ok]
+
+ACC-07(config-if)#switchport mode access    [ok]
+
+ACC-07(config-if)#switchport access vlan 40    [ok]
+
+ACC-07(config-if)#switchport port-security    [ok]
+
+ACC-07(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-07(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-07(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-07(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/1 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-07(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-07(config-if)#no shutdown    [ok]
+
+ACC-07(config-if)#exit    [ok]
+
+ACC-07(config)#interface FastEthernet0/7    [ok]
+
+ACC-07(config-if)#switchport mode access    [ok]
+
+ACC-07(config-if)#switchport access vlan 30    [ok]
+
+ACC-07(config-if)#switchport port-security    [ok]
+
+ACC-07(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-07(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-07(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-07(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-07(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-07(config-if)#no shutdown    [ok]
+
+ACC-07(config-if)#exit    [ok]
+
+ACC-07(config)#interface FastEthernet0/13    [ok]
+
+ACC-07(config-if)#switchport mode access    [ok]
+
+ACC-07(config-if)#switchport access vlan 20    [ok]
+
+ACC-07(config-if)#switchport port-security    [ok]
+
+ACC-07(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-07(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-07(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-07(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-07(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-07(config-if)#no shutdown    [ok]
+
+ACC-07(config-if)#exit    [ok]
+
+ACC-07(config)#interface FastEthernet0/14    [ok]
+
+ACC-07(config-if)#switchport mode access    [ok]
+
+ACC-07(config-if)#switchport access vlan 10    [ok]
+
+ACC-07(config-if)#switchport port-security    [ok]
+
+ACC-07(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-07(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-07(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-07(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/14 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-07(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-07(config-if)#no shutdown    [ok]
+
+ACC-07(config-if)#exit    [ok]
+
+ACC-07(config)#interface FastEthernet0/19    [ok]
+
+ACC-07(config-if)#switchport mode access    [ok]
+
+ACC-07(config-if)#switchport access vlan 50    [ok]
+
+ACC-07(config-if)#switchport port-security    [ok]
+
+ACC-07(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-07(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-07(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-07(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-07(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-07(config-if)#no shutdown    [ok]
+
+ACC-07(config-if)#exit    [ok]
+
+ACC-07(config)#end    [ok]
+
+ACC-07#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    Fa0/14
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-07#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          0                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/14        1          0                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-07#  (mode: enable)
+
+ACC-08 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-08#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-08#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-08#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-08#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      none
+
+Final prompt: ACC-08#  (mode: enable)
+ACC-08 (CLI) — 49 command(s): 49 ok
+
+> enable    [ok]
+
+ACC-08#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-08(config)#interface FastEthernet0/1    [ok]
+
+ACC-08(config-if)#switchport mode access    [ok]
+
+ACC-08(config-if)#switchport access vlan 40    [ok]
+
+ACC-08(config-if)#switchport port-security    [ok]
+
+ACC-08(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-08(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-08(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-08(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/1 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-08(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-08(config-if)#no shutdown    [ok]
+
+ACC-08(config-if)#exit    [ok]
+
+ACC-08(config)#interface FastEthernet0/7    [ok]
+
+ACC-08(config-if)#switchport mode access    [ok]
+
+ACC-08(config-if)#switchport access vlan 30    [ok]
+
+ACC-08(config-if)#switchport port-security    [ok]
+
+ACC-08(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-08(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-08(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-08(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/7 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-08(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-08(config-if)#no shutdown    [ok]
+
+ACC-08(config-if)#exit    [ok]
+
+ACC-08(config)#interface FastEthernet0/13    [ok]
+
+ACC-08(config-if)#switchport mode access    [ok]
+
+ACC-08(config-if)#switchport access vlan 20    [ok]
+
+ACC-08(config-if)#switchport port-security    [ok]
+
+ACC-08(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-08(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-08(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-08(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/13 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-08(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-08(config-if)#no shutdown    [ok]
+
+ACC-08(config-if)#exit    [ok]
+
+ACC-08(config)#interface FastEthernet0/19    [ok]
+
+ACC-08(config-if)#switchport mode access    [ok]
+
+ACC-08(config-if)#switchport access vlan 50    [ok]
+
+ACC-08(config-if)#switchport port-security    [ok]
+
+ACC-08(config-if)#switchport port-security maximum 1    [ok]
+
+ACC-08(config-if)#switchport port-security violation shutdown    [ok]
+
+ACC-08(config-if)#switchport port-security mac-address sticky    [ok]
+
+ACC-08(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on FastEthernet0/19 but will only
+have effect when the interface is in a non-trunking mode.
+
+ACC-08(config-if)#spanning-tree bpduguard enable    [ok]
+
+ACC-08(config-if)#no shutdown    [ok]
+
+ACC-08(config-if)#exit    [ok]
+
+ACC-08(config)#end    [ok]
+
+ACC-08#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/14, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-08#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          0                 0         Shutdown
+        Fa0/7        1          0                 0         Shutdown
+       Fa0/13        1          0                 0         Shutdown
+       Fa0/19        1          0                 0         Shutdown
+----------------------------------------------------------------------
+
+Final prompt: ACC-08#  (mode: enable)
+
+Local ICMP tests at commissioning
+PC-B07-GV (Command Prompt) — 1 command(s): 1 ok
+
+> ping -n 2 10.24.20.103    [ok]
+Pinging 10.24.20.103 with 32 bytes of data:
+
+Reply from 10.24.20.103: bytes=32 time<1ms TTL=128
+Reply from 10.24.20.103: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.24.20.103:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+Final prompt: C:\>  (mode: user)
+PC-B23-GV (Command Prompt) — 1 command(s): 1 TIMEOUT
+
+> ping -n 2 10.24.20.119    [TIMEOUT]
+Pinging 10.24.20.119 with 32 bytes of data:
+
+Reply from 10.24.20.119: bytes=32 time=25ms TTL=128
+
+Ping statistics for 10.24.20.119:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 25ms, Maximum = 25ms, Average = 25ms
+
+Control-C
+^C
+  ↳ aborted after 45s without the prompt coming back
+
+Final prompt: C:\>  (mode: user)

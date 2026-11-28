@@ -1,0 +1,156 @@
+P5 | PERSIST-01 | 2026-11-25 | Cisco Packet Tracer 9.0.1.0858
+
+The submission candidate is the exact data previously saved by Packet Tracer in campus-services.pkt. Recovery and fault verification were performed on a byte-identical isolated copy.
+
+Opened exact repository path /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt
+
+SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57 (248342 bytes)
+
+Project opened: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+
+{"found":true,"saved_filename":"/home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt."}
+
+{"applied":[],"failed":[],"auto_cabling":true,"external_network_access":false,"show_port_labels":false,"show_link_lights":true,"show_device_labels":true,"using_metric":true,"language":"default.ptl","config_path":"./","changed":0,"summary":"Read only. Default configuration."}
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":12,"sim_time":30023,"summary":"Simulation mode. 12 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":12,"frames_after":320,"sim_time":33619,"current_index":319,"action":"forward","steps":100,"summary":"forward x100 — 320 frame(s) in the event list (before 12)."}
+
+{"simulation_mode":true,"frames_before":320,"frames_after":666,"sim_time":36607,"current_index":665,"action":"forward","steps":100,"summary":"forward x100 — 666 frame(s) in the event list (before 320)."}
+
+{"simulation_mode":true,"frames_before":666,"frames_after":898,"sim_time":40040,"current_index":886,"action":"forward","steps":100,"summary":"forward x100 — 898 frame(s) in the event list (before 666)."}
+
+{"simulation_mode":true,"frames_before":898,"frames_after":1157,"sim_time":43746,"current_index":1156,"action":"forward","steps":100,"summary":"forward x100 — 1157 frame(s) in the event list (before 898)."}
+
+{"simulation_mode":true,"frames_before":1157,"frames_after":1435,"sim_time":46743,"current_index":1434,"action":"forward","steps":100,"summary":"forward x100 — 1435 frame(s) in the event list (before 1157)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":46743,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+Reopen after the paused session, 2026-11-25
+
+The other saved data was preserved as campus-p5-paused.pkt. Its topology, twelve running configurations and three server settings were compared in p5-resume.txt. The submission path now matches the original recovery-tested data byte for byte.
+
+Final verification SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+
+The file mode is temporarily read-only while testing, to protect the measured bytes.
+
+Project opened: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+
+{"found":true,"saved_filename":"/home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt."}
+
+{"applied":[],"failed":[],"auto_cabling":true,"external_network_access":false,"show_port_labels":false,"show_link_lights":true,"show_device_labels":true,"using_metric":true,"language":"default.ptl","config_path":"./","changed":0,"summary":"Read only. Default configuration."}
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":12,"sim_time":28031,"summary":"Simulation mode. 12 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":12,"frames_after":277,"sim_time":32029,"current_index":269,"action":"forward","steps":100,"summary":"forward x100 — 277 frame(s) in the event list (before 12)."}
+
+{"simulation_mode":true,"frames_before":277,"frames_after":572,"sim_time":35476,"current_index":571,"action":"forward","steps":100,"summary":"forward x100 — 572 frame(s) in the event list (before 277)."}
+
+{"simulation_mode":true,"frames_before":572,"frames_after":920,"sim_time":38051,"current_index":919,"action":"forward","steps":100,"summary":"forward x100 — 920 frame(s) in the event list (before 572)."}
+
+{"simulation_mode":true,"frames_before":920,"frames_after":1119,"sim_time":41853,"current_index":1118,"action":"forward","steps":100,"summary":"forward x100 — 1119 frame(s) in the event list (before 920)."}
+
+{"simulation_mode":true,"frames_before":1119,"frames_after":1426,"sim_time":44783,"current_index":1425,"action":"forward","steps":100,"summary":"forward x100 — 1426 frame(s) in the event list (before 1119)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":44783,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+DEVICES:52|LINKS:60
+
+The logical canvas image and both website screenshots are from Cisco Packet Tracer. The two web images are window captures of PC-A1-AUTH Desktop Web Browser after navigating to the respective simulated URLs. The visible addresses and both exact Vietnamese page messages were checked. External Network Access was disabled in the tested project.
+
+Final readback of the exact repository submission path
+
+Final checks covered the 32-building inventory, VLAN and switching state, 36 PC gateway/DNS/HTTP paths, five management permits, 31 PC denials and two ancillary ingress denials.
+
+The temporary fault copy was created from data byte identical to the accepted file. The normal configurations and links were restored after the tests.
+
+{"found":true,"saved_filename":"/home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt."}
+
+DEVICES:52|LINKS:60
+
+CORE-01 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+CORE-01#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P) 
+2      Po2(SU)           LACP   Gig1/0/3(P) Gig1/0/4(P)
+
+CORE-01#show ip route    [ok]
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.24.254.2 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 16 subnets, 3 masks
+C       10.24.10.0/24 is directly connected, Vlan10
+L       10.24.10.1/32 is directly connected, Vlan10
+C       10.24.20.0/24 is directly connected, Vlan20
+L       10.24.20.1/32 is directly connected, Vlan20
+C       10.24.30.0/24 is directly connected, Vlan30
+L       10.24.30.1/32 is directly connected, Vlan30
+C       10.24.40.0/24 is directly connected, Vlan40
+L       10.24.40.1/32 is directly connected, Vlan40
+C       10.24.50.0/24 is directly connected, Vlan50
+L       10.24.50.1/32 is directly connected, Vlan50
+C       10.24.60.0/24 is directly connected, Vlan60
+L       10.24.60.1/32 is directly connected, Vlan60
+C       10.24.70.0/24 is directly connected, Vlan70
+L       10.24.70.1/32 is directly connected, Vlan70
+C       10.24.254.0/30 is directly connected, GigabitEthernet1/0/23
+L       10.24.254.1/32 is directly connected, GigabitEthernet1/0/23
+S*   0.0.0.0/0 [1/0] via 10.24.254.2
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (403 match(es))
+    20 permit ip any any (316 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (6 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www (10 match(es))
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+Project opened: /tmp/tkm-p5-working-2ho_wi4y/campus-dlu-working.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+
+{"found":true,"saved_filename":"/tmp/tkm-p5-working-2ho_wi4y/campus-dlu-working.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /tmp/tkm-p5-working-2ho_wi4y/campus-dlu-working.pkt."}
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+Packet Tracer now displays an independent byte-identical working copy. The repository artifact has its original permissions.
+
+Accepted SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57 packet-tracer/campus-dlu.pkt 0o644

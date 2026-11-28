@@ -1,0 +1,432 @@
+P3 — VTP before commissioning on campus-dlu-working.pkt, derived from campus-backbone.pkt (143a55f5c9bd466e9af0a63a97f6d2f4bc6c420c62f19cd3656e2b07b788672f). Packet Tracer 9.0.1.0858, 2026-11-25.
+
+CORE-01
+CORE-01 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+CORE-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.6402.BB00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+Local updater ID is 10.24.10.1 on interface Vl10 (lowest numbered VLAN interface found)
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Server
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 13
+Configuration Revision            : 111
+MD5 digest                        : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+                                    0x0B 0xF9 0xAE 0xAD 0x6E 0x12 0x25 0x40
+
+CORE-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/24, Gig1/1/1, Gig1/1/2, Gig1/1/3
+                                                Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    Gig1/0/22
+70   MAY_CHU_QUAN_TRI                 active    Gig1/0/21
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+DIST-01
+DIST-01 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0002.1733.CD00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 13
+Configuration Revision            : 111
+MD5 digest                        : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+                                    0x0B 0xF9 0xAE 0xAD 0x6E 0x12 0x25 0x40
+
+DIST-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+DIST-02
+DIST-02 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-02#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.C747.A500
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 13
+Configuration Revision            : 111
+MD5 digest                        : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+                                    0x0B 0xF9 0xAE 0xAD 0x6E 0x12 0x25 0x40
+
+DIST-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-01
+ACC-01 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-01#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/7, Fa0/8, Fa0/9
+                                                Fa0/10, Fa0/11, Fa0/12, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/19
+                                                Fa0/20, Fa0/21, Fa0/22, Fa0/23
+                                                Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    Fa0/1, Fa0/14
+20   GIANG_VIEN                       active    Fa0/13
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-02
+ACC-02 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-02#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 111
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x8A 0x07 0x7A 0x58 0x54 0x53 0xDF 0xA7 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:17:21
+
+ACC-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/2, Fa0/3, Fa0/4, Fa0/5
+                                                Fa0/6, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/20, Fa0/21, Fa0/22, Fa0/23
+                                                Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    Fa0/7
+40   PHONG_MAY                        active    Fa0/1
+50   GIAM_SAT                         active    Fa0/19
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-03
+ACC-03 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-03#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+ACC-03#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-04
+ACC-04 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-04#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+ACC-04#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-05
+ACC-05 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-05#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+ACC-05#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-06
+ACC-06 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-06#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+ACC-06#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-07
+ACC-07 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-07#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+ACC-07#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+ACC-08
+ACC-08 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-08#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+ACC-08#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active

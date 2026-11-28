@@ -1,0 +1,1689 @@
+P5 | RES-01 | Po2 surviving member packet trace | 2026-11-25 | Cisco Packet Tracer 9.0.1.0858
+
+Isolated copy of campus-services.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57. User approved the temporary Po2 path for VLANs 10 and 20.
+
+The first run confirmed HTTP and the LACP member states. The CORE-01 MAC table output did not show the two PC entries. This repeated one-member test records the actual receive port for source-specific ICMP packets. HTTP and its ACL counters are recorded separately in p5-res-01-po2-forwarding.txt.
+
+{"path":true,"oneMember":true,"traces":[{"source":"PC-B19-VPK","allow":true,"matched":true,"receivePort":"GigabitEthernet1/0/4","status":"sent"},{"source":"PC-B19-GV","allow":false,"matched":true,"receivePort":"GigabitEthernet1/0/4","status":"dropped"}],"restored":true,"normalServices":true,"httpDuringOriginal":true,"pass":true}
+
+
+
+DIST-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+DIST-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 3180 bytes
+!
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname DIST-01
+!
+!
+no profinet
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,999 priority 8192
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface GigabitEthernet1/0/5
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/6
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/7
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/8
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/9
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/10
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ shutdown
+!
+interface GigabitEthernet1/0/22
+ shutdown
+!
+interface GigabitEthernet1/0/23
+ shutdown
+!
+interface GigabitEthernet1/0/24
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+Final prompt: DIST-01#  (mode: enable)
+
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 4532 bytes
+!
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname CORE-01
+!
+!
+no profinet
+!
+!
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,999 priority 4096
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/5
+ shutdown
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/7
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/22
+ switchport access vlan 60
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/23
+ no switchport
+ ip address 10.24.254.1 255.255.255.252
+ ip access-group CAMPUS-UNAUTH-IN in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/24
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 00e0.8f7e.4b01
+ ip address 10.24.10.1 255.255.255.0
+!
+interface Vlan20
+ mac-address 00e0.8f7e.4b02
+ ip address 10.24.20.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan30
+ mac-address 00e0.8f7e.4b03
+ ip address 10.24.30.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan40
+ mac-address 00e0.8f7e.4b04
+ ip address 10.24.40.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan50
+ mac-address 00e0.8f7e.4b05
+ ip address 10.24.50.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan60
+ mac-address 00e0.8f7e.4b06
+ ip address 10.24.60.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan70
+ mac-address 00e0.8f7e.4b07
+ ip address 10.24.70.1 255.255.255.0
+ ip access-group MGMT-SERVER-OUT out
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.24.254.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended CAMPUS-UNAUTH-IN
+ deny ip any 10.24.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended MGMT-SERVER-OUT
+ permit tcp host 10.24.10.101 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+ permit icmp host 10.24.10.101 host 10.24.70.10 echo
+ permit icmp host 10.24.10.203 host 10.24.70.10 echo
+ permit icmp host 10.24.10.211 host 10.24.70.10 echo
+ permit icmp host 10.24.10.219 host 10.24.70.10 echo
+ permit icmp host 10.24.10.227 host 10.24.70.10 echo
+ deny ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+Final prompt: CORE-01#  (mode: enable)
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+DIST-01 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+DIST-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+DIST-01(config)#spanning-tree vlan 10,20 priority 16384    [ok]
+
+DIST-01(config)#end    [ok]
+
+Final prompt: DIST-01#  (mode: enable)
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":6,"sim_time":2070425,"summary":"Simulation mode. 6 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":6,"frames_after":356,"sim_time":2072922,"current_index":355,"action":"forward","steps":100,"summary":"forward x100 — 356 frame(s) in the event list (before 6)."}
+
+{"simulation_mode":true,"frames_before":356,"frames_after":619,"sim_time":2076776,"current_index":617,"action":"forward","steps":100,"summary":"forward x100 — 619 frame(s) in the event list (before 356)."}
+
+{"simulation_mode":true,"frames_before":619,"frames_after":856,"sim_time":2079936,"current_index":855,"action":"forward","steps":100,"summary":"forward x100 — 856 frame(s) in the event list (before 619)."}
+
+{"simulation_mode":true,"frames_before":856,"frames_after":1110,"sim_time":2083075,"current_index":1109,"action":"forward","steps":100,"summary":"forward x100 — 1110 frame(s) in the event list (before 856)."}
+
+{"simulation_mode":true,"frames_before":1110,"frames_after":1406,"sim_time":2086755,"current_index":1397,"action":"forward","steps":100,"summary":"forward x100 — 1406 frame(s) in the event list (before 1110)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2086755,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Altn BLK 4         128.25   P2p
+Gi0/2            Root FWD 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Altn BLK 4         128.25   P2p
+Gi0/2            Root FWD 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+CORE-01 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+CORE-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+CORE-01(config)#interface GigabitEthernet1/0/3    [ok]
+
+CORE-01(config-if)#shutdown    [ok]
+
+CORE-01(config-if)#end    [ok]
+
+Final prompt: CORE-01#  (mode: enable)
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":6,"sim_time":2117067,"summary":"Simulation mode. 6 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":6,"frames_after":349,"sim_time":2120756,"current_index":341,"action":"forward","steps":100,"summary":"forward x100 — 349 frame(s) in the event list (before 6)."}
+
+{"simulation_mode":true,"frames_before":349,"frames_after":590,"sim_time":2124007,"current_index":589,"action":"forward","steps":100,"summary":"forward x100 — 590 frame(s) in the event list (before 349)."}
+
+{"simulation_mode":true,"frames_before":590,"frames_after":840,"sim_time":2127083,"current_index":839,"action":"forward","steps":100,"summary":"forward x100 — 840 frame(s) in the event list (before 590)."}
+
+{"simulation_mode":true,"frames_before":840,"frames_after":1097,"sim_time":2131025,"current_index":1095,"action":"forward","steps":100,"summary":"forward x100 — 1097 frame(s) in the event list (before 840)."}
+
+{"simulation_mode":true,"frames_before":1097,"frames_after":1357,"sim_time":2134700,"current_index":1356,"action":"forward","steps":100,"summary":"forward x100 — 1357 frame(s) in the event list (before 1097)."}
+
+{"simulation_mode":true,"frames_before":1357,"frames_after":1623,"sim_time":2138059,"current_index":1622,"action":"forward","steps":100,"summary":"forward x100 — 1623 frame(s) in the event list (before 1357)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2138059,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Altn BLK 4         128.25   P2p
+Gi0/2            Root FWD 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Altn BLK 4         128.25   P2p
+Gi0/2            Root FWD 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P) 
+2      Po2(SU)           LACP   Gig1/0/3(D) Gig1/0/4(P)
+
+Final prompt: CORE-01#  (mode: enable)
+
+DIST-02 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+DIST-02#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Gig1/0/1(D) Gig1/0/2(P)
+
+Final prompt: DIST-02#  (mode: enable)
+
+{"before":false,"after":true,"frames":6,"sim_time":2183244,"summary":"Simulation mode. 6 frame(s) in the event list."}
+
+{"source":"PC-B19-VPK","destination":"SRV-MGMT","summary":"PC-B19-VPK → SRV-MGMT: 30 frame(s) read, none failed. 1 dropped as normal operation (flooded frames, STP BPDUs, multicast at hosts).","simTime":2186896}
+
+{"simulation_mode":true,"frames_before":379,"frames_after":635,"sim_time":2190260,"current_index":634,"action":"forward","steps":100,"summary":"forward x100 — 635 frame(s) in the event list (before 379)."}
+
+{"summary":"⚠ 6 frame(s) did not reach their destination. The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped.; The port GigabitEthernet1/0/3's line protocol is not up. The device drops the frame.; The port GigabitEthernet1/0/3's line protocol is not up. The device drops the frame."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2190260,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+Source-specific CORE-01 ICMP PC-B19-VPK
+
+{
+  "source": "PC-B19-VPK",
+  "destination": "SRV-MGMT",
+  "device": "CORE-01",
+  "from": "DIST-02",
+  "inPort": "GigabitEthernet1/0/4",
+  "outPort": "GigabitEthernet1/0/21",
+  "status": "sent",
+  "decisions": [
+    {
+      "layer": 1,
+      "inbound": true,
+      "description": "GigabitEthernet1/0/4 receives the frame."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame is neither LACP or a PAgP type."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "Receiving on the port channel GigabitEthernet1/0/4."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame source MAC address does not exist in the MAC table of Multilayer Switch. Multilayer Switch adds a new MAC entry to its table."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame destination MAC address matches the MAC address of the active VLAN interface."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The device decapsulates the PDU from the Ethernet frame."
+    },
+    {
+      "layer": 3,
+      "inbound": true,
+      "description": "The device looks up the destination IP address in the routing table."
+    },
+    {
+      "layer": 3,
+      "inbound": false,
+      "description": "The routing table finds a routing entry to the destination IP address."
+    },
+    {
+      "layer": 3,
+      "inbound": false,
+      "description": "The destination network is directly connected. The device sets destination as the next-hop."
+    },
+    {
+      "layer": 3,
+      "inbound": false,
+      "description": "The device decrements the TTL on the packet."
+    },
+    {
+      "layer": 3,
+      "inbound": false,
+      "description": "The outgoing port has an outbound traffic access-list with an ID of MGMT-SERVER-OUT. The device checks the packet against the access-list."
+    },
+    {
+      "layer": 3,
+      "inbound": false,
+      "description": "The packet matches the criteria of the following statement: permit icmp host 10.24.10.219 host 10.24.70.10 echo. The packet is permitted."
+    },
+    {
+      "layer": 2,
+      "inbound": false,
+      "description": "The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."
+    },
+    {
+      "layer": 2,
+      "inbound": false,
+      "description": "The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."
+    },
+    {
+      "layer": 2,
+      "inbound": false,
+      "description": "The device encapsulates the PDU into an Ethernet frame."
+    },
+    {
+      "layer": 2,
+      "inbound": false,
+      "description": "The Multilayer Switch uses the active VLAN interface as the outgoing VLAN number."
+    },
+    {
+      "layer": 2,
+      "inbound": false,
+      "description": "This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."
+    },
+    {
+      "layer": 2,
+      "inbound": false,
+      "description": "The outgoing port is an access port. Multilayer Switch sends the frame out that port."
+    },
+    {
+      "layer": 1,
+      "inbound": false,
+      "description": "GigabitEthernet1/0/21 sends out the frame."
+    }
+  ]
+}
+
+{"before":false,"after":true,"frames":7,"sim_time":2202643,"summary":"Simulation mode. 7 frame(s) in the event list."}
+
+{"source":"PC-B19-GV","destination":"SRV-MGMT","summary":"PC-B19-GV → SRV-MGMT: ⚠ 5 frame(s) did not reach their destination. The Switch drops the frame because outgoing port and incoming port are the same.; The Switch drops the frame because outgoing port and incoming port are the same.; The Switch drops the frame because outgoing port and incoming port are the same.","simTime":2205298}
+
+{"simulation_mode":true,"frames_before":452,"frames_after":699,"sim_time":2209188,"current_index":698,"action":"forward","steps":100,"summary":"forward x100 — 699 frame(s) in the event list (before 452)."}
+
+{"summary":"⚠ 7 frame(s) did not reach their destination. The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped.; The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped.; The port GigabitEthernet1/0/3's line protocol is not up. The device drops the frame."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2209188,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+Source-specific CORE-01 ICMP PC-B19-GV
+
+{
+  "source": "PC-B19-GV",
+  "destination": "SRV-MGMT",
+  "device": "CORE-01",
+  "from": "DIST-02",
+  "inPort": "GigabitEthernet1/0/4",
+  "outPort": null,
+  "status": "dropped",
+  "decisions": [
+    {
+      "layer": 1,
+      "inbound": true,
+      "description": "GigabitEthernet1/0/4 receives the frame."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame is neither LACP or a PAgP type."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "Receiving on the port channel GigabitEthernet1/0/4."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame source MAC address does not exist in the MAC table of Multilayer Switch. Multilayer Switch adds a new MAC entry to its table."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame destination MAC address matches the MAC address of the active VLAN interface."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."
+    },
+    {
+      "layer": 2,
+      "inbound": true,
+      "description": "The device decapsulates the PDU from the Ethernet frame."
+    },
+    {
+      "layer": 3,
+      "inbound": true,
+      "description": "The receiving port has an inbound traffic access-list with an ID of CAMPUS-UNAUTH-IN. The device checks the packet against the access-list."
+    },
+    {
+      "layer": 3,
+      "inbound": true,
+      "description": "The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped."
+    }
+  ]
+}
+
+CORE-01 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+CORE-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+CORE-01(config)#interface GigabitEthernet1/0/3    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#end    [ok]
+
+Final prompt: CORE-01#  (mode: enable)
+
+DIST-01 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+DIST-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+DIST-01(config)#spanning-tree vlan 10,20 priority 8192    [ok]
+
+DIST-01(config)#end    [ok]
+
+Final prompt: DIST-01#  (mode: enable)
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":8,"sim_time":2242494,"summary":"Simulation mode. 8 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":8,"frames_after":332,"sim_time":2245386,"current_index":331,"action":"forward","steps":100,"summary":"forward x100 — 332 frame(s) in the event list (before 8)."}
+
+{"simulation_mode":true,"frames_before":332,"frames_after":561,"sim_time":2249112,"current_index":560,"action":"forward","steps":100,"summary":"forward x100 — 561 frame(s) in the event list (before 332)."}
+
+{"simulation_mode":true,"frames_before":561,"frames_after":832,"sim_time":2251460,"current_index":831,"action":"forward","steps":100,"summary":"forward x100 — 832 frame(s) in the event list (before 561)."}
+
+{"simulation_mode":true,"frames_before":832,"frames_after":1071,"sim_time":2255265,"current_index":1070,"action":"forward","steps":100,"summary":"forward x100 — 1071 frame(s) in the event list (before 832)."}
+
+{"simulation_mode":true,"frames_before":1071,"frames_after":1284,"sim_time":2258452,"current_index":1283,"action":"forward","steps":100,"summary":"forward x100 — 1284 frame(s) in the event list (before 1071)."}
+
+{"simulation_mode":true,"frames_before":1284,"frames_after":1543,"sim_time":2261412,"current_index":1542,"action":"forward","steps":100,"summary":"forward x100 — 1543 frame(s) in the event list (before 1284)."}
+
+{"simulation_mode":true,"frames_before":1543,"frames_after":1780,"sim_time":2265145,"current_index":1779,"action":"forward","steps":100,"summary":"forward x100 — 1780 frame(s) in the event list (before 1543)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2265145,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 4532 bytes
+!
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname CORE-01
+!
+!
+no profinet
+!
+!
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,999 priority 4096
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/5
+ shutdown
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/7
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/22
+ switchport access vlan 60
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/23
+ no switchport
+ ip address 10.24.254.1 255.255.255.252
+ ip access-group CAMPUS-UNAUTH-IN in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/24
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 00e0.8f7e.4b01
+ ip address 10.24.10.1 255.255.255.0
+!
+interface Vlan20
+ mac-address 00e0.8f7e.4b02
+ ip address 10.24.20.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan30
+ mac-address 00e0.8f7e.4b03
+ ip address 10.24.30.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan40
+ mac-address 00e0.8f7e.4b04
+ ip address 10.24.40.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan50
+ mac-address 00e0.8f7e.4b05
+ ip address 10.24.50.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan60
+ mac-address 00e0.8f7e.4b06
+ ip address 10.24.60.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan70
+ mac-address 00e0.8f7e.4b07
+ ip address 10.24.70.1 255.255.255.0
+ ip access-group MGMT-SERVER-OUT out
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.24.254.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended CAMPUS-UNAUTH-IN
+ deny ip any 10.24.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended MGMT-SERVER-OUT
+ permit tcp host 10.24.10.101 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+ permit icmp host 10.24.10.101 host 10.24.70.10 echo
+ permit icmp host 10.24.10.203 host 10.24.70.10 echo
+ permit icmp host 10.24.10.211 host 10.24.70.10 echo
+ permit icmp host 10.24.10.219 host 10.24.70.10 echo
+ permit icmp host 10.24.10.227 host 10.24.70.10 echo
+ deny ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+Final prompt: CORE-01#  (mode: enable)
+
+DIST-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+DIST-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 3180 bytes
+!
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname DIST-01
+!
+!
+no profinet
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,999 priority 8192
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface GigabitEthernet1/0/5
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/6
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/7
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/8
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/9
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/10
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ shutdown
+!
+interface GigabitEthernet1/0/22
+ shutdown
+!
+interface GigabitEthernet1/0/23
+ shutdown
+!
+interface GigabitEthernet1/0/24
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+Final prompt: DIST-01#  (mode: enable)
+
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P) 
+2      Po2(SU)           LACP   Gig1/0/3(P) Gig1/0/4(P)
+
+Final prompt: CORE-01#  (mode: enable)
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+PC-B19-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C771.C24A
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A3DA.1BC2
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B19-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.F2DC.4C22
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.437E.8919
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+HTTP denied case for PC-B19-GV
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (215 match(es))
+
+PC-B19-GV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (227 match(es))
+
+Positive control after denial for PC-B19-VPK
+
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}

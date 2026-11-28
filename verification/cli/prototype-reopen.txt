@@ -1,0 +1,672 @@
+PRO-09 persistence verification, Packet Tracer 9.0.1.0858, 2026-11-24.
+Exact reopened artifact: packet-tracer/checkpoints/campus-prototype.pkt.
+30 final source-specific DNS/HTTP/management assertions passed after convergence and targeted retries. The intermediate failed HTTP attempts are preserved below. CORE-01 deny counters and positive permit counters confirm enforcement. Browser content was changed between successful fresh-page observations. Inter-VLAN ping -n 1 returned a reply. terminal length 0 was rejected; show running-config completed with the supported CLI path.
+
+{"host":"PC-A1-AUTH","domain":"dlu.edu.vn","test":"DNS","pass":true}
+{"host":"PC-A1-AUTH","domain":"dlu.edu.vn","test":"HTTP","pass":true}
+{"host":"PC-A1-AUTH","domain":"test.com","test":"DNS","pass":true}
+{"host":"PC-A1-AUTH","domain":"test.com","test":"HTTP","pass":true}
+{"host":"PC-A1-AUTH","test":"MGMT_HTTP","expected":"permit","pass":true}
+{"host":"PC-B03-VPK","domain":"dlu.edu.vn","test":"DNS","pass":true}
+{"host":"PC-B03-VPK","domain":"dlu.edu.vn","test":"HTTP","pass":true}
+{"host":"PC-B03-VPK","domain":"test.com","test":"DNS","pass":true}
+{"host":"PC-B03-VPK","domain":"test.com","test":"HTTP","pass":true}
+{"host":"PC-B03-VPK","test":"MGMT_HTTP","expected":"permit","pass":true}
+{"host":"PC-B03-GV","domain":"dlu.edu.vn","test":"DNS","pass":true}
+{"host":"PC-B03-GV","domain":"dlu.edu.vn","test":"HTTP","pass":true}
+{"host":"PC-B03-GV","domain":"test.com","test":"DNS","pass":true}
+{"host":"PC-B03-GV","domain":"test.com","test":"HTTP","pass":true}
+{"host":"PC-B03-GV","test":"MGMT_HTTP","expected":"deny","pass":true}
+{"host":"PC-B05-LAB","domain":"dlu.edu.vn","test":"DNS","pass":true}
+{"host":"PC-B05-LAB","domain":"dlu.edu.vn","test":"HTTP","pass":true}
+{"host":"PC-B05-LAB","domain":"test.com","test":"DNS","pass":true}
+{"host":"PC-B05-LAB","domain":"test.com","test":"HTTP","pass":true}
+{"host":"PC-B05-LAB","test":"MGMT_HTTP","expected":"deny","pass":true}
+{"host":"PC-B06-SV","domain":"dlu.edu.vn","test":"DNS","pass":true}
+{"host":"PC-B06-SV","domain":"dlu.edu.vn","test":"HTTP","pass":true}
+{"host":"PC-B06-SV","domain":"test.com","test":"DNS","pass":true}
+{"host":"PC-B06-SV","domain":"test.com","test":"HTTP","pass":true}
+{"host":"PC-B06-SV","test":"MGMT_HTTP","expected":"deny","pass":true}
+{"host":"PC-B08-OPS","domain":"dlu.edu.vn","test":"DNS","pass":true}
+{"host":"PC-B08-OPS","domain":"dlu.edu.vn","test":"HTTP","pass":true}
+{"host":"PC-B08-OPS","domain":"test.com","test":"DNS","pass":true}
+{"host":"PC-B08-OPS","domain":"test.com","test":"HTTP","pass":true}
+{"host":"PC-B08-OPS","test":"MGMT_HTTP","expected":"deny","pass":true}
+
+p2prototype-final-save
+Project saved to /home/nora/Projects/TKM/packet-tracer/checkpoints/campus-prototype.pkt (127954 bytes).
+
+p2prototype-final-open
+Project opened: /home/nora/Projects/TKM/packet-tracer/checkpoints/campus-prototype.pkt (fileOpen returned 0). Devices on the canvas: 16 before → 16 now.
+
+p2prototype-final-inventory
+=== Topology Export: 16 devices, 18 links ===
+
+  CORE-01 [3650-24PS] @ (667, 82)
+    GigabitEthernet1/0/1 [linked]
+    GigabitEthernet1/0/2 [linked]
+    GigabitEthernet1/0/3 [linked]
+    GigabitEthernet1/0/4 [linked]
+    GigabitEthernet1/0/21 [linked]
+    GigabitEthernet1/0/22 [linked]
+    GigabitEthernet1/0/23 [linked]
+    Vlan10 IP=10.24.10.1/255.255.255.0
+    Vlan20 IP=10.24.20.1/255.255.255.0
+    Vlan30 IP=10.24.30.1/255.255.255.0
+    Vlan40 IP=10.24.40.1/255.255.255.0
+    Vlan50 IP=10.24.50.1/255.255.255.0
+    Vlan60 IP=10.24.60.1/255.255.255.0
+    Vlan70 IP=10.24.70.1/255.255.255.0
+  Power Distribution Device0 [Power Distribution Device] @ (3895, 3885)
+  DIST-01 [3650-24PS] @ (387, 212)
+    GigabitEthernet1/0/1 [linked]
+    GigabitEthernet1/0/2 [linked]
+    GigabitEthernet1/0/3 [linked]
+    GigabitEthernet1/0/4 [linked]
+  DIST-02 [3650-24PS] @ (947, 212)
+    GigabitEthernet1/0/1 [linked]
+    GigabitEthernet1/0/2 [linked]
+    GigabitEthernet1/0/3 [linked]
+    GigabitEthernet1/0/4 [linked]
+  ACC-01 [2960-24TT] @ (367, 318)
+    FastEthernet0/1 [linked]
+    FastEthernet0/13 [linked]
+    FastEthernet0/14 [linked]
+    GigabitEthernet0/1 [linked]
+    GigabitEthernet0/2 [linked]
+  ACC-02 [2960-24TT] @ (967, 318)
+    FastEthernet0/1 [linked]
+    FastEthernet0/7 [linked]
+    FastEthernet0/19 [linked]
+    GigabitEthernet0/1 [linked]
+    GigabitEthernet0/2 [linked]
+  EDGE-01 [2911] @ (1077, 85)
+    GigabitEthernet0/0 IP=10.24.254.2/255.255.255.252 [linked]
+    GigabitEthernet0/1 IP=198.51.100.1/255.255.255.0 [linked]
+  SRV-MGMT [Server-PT] @ (500, 74)
+    FastEthernet0 IP=10.24.70.10/255.255.255.0 [linked]
+  SRV-DMZ [Server-PT] @ (820, 74)
+    FastEthernet0 IP=10.24.60.10/255.255.255.0 [linked]
+  SRV-INTERNET [Server-PT] @ (1280, 74)
+    FastEthernet0 IP=198.51.100.10/255.255.255.0 [linked]
+  PC-A1-AUTH [PC-PT] @ (187, 387)
+    FastEthernet0 IP=10.24.10.101/255.255.255.0 [linked]
+  PC-B03-GV [PC-PT] @ (357, 387)
+    FastEthernet0 IP=10.24.20.103/255.255.255.0 [linked]
+  PC-B03-VPK [PC-PT] @ (527, 387)
+    FastEthernet0 IP=10.24.10.203/255.255.255.0 [linked]
+  PC-B05-LAB [PC-PT] @ (847, 387)
+    FastEthernet0 IP=10.24.40.105/255.255.255.0 [linked]
+  PC-B06-SV [PC-PT] @ (1017, 387)
+    FastEthernet0 IP=10.24.30.106/255.255.255.0 [linked]
+  PC-B08-OPS [PC-PT] @ (1187, 387)
+    FastEthernet0 IP=10.24.50.108/255.255.255.0 [linked]
+
+--- Links ---
+  CORE-01:GigabitEthernet1/0/1  <--[cross]-->  DIST-01:GigabitEthernet1/0/1
+  CORE-01:GigabitEthernet1/0/2  <--[cross]-->  DIST-01:GigabitEthernet1/0/2
+  CORE-01:GigabitEthernet1/0/3  <--[cross]-->  DIST-02:GigabitEthernet1/0/1
+  CORE-01:GigabitEthernet1/0/4  <--[cross]-->  DIST-02:GigabitEthernet1/0/2
+  ACC-01:GigabitEthernet0/1  <--[cross]-->  DIST-01:GigabitEthernet1/0/3
+  ACC-01:GigabitEthernet0/2  <--[cross]-->  DIST-02:GigabitEthernet1/0/3
+  ACC-02:GigabitEthernet0/1  <--[cross]-->  DIST-01:GigabitEthernet1/0/4
+  ACC-02:GigabitEthernet0/2  <--[cross]-->  DIST-02:GigabitEthernet1/0/4
+  CORE-01:GigabitEthernet1/0/21  <--[straight]-->  SRV-MGMT:FastEthernet0
+  CORE-01:GigabitEthernet1/0/22  <--[straight]-->  SRV-DMZ:FastEthernet0
+  CORE-01:GigabitEthernet1/0/23  <--[straight]-->  EDGE-01:GigabitEthernet0/0
+  EDGE-01:GigabitEthernet0/1  <--[cross]-->  SRV-INTERNET:FastEthernet0
+  PC-A1-AUTH:FastEthernet0  <--[straight]-->  ACC-01:FastEthernet0/1
+  PC-B03-VPK:FastEthernet0  <--[straight]-->  ACC-01:FastEthernet0/14
+  PC-B05-LAB:FastEthernet0  <--[straight]-->  ACC-02:FastEthernet0/1
+  PC-B06-SV:FastEthernet0  <--[straight]-->  ACC-02:FastEthernet0/7
+  PC-B03-GV:FastEthernet0  <--[straight]-->  ACC-01:FastEthernet0/13
+  PC-B08-OPS:FastEthernet0  <--[straight]-->  ACC-02:FastEthernet0/19
+
+p2persistence-stp
+{"devices":[{"device":"CORE-01","instances":[{"vlan":10,"is_root":true,"root_id":"4106 / 00E0.8F7E.4BBE","root_priority":4106,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4106 / 00E0.8F7E.4BBE","priority":4106,"root_path_cost":0,"root_port":null,"port_count":2},{"vlan":20,"is_root":true,"root_id":"4116 / 00E0.8F7E.4BBE","root_priority":4116,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4116 / 00E0.8F7E.4BBE","priority":4116,"root_path_cost":0,"root_port":null,"port_count":2},{"vlan":30,"is_root":true,"root_id":"4126 / 00E0.8F7E.4BBE","root_priority":4126,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4126 / 00E0.8F7E.4BBE","priority":4126,"root_path_cost":0,"root_port":null,"port_count":2},{"vlan":40,"is_root":true,"root_id":"4136 / 00E0.8F7E.4BBE","root_priority":4136,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4136 / 00E0.8F7E.4BBE","priority":4136,"root_path_cost":0,"root_port":null,"port_count":2},{"vlan":50,"is_root":true,"root_id":"4146 / 00E0.8F7E.4BBE","root_priority":4146,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4146 / 00E0.8F7E.4BBE","priority":4146,"root_path_cost":0,"root_port":null,"port_count":2},{"vlan":60,"is_root":true,"root_id":"4156 / 00E0.8F7E.4BBE","root_priority":4156,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4156 / 00E0.8F7E.4BBE","priority":4156,"root_path_cost":0,"root_port":null,"port_count":1},{"vlan":70,"is_root":true,"root_id":"4166 / 00E0.8F7E.4BBE","root_priority":4166,"root_mac":"00E0.8F7E.4BBE","bridge_id":"4166 / 00E0.8F7E.4BBE","priority":4166,"root_path_cost":0,"root_port":null,"port_count":1},{"vlan":999,"is_root":true,"root_id":"5095 / 00E0.8F7E.4BBE","root_priority":5095,"root_mac":"00E0.8F7E.4BBE","bridge_id":"5095 / 00E0.8F7E.4BBE","priority":5095,"root_path_cost":0,"root_port":null,"port_count":2}]},{"device":"DIST-01","instances":[{"vlan":10,"is_root":false,"root_id":"4106 / 00E0.8F7E.4BBE","root_priority":4106,"root_mac":"00E0.8F7E.4BBE","bridge_id":"8202 / 0050.0F88.BA7A","priority":8202,"root_path_cost":3,"root_port":"Port-channel1","port_count":2},{"vlan":20,"is_root":false,"root_id":"4116 / 00E0.8F7E.4BBE","root_priority":4116,"root_mac":"00E0.8F7E.4BBE","bridge_id":"8212 / 0050.0F88.BA7A","priority":8212,"root_path_cost":3,"root_port":"Port-channel1","port_count":3},{"vlan":30,"is_root":false,"root_id":"4126 / 00E0.8F7E.4BBE","root_priority":4126,"root_mac":"00E0.8F7E.4BBE","bridge_id":"8222 / 0050.0F88.BA7A","priority":8222,"root_path_cost":3,"root_port":"Port-channel1","port_count":3},{"vlan":40,"is_root":false,"root_id":"4136 / 00E0.8F7E.4BBE","root_priority":4136,"root_mac":"00E0.8F7E.4BBE","bridge_id":"8232 / 0050.0F88.BA7A","priority":8232,"root_path_cost":3,"root_port":"Port-channel1","port_count":2},{"vlan":50,"is_root":false,"root_id":"4146 / 00E0.8F7E.4BBE","root_priority":4146,"root_mac":"00E0.8F7E.4BBE","bridge_id":"8242 / 0050.0F88.BA7A","priority":8242,"root_path_cost":3,"root_port":"Port-channel1","port_count":3},{"vlan":999,"is_root":false,"root_id":"5095 / 00E0.8F7E.4BBE","root_priority":5095,"root_mac":"00E0.8F7E.4BBE","bridge_id":"9191 / 0050.0F88.BA7A","priority":9191,"root_path_cost":3,"root_port":"Port-channel1","port_count":3}]},{"device":"DIST-02","instances":[{"vlan":10,"is_root":false,"root_id":"4106 / 00E0.8F7E.4BBE","root_priority":4106,"root_mac":"00E0.8F7E.4BBE","bridge_id":"12298 / 0001.C933.35A8","priority":12298,"root_path_cost":3,"root_port":"Port-channel2","port_count":2},{"vlan":20,"is_root":false,"root_id":"4116 / 00E0.8F7E.4BBE","root_priority":4116,"root_mac":"00E0.8F7E.4BBE","bridge_id":"12308 / 0001.C933.35A8","priority":12308,"root_path_cost":3,"root_port":"Port-channel2","port_count":3},{"vlan":30,"is_root":false,"root_id":"4126 / 00E0.8F7E.4BBE","root_priority":4126,"root_mac":"00E0.8F7E.4BBE","bridge_id":"12318 / 0001.C933.35A8","priority":12318,"root_path_cost":3,"root_port":"Port-channel2","port_count":3},{"vlan":40,"is_root":false,"root_id":"4136 / 00E0.8F7E.4BBE","root_priority":4136,"root_mac":"00E0.8F7E.4BBE","bridge_id":"12328 / 0001.C933.35A8","priority":12328,"root_path_cost":3,"root_port":"Port-channel2","port_count":2},{"vlan":50,"is_root":false,"root_id":"4146 / 00E0.8F7E.4BBE","root_priority":4146,"root_mac":"00E0.8F7E.4BBE","bridge_id":"12338 / 0001.C933.35A8","priority":12338,"root_path_cost":3,"root_port":"Port-channel2","port_count":3},{"vlan":999,"is_root":false,"root_id":"5095 / 00E0.8F7E.4BBE","root_priority":5095,"root_mac":"00E0.8F7E.4BBE","bridge_id":"13287 / 0001.C933.35A8","priority":13287,"root_path_cost":3,"root_port":"Port-channel2","port_count":3}]},{"device":"ACC-01","instances":[{"vlan":10,"is_root":false,"root_id":"4106 / 00E0.8F7E.4BBE","root_priority":4106,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32778 / 00E0.F75C.45E5","priority":32778,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":4},{"vlan":20,"is_root":false,"root_id":"4116 / 00E0.8F7E.4BBE","root_priority":4116,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32788 / 00E0.F75C.45E5","priority":32788,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":30,"is_root":false,"root_id":"4126 / 00E0.8F7E.4BBE","root_priority":4126,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32798 / 00E0.F75C.45E5","priority":32798,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2},{"vlan":50,"is_root":false,"root_id":"4146 / 00E0.8F7E.4BBE","root_priority":4146,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32818 / 00E0.F75C.45E5","priority":32818,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2},{"vlan":999,"is_root":false,"root_id":"5095 / 00E0.8F7E.4BBE","root_priority":5095,"root_mac":"00E0.8F7E.4BBE","bridge_id":"33767 / 00E0.F75C.45E5","priority":33767,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2}]},{"device":"ACC-02","instances":[{"vlan":20,"is_root":false,"root_id":"4116 / 00E0.8F7E.4BBE","root_priority":4116,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32788 / 0060.5C46.CBCB","priority":32788,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2},{"vlan":30,"is_root":false,"root_id":"4126 / 00E0.8F7E.4BBE","root_priority":4126,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32798 / 0060.5C46.CBCB","priority":32798,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":40,"is_root":false,"root_id":"4136 / 00E0.8F7E.4BBE","root_priority":4136,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32808 / 0060.5C46.CBCB","priority":32808,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":50,"is_root":false,"root_id":"4146 / 00E0.8F7E.4BBE","root_priority":4146,"root_mac":"00E0.8F7E.4BBE","bridge_id":"32818 / 0060.5C46.CBCB","priority":32818,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":3},{"vlan":999,"is_root":false,"root_id":"5095 / 00E0.8F7E.4BBE","root_priority":5095,"root_mac":"00E0.8F7E.4BBE","bridge_id":"33767 / 0060.5C46.CBCB","priority":33767,"root_path_cost":7,"root_port":"GigabitEthernet0/1","port_count":2}]}],"root_by_vlan":{"10":["4106 / 00E0.8F7E.4BBE"],"20":["4116 / 00E0.8F7E.4BBE"],"30":["4126 / 00E0.8F7E.4BBE"],"40":["4136 / 00E0.8F7E.4BBE"],"50":["4146 / 00E0.8F7E.4BBE"],"60":["4156 / 00E0.8F7E.4BBE"],"70":["4166 / 00E0.8F7E.4BBE"],"999":["5095 / 00E0.8F7E.4BBE"]},"root_disagreements":{},"multiple_roots":{},"summary":"✅ 5 switch(es) agree on the root: VLAN 10 root CORE-01, VLAN 20 root CORE-01, VLAN 30 root CORE-01, VLAN 40 root CORE-01, VLAN 50 root CORE-01, VLAN 60 root CORE-01, VLAN 70 root CORE-01, VLAN 999 root CORE-01."}
+
+p2persist-final-dns-PC-A1-AUTH-dlu.edu.vn
+PC-A1-AUTH (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-A1-AUTH-dlu.edu.vn
+{"device":"PC-A1-AUTH","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-dns-PC-A1-AUTH-test.com
+PC-A1-AUTH (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-A1-AUTH-test.com
+{"device":"PC-A1-AUTH","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+p2persist-final-dns-PC-B03-VPK-dlu.edu.vn
+PC-B03-VPK (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B03-VPK-dlu.edu.vn
+{"device":"PC-B03-VPK","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-dns-PC-B03-VPK-test.com
+PC-B03-VPK (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B03-VPK-test.com
+{"device":"PC-B03-VPK","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+p2persist-final-dns-PC-B03-GV-dlu.edu.vn
+PC-B03-GV (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B03-GV-dlu.edu.vn
+{"device":"PC-B03-GV","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-dns-PC-B03-GV-test.com
+PC-B03-GV (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B03-GV-test.com
+{"device":"PC-B03-GV","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+p2persist-final-dns-PC-B05-LAB-dlu.edu.vn
+PC-B05-LAB (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B05-LAB-dlu.edu.vn
+PC-B05-LAB → http://dlu.edu.vn/index.html: no answer within 25s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-dns-PC-B05-LAB-test.com
+PC-B05-LAB (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B05-LAB-test.com
+PC-B05-LAB → http://test.com/index.html: no answer within 25s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-dns-PC-B06-SV-dlu.edu.vn
+PC-B06-SV (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B06-SV-dlu.edu.vn
+{"device":"PC-B06-SV","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-dns-PC-B06-SV-test.com
+PC-B06-SV (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B06-SV-test.com
+{"device":"PC-B06-SV","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+p2persist-final-dns-PC-B08-OPS-dlu.edu.vn
+PC-B08-OPS (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B08-OPS-dlu.edu.vn
+{"device":"PC-B08-OPS","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-dns-PC-B08-OPS-test.com
+PC-B08-OPS (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-final-web-PC-B08-OPS-test.com
+{"device":"PC-B08-OPS","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+p2persist-final-web-PC-B05-LAB-http://dlu.edu.vn/index.html-retry
+{"device":"PC-B05-LAB","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-web-PC-B05-LAB-http://test.com/index.html-retry
+{"device":"PC-B05-LAB","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+p2persist-final-GV-dmz-fresh
+{"device":"PC-B03-GV","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-A1-retry-http://dlu.edu.vn/index.html
+{"device":"PC-A1-AUTH","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2persist-final-A1-retry-http://10.24.70.10/index.html
+{"device":"PC-A1-AUTH","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+p2persist-final-mgmt-PC-A1-AUTH
+PC-A1-AUTH → http://10.24.70.10/index.html: no answer within 25s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-mgmt-PC-B03-VPK
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+p2persist-final-mgmt-PC-B03-GV
+PC-B03-GV → http://10.24.70.10/index.html: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-mgmt-PC-B05-LAB
+PC-B05-LAB → http://10.24.70.10/index.html: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-mgmt-PC-B06-SV
+PC-B06-SV → http://10.24.70.10/index.html: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-mgmt-PC-B08-OPS
+PC-B08-OPS → http://10.24.70.10/index.html: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2persist-final-core
+CORE-01 (CLI) — 5 command(s): 4 ok, 1 ERROR
+
+> enable    [ok]
+
+CORE-01#terminal length 0    [ERROR]
+                 ^
+% Invalid input detected at '^' marker.
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (51 match(es))
+    20 permit ip any any (180 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (11 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www (5 match(es))
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+CORE-01#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P) 
+2      Po2(SU)           LACP   Gig1/0/3(P) Gig1/0/4(P)
+
+CORE-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 4532 bytes
+!
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname CORE-01
+!
+!
+no profinet
+!
+!
+!
+!
+!
+!
+no ip cef
+ip routing
+!
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,999 priority 4096
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/5
+ shutdown
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/7
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/22
+ switchport access vlan 60
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/23
+ no switchport
+ ip address 10.24.254.1 255.255.255.252
+ ip access-group CAMPUS-UNAUTH-IN in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/24
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 00e0.8f7e.4b01
+ ip address 10.24.10.1 255.255.255.0
+!
+interface Vlan20
+ mac-address 00e0.8f7e.4b02
+ ip address 10.24.20.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan30
+ mac-address 00e0.8f7e.4b03
+ ip address 10.24.30.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan40
+ mac-address 00e0.8f7e.4b04
+ ip address 10.24.40.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan50
+ mac-address 00e0.8f7e.4b05
+ ip address 10.24.50.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan60
+ mac-address 00e0.8f7e.4b06
+ ip address 10.24.60.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan70
+ mac-address 00e0.8f7e.4b07
+ ip address 10.24.70.1 255.255.255.0
+ ip access-group MGMT-SERVER-OUT out
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.24.254.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended CAMPUS-UNAUTH-IN
+ deny ip any 10.24.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended MGMT-SERVER-OUT
+ permit tcp host 10.24.10.101 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+ permit icmp host 10.24.10.101 host 10.24.70.10 echo
+ permit icmp host 10.24.10.203 host 10.24.70.10 echo
+ permit icmp host 10.24.10.211 host 10.24.70.10 echo
+ permit icmp host 10.24.10.219 host 10.24.70.10 echo
+ permit icmp host 10.24.10.227 host 10.24.70.10 echo
+ deny ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2persist-intervlan-ping
+PC-B03-GV (Command Prompt) — 1 command(s): 1 ok
+
+> ping -n 1 10.24.30.106    [ok]
+Pinging 10.24.30.106 with 32 bytes of data:
+
+Reply from 10.24.30.106: bytes=32 time=8ms TTL=127
+
+Ping statistics for 10.24.30.106:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 8ms, Maximum = 8ms, Average = 8ms
+
+Final prompt: C:\>  (mode: user)
+
+p2persist-server-panel-SRV-DMZ
+{"name":"SRV-DMZ","model":"Server-PT","type":9,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"10.24.60.1","ports":[{"name":"FastEthernet0","ip":"10.24.60.10","mask":"255.255.255.0","dhcp":false,"mac":"0002.1615.3139","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::202:16FF:FE15:3139","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true}],"services":{"DhcpServerMain":false,"DnsServer":true,"HttpServer":true,"HttpsServer":false,"TftpServer":true,"FtpServer":true,"SyslogServer":true,"EmailServer":null,"SmtpServer":true,"Pop3Server":true,"NtpServer":true},"dhcp_pools":1}
+
+p2persist-server-panel-SRV-MGMT
+{"name":"SRV-MGMT","model":"Server-PT","type":9,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"10.24.70.1","ports":[{"name":"FastEthernet0","ip":"10.24.70.10","mask":"255.255.255.0","dhcp":false,"mac":"0009.7CCB.DDEA","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::209:7CFF:FECB:DDEA","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true}],"services":{"DhcpServerMain":false,"DnsServer":false,"HttpServer":true,"HttpsServer":false,"TftpServer":true,"FtpServer":true,"SyslogServer":true,"EmailServer":null,"SmtpServer":true,"Pop3Server":true,"NtpServer":true},"dhcp_pools":1}
+
+p2persist-server-panel-SRV-INTERNET
+{"name":"SRV-INTERNET","model":"Server-PT","type":9,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"198.51.100.1","ports":[{"name":"FastEthernet0","ip":"198.51.100.10","mask":"255.255.255.0","dhcp":false,"mac":"0060.5CC8.5931","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::260:5CFF:FEC8:5931","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true}],"services":{"DhcpServerMain":false,"DnsServer":false,"HttpServer":true,"HttpsServer":false,"TftpServer":true,"FtpServer":true,"SyslogServer":true,"EmailServer":null,"SmtpServer":true,"Pop3Server":true,"NtpServer":true},"dhcp_pools":1}

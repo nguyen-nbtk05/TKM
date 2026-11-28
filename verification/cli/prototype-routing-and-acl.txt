@@ -1,0 +1,724 @@
+P2 live prototype observations, Packet Tracer 9.0.1.0858, 2026-11-24.
+Source projects: campus-prototype-working.pkt and explicitly named diagnostic/recovery checkpoints. Final accepted prototype is pending PRO-09. Runtime output is retained unmodified. Initial failures and successful retries are distinct records.
+
+p2core-routing-acl-config
+CORE-01 (CLI) — 78 command(s): 78 ok
+
+> enable    [ok]
+
+CORE-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+CORE-01(config)#ip access-list extended CAMPUS-UNAUTH-IN    [ok]
+
+CORE-01(config-ext-nacl)#10 deny ip any 10.24.70.0 0.0.0.255    [ok]
+
+CORE-01(config-ext-nacl)#20 permit ip any any    [ok]
+
+CORE-01(config-ext-nacl)#exit    [ok]
+
+CORE-01(config)#ip access-list extended MGMT-SERVER-OUT    [ok]
+
+CORE-01(config-ext-nacl)#10 permit tcp host 10.24.10.101 host 10.24.70.10 eq 80    [ok]
+
+CORE-01(config-ext-nacl)#20 permit tcp host 10.24.10.203 host 10.24.70.10 eq 80    [ok]
+
+CORE-01(config-ext-nacl)#30 permit tcp host 10.24.10.211 host 10.24.70.10 eq 80    [ok]
+
+CORE-01(config-ext-nacl)#40 permit tcp host 10.24.10.219 host 10.24.70.10 eq 80    [ok]
+
+CORE-01(config-ext-nacl)#50 permit tcp host 10.24.10.227 host 10.24.70.10 eq 80    [ok]
+
+CORE-01(config-ext-nacl)#60 permit icmp host 10.24.10.101 host 10.24.70.10 echo    [ok]
+
+CORE-01(config-ext-nacl)#70 permit icmp host 10.24.10.203 host 10.24.70.10 echo    [ok]
+
+CORE-01(config-ext-nacl)#80 permit icmp host 10.24.10.211 host 10.24.70.10 echo    [ok]
+
+CORE-01(config-ext-nacl)#90 permit icmp host 10.24.10.219 host 10.24.70.10 echo    [ok]
+
+CORE-01(config-ext-nacl)#100 permit icmp host 10.24.10.227 host 10.24.70.10 echo    [ok]
+
+CORE-01(config-ext-nacl)#110 deny ip any any    [ok]
+
+CORE-01(config-ext-nacl)#exit    [ok]
+
+CORE-01(config)#interface Vlan10    [ok]
+
+CORE-01(config-if)#ip address 10.24.10.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface Vlan20    [ok]
+
+CORE-01(config-if)#ip address 10.24.20.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#ip access-group CAMPUS-UNAUTH-IN in    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface Vlan30    [ok]
+
+CORE-01(config-if)#ip address 10.24.30.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#ip access-group CAMPUS-UNAUTH-IN in    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface Vlan40    [ok]
+
+CORE-01(config-if)#ip address 10.24.40.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#ip access-group CAMPUS-UNAUTH-IN in    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface Vlan50    [ok]
+
+CORE-01(config-if)#ip address 10.24.50.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#ip access-group CAMPUS-UNAUTH-IN in    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface Vlan60    [ok]
+
+CORE-01(config-if)#ip address 10.24.60.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#ip access-group CAMPUS-UNAUTH-IN in    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface Vlan70    [ok]
+
+CORE-01(config-if)#ip address 10.24.70.1 255.255.255.0    [ok]
+
+CORE-01(config-if)#ip access-group MGMT-SERVER-OUT out    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface GigabitEthernet1/0/21    [ok]
+
+CORE-01(config-if)#switchport mode access    [ok]
+
+CORE-01(config-if)#switchport access vlan 70    [ok]
+
+CORE-01(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0/21 but will only
+have effect when the interface is in a non-trunking mode.
+
+CORE-01(config-if)#spanning-tree bpduguard enable    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface GigabitEthernet1/0/22    [ok]
+
+CORE-01(config-if)#switchport mode access    [ok]
+
+CORE-01(config-if)#switchport access vlan 60    [ok]
+
+CORE-01(config-if)#spanning-tree portfast    [ok]
+%Warning: portfast should only be enabled on ports connected to a single
+host. Connecting hubs, concentrators, switches, bridges, etc... to this
+interface  when portfast is enabled, can cause temporary bridging loops.
+Use with CAUTION
+
+%Portfast has been configured on GigabitEthernet1/0/22 but will only
+have effect when the interface is in a non-trunking mode.
+
+CORE-01(config-if)#spanning-tree bpduguard enable    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#interface GigabitEthernet1/0/23    [ok]
+
+CORE-01(config-if)#no switchport    [ok]
+
+CORE-01(config-if)#ip address 10.24.254.1 255.255.255.252    [ok]
+
+CORE-01(config-if)#ip access-group CAMPUS-UNAUTH-IN in    [ok]
+
+CORE-01(config-if)#no shutdown    [ok]
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/23, changed state to down
+
+CORE-01(config-if)#exit    [ok]
+
+CORE-01(config)#ip routing    [ok]
+
+CORE-01(config)#ip route 0.0.0.0 0.0.0.0 10.24.254.2    [ok]
+
+CORE-01(config)#end    [ok]
+
+CORE-01#show ip interface brief    [ok]
+Interface              IP-Address      OK? Method Status                Protocol 
+Port-channel1          unassigned      YES unset  up                    up 
+Port-channel2          unassigned      YES unset  up                    up 
+GigabitEthernet1/0/1   unassigned      YES unset  up                    up 
+GigabitEthernet1/0/2   unassigned      YES unset  up                    up 
+GigabitEthernet1/0/3   unassigned      YES unset  up                    up 
+GigabitEthernet1/0/4   unassigned      YES unset  up                    up 
+GigabitEthernet1/0/5   unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/6   unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/7   unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/8   unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/9   unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/10  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/11  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/12  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/13  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/14  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/15  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/16  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/17  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/18  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/19  unassigned      YES unset  administratively down down 
+
+%LINK-5-CHANGED: Interface Vlan10, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan10, changed state to up
+
+%LINK-5-CHANGED: Interface Vlan20, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan20, changed state to up
+
+%LINK-5-CHANGED: Interface Vlan30, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan30, changed state to up
+
+%LINK-5-CHANGED: Interface Vlan40, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan40, changed state to up
+
+%LINK-5-CHANGED: Interface Vlan50, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan50, changed state to up
+
+%LINK-5-CHANGED: Interface Vlan60, changed state to up
+
+%LINK-5-CHANGED: Interface Vlan70, changed state to up
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/21, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/21, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan70, changed state to up
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/22, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet1/0/22, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan60, changed state to up
+
+%SYS-5-CONFIG_I: Configured from console by console
+GigabitEthernet1/0/20  unassigned      YES unset  administratively down down 
+GigabitEthernet1/0/21  unassigned      YES unset  up                    up 
+GigabitEthernet1/0/22  unassigned      YES unset  up                    up 
+GigabitEthernet1/0/23  10.24.254.1     YES manual down                  down 
+GigabitEthernet1/0/24  unassigned      YES unset  administratively down down 
+GigabitEthernet1/1/1   unassigned      YES unset  administratively down down 
+GigabitEthernet1/1/2   unassigned      YES unset  administratively down down 
+GigabitEthernet1/1/3   unassigned      YES unset  administratively down down 
+GigabitEthernet1/1/4   unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down 
+Vlan10                 10.24.10.1      YES manual up                    up 
+Vlan20                 10.24.20.1      YES manual up                    up 
+Vlan30                 10.24.30.1      YES manual up                    up 
+Vlan40                 10.24.40.1      YES manual up                    up 
+Vlan50                 10.24.50.1      YES manual up                    up 
+Vlan60                 10.24.60.1      YES manual up                    up 
+Vlan70                 10.24.70.1      YES manual up                    up
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255
+    20 permit ip any any
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2edge-routing-config
+EDGE-01 (CLI) — 18 command(s): 18 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+Router#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Router(config)#hostname EDGE-01    [ok]
+
+EDGE-01(config)#no ip domain-lookup    [ok]
+
+EDGE-01(config)#interface GigabitEthernet0/0    [ok]
+
+EDGE-01(config-if)#ip address 10.24.254.2 255.255.255.252    [ok]
+
+EDGE-01(config-if)#no shutdown    [ok]
+
+EDGE-01(config-if)#exit    [ok]
+
+EDGE-01(config)#interface GigabitEthernet0/1    [ok]
+
+EDGE-01(config-if)#ip address 198.51.100.1 255.255.255.0    [ok]
+
+EDGE-01(config-if)#no shutdown    [ok]
+
+EDGE-01(config-if)#exit    [ok]
+
+EDGE-01(config)#interface GigabitEthernet0/2    [ok]
+
+EDGE-01(config-if)#shutdown    [ok]
+
+EDGE-01(config-if)#exit    [ok]
+
+EDGE-01(config)#ip route 10.24.0.0 255.255.0.0 10.24.254.1    [ok]
+
+EDGE-01(config)#end    [ok]
+
+EDGE-01#show ip route    [ok]
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks
+S       10.24.0.0/16 [1/0] via 10.24.254.1
+C       10.24.254.0/30 is directly connected, GigabitEthernet0/0
+L       10.24.254.2/32 is directly connected, GigabitEthernet0/0
+     198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C       198.51.100.0/24 is directly connected, GigabitEthernet0/1
+L       198.51.100.1/32 is directly connected, GigabitEthernet0/1
+
+Final prompt: EDGE-01#  (mode: enable)
+
+p2acl-object-read
+{"devices":[{"device":"CORE-01","acls":[{"id":"CAMPUS-UNAUTH-IN","type":"extended","commands":["deny ip any 10.24.70.0 0.0.0.255","permit ip any any"]},{"id":"MGMT-SERVER-OUT","type":"extended","commands":["permit tcp host 10.24.10.101 host 10.24.70.10 eq www","permit tcp host 10.24.10.203 host 10.24.70.10 eq www","permit tcp host 10.24.10.211 host 10.24.70.10 eq www","permit tcp host 10.24.10.219 host 10.24.70.10 eq www","permit tcp host 10.24.10.227 host 10.24.70.10 eq www","permit icmp host 10.24.10.101 host 10.24.70.10 echo","permit icmp host 10.24.10.203 host 10.24.70.10 echo","permit icmp host 10.24.10.211 host 10.24.70.10 echo","permit icmp host 10.24.10.219 host 10.24.70.10 echo","permit icmp host 10.24.10.227 host 10.24.70.10 echo","deny ip any any"]}],"bindings":[{"port":"Vlan20","acl_in":"CAMPUS-UNAUTH-IN","acl_out":""},{"port":"Vlan30","acl_in":"CAMPUS-UNAUTH-IN","acl_out":""},{"port":"Vlan40","acl_in":"CAMPUS-UNAUTH-IN","acl_out":""},{"port":"Vlan50","acl_in":"CAMPUS-UNAUTH-IN","acl_out":""},{"port":"Vlan60","acl_in":"CAMPUS-UNAUTH-IN","acl_out":""},{"port":"Vlan70","acl_in":"","acl_out":"MGMT-SERVER-OUT"}]}],"undefined_acls":[],"summary":"2 ACL(s), 6 port(s) with an ACL applied."}
+
+p2core-bindings-diagnostic
+CORE-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+CORE-01#show running-config    [ok]
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet1/0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/4
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+ speed 1000
+!
+interface GigabitEthernet1/0/5
+ shutdown
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/7
+ shutdown
+!
+interface GigabitEthernet1/0/8
+ shutdown
+!
+interface GigabitEthernet1/0/9
+ shutdown
+!
+interface GigabitEthernet1/0/10
+ shutdown
+!
+interface GigabitEthernet1/0/11
+ shutdown
+!
+interface GigabitEthernet1/0/12
+ shutdown
+!
+interface GigabitEthernet1/0/13
+ shutdown
+!
+interface GigabitEthernet1/0/14
+ shutdown
+!
+interface GigabitEthernet1/0/15
+ shutdown
+!
+interface GigabitEthernet1/0/16
+ shutdown
+!
+interface GigabitEthernet1/0/17
+ shutdown
+!
+interface GigabitEthernet1/0/18
+ shutdown
+!
+interface GigabitEthernet1/0/19
+ shutdown
+!
+interface GigabitEthernet1/0/20
+ shutdown
+!
+interface GigabitEthernet1/0/21
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/22
+ switchport access vlan 60
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/23
+ no switchport
+ ip address 10.24.254.1 255.255.255.252
+ ip access-group CAMPUS-UNAUTH-IN in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/24
+ shutdown
+!
+interface GigabitEthernet1/1/1
+ shutdown
+!
+interface GigabitEthernet1/1/2
+ shutdown
+!
+interface GigabitEthernet1/1/3
+ shutdown
+!
+interface GigabitEthernet1/1/4
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 00e0.8f7e.4b01
+ ip address 10.24.10.1 255.255.255.0
+!
+interface Vlan20
+ mac-address 00e0.8f7e.4b02
+ ip address 10.24.20.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan30
+ mac-address 00e0.8f7e.4b03
+ ip address 10.24.30.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan40
+ mac-address 00e0.8f7e.4b04
+ ip address 10.24.40.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan50
+ mac-address 00e0.8f7e.4b05
+ ip address 10.24.50.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan60
+ mac-address 00e0.8f7e.4b06
+ ip address 10.24.60.1 255.255.255.0
+ ip access-group CAMPUS-UNAUTH-IN in
+!
+interface Vlan70
+ mac-address 00e0.8f7e.4b07
+ ip address 10.24.70.1 255.255.255.0
+ ip access-group MGMT-SERVER-OUT out
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.24.254.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended CAMPUS-UNAUTH-IN
+ deny ip any 10.24.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended MGMT-SERVER-OUT
+ permit tcp host 10.24.10.101 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+ permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+ permit icmp host 10.24.10.101 host 10.24.70.10 echo
+ permit icmp host 10.24.10.203 host 10.24.70.10 echo
+ permit icmp host 10.24.10.211 host 10.24.70.10 echo
+ permit icmp host 10.24.10.219 host 10.24.70.10 echo
+ permit icmp host 10.24.10.227 host 10.24.70.10 echo
+ deny ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255
+    20 permit ip any any (92 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (6 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www (5 match(es))
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2first-mgmt-web
+{"device":"PC-A1-AUTH","url":"http://10.24.70.10","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+p2mgmt-positive-postreopen-A1
+{"device":"PC-A1-AUTH","url":"http://10.24.70.10","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+p2mgmt-positive-postreopen-VPK
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+p2mgmt-negative-PC-B03-GV
+PC-B03-GV → http://10.24.70.10: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2mgmt-negative-acl-PC-B03-GV
+CORE-01 (CLI) — 2 command(s): 2 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (1 match(es))
+    20 permit ip any any (59 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (6 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2mgmt-negative-PC-B05-LAB
+PC-B05-LAB → http://10.24.70.10: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2mgmt-negative-acl-PC-B05-LAB
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (14 match(es))
+    20 permit ip any any (86 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (6 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2mgmt-negative-PC-B06-SV
+PC-B06-SV → http://10.24.70.10: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2mgmt-negative-acl-PC-B06-SV
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (16 match(es))
+    20 permit ip any any (86 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (6 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2mgmt-negative-PC-B08-OPS
+PC-B08-OPS → http://10.24.70.10: no answer within 15s (right IP/DNS? HTTP on at the server? is there a route?).
+
+p2mgmt-negative-acl-PC-B08-OPS
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (16 match(es))
+    20 permit ip any any (86 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (6 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2ops-management-pdu
+{"source":"PC-B08-OPS","destination":"SRV-MGMT","mode":"Simulation","code":0,"result":"added","steps":40,"sim_time":85222,"trace":{"frames":30,"by_status":{"accepted":1,"buffered":3,"dropped":1,"sent":24,"unexpected":1},"by_device":{"ACC-02":6,"CORE-01":7,"DIST-01":6,"EDGE-01":2,"PC-B08-OPS":7,"SRV-DMZ":1,"SRV-INTERNET":1},"failures":[{"device":"CORE-01","status":"dropped","destination":"SRV-MGMT","traffic":"ICMP","reason":"The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped."},{"device":"PC-B08-OPS","status":"unexpected","destination":"10.24.50.108","traffic":"ICMP","reason":"The Ping process received an Echo Reply message."}],"expected_drops":[],"clean":false,"total_in_event_list":89,"simulation_mode":true,"trace":[{"index":0,"device":"PC-B08-OPS","previous_device":null,"in_port":null,"out_port":"FastEthernet0","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84277,"transit_time":0,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":3,"inbound":false,"description":"The Ping process starts the next ping request."},{"layer":3,"inbound":false,"description":"The Ping process creates an ICMP Echo Request message and sends it to the lower process."},{"layer":3,"inbound":false,"description":"The source IP address is not specified. The device sets it to the port's IP address."},{"layer":3,"inbound":false,"description":"The device sets TTL in the packet header."},{"layer":3,"inbound":false,"description":"The destination IP address 10.24.60.10 is not in the same subnet and is not the broadcast address."},{"layer":3,"inbound":false,"description":"The default gateway is set. The device sets the next-hop to default gateway."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"FastEthernet0 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":1,"device":"PC-B08-OPS","previous_device":null,"in_port":null,"out_port":null,"source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84277,"transit_time":0,"sent":false,"accepted":false,"dropped":false,"buffered":true,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":3,"inbound":false,"description":"The Ping process starts the next ping request."},{"layer":3,"inbound":false,"description":"The Ping process creates an ICMP Echo Request message and sends it to the lower process."},{"layer":3,"inbound":false,"description":"The source IP address is not specified. The device sets it to the port's IP address."},{"layer":3,"inbound":false,"description":"The device sets TTL in the packet header."},{"layer":3,"inbound":false,"description":"The destination IP address 198.51.100.10 is not in the same subnet and is not the broadcast address."},{"layer":3,"inbound":false,"description":"The default gateway is set. The device sets the next-hop to default gateway."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"The port FastEthernet0 is sending another frame at this time. The device buffers the frame to be sent later."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"buffered"},{"index":2,"device":"PC-B08-OPS","previous_device":null,"in_port":null,"out_port":null,"source":"PC-B08-OPS","destination":"SRV-MGMT","sim_time":84277,"transit_time":0,"sent":false,"accepted":false,"dropped":false,"buffered":true,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":3,"inbound":false,"description":"The Ping process starts the next ping request."},{"layer":3,"inbound":false,"description":"The Ping process creates an ICMP Echo Request message and sends it to the lower process."},{"layer":3,"inbound":false,"description":"The source IP address is not specified. The device sets it to the port's IP address."},{"layer":3,"inbound":false,"description":"The device sets TTL in the packet header."},{"layer":3,"inbound":false,"description":"The destination IP address 10.24.70.10 is not in the same subnet and is not the broadcast address."},{"layer":3,"inbound":false,"description":"The default gateway is set. The device sets the next-hop to default gateway."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"The port FastEthernet0 is sending another frame at this time. The device buffers the frame to be sent later."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"buffered"},{"index":3,"device":"ACC-02","previous_device":"PC-B08-OPS","in_port":"FastEthernet0/19","out_port":"GigabitEthernet0/1","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84277,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0/19 receives the frame."},{"layer":2,"inbound":true,"description":"Port security is enabled on this port. The device checks the frame against port security."},{"layer":2,"inbound":true,"description":"This port already has a MAC entry for this MAC address. The frame passes port security."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Switch sends out the frame to that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":4,"device":"PC-B08-OPS","previous_device":null,"in_port":null,"out_port":"FastEthernet0","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84278,"transit_time":0,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":false,"description":"The device takes out this frame from the buffer and sends it."},{"layer":1,"inbound":false,"description":"FastEthernet0 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":5,"device":"DIST-01","previous_device":"ACC-02","in_port":"GigabitEthernet1/0/4","out_port":"GigabitEthernet1/0/1","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84278,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/4 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":2,"inbound":true,"description":"Sending with a load balance 6 in the channel Port-channel1."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":6,"device":"ACC-02","previous_device":"PC-B08-OPS","in_port":"FastEthernet0/19","out_port":"GigabitEthernet0/1","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84278,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0/19 receives the frame."},{"layer":2,"inbound":true,"description":"Port security is enabled on this port. The device checks the frame against port security."},{"layer":2,"inbound":true,"description":"This port already has a MAC entry for this MAC address. The frame passes port security."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Switch sends out the frame to that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":7,"device":"PC-B08-OPS","previous_device":null,"in_port":null,"out_port":"FastEthernet0","source":"PC-B08-OPS","destination":"SRV-MGMT","sim_time":84279,"transit_time":0,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":false,"description":"The device takes out this frame from the buffer and sends it."},{"layer":1,"inbound":false,"description":"FastEthernet0 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":8,"device":"CORE-01","previous_device":"DIST-01","in_port":"GigabitEthernet1/0/1","out_port":"GigabitEthernet1/0/22","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84279,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame is neither LACP or a PAgP type."},{"layer":2,"inbound":true,"description":"Receiving on the port channel GigabitEthernet1/0/1."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"The frame destination MAC address matches the MAC address of the active VLAN interface."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The receiving port has an inbound traffic access-list with an ID of CAMPUS-UNAUTH-IN. The device checks the packet against the access-list."},{"layer":3,"inbound":true,"description":"The packet matches the criteria of the following statement: permit ip any any. The packet is permitted."},{"layer":3,"inbound":true,"description":"The device looks up the destination IP address in the routing table."},{"layer":3,"inbound":false,"description":"The routing table finds a routing entry to the destination IP address."},{"layer":3,"inbound":false,"description":"The destination network is directly connected. The device sets destination as the next-hop."},{"layer":3,"inbound":false,"description":"The device decrements the TTL on the packet."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":2,"inbound":false,"description":"The Multilayer Switch uses the active VLAN interface as the outgoing VLAN number."},{"layer":2,"inbound":false,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is an access port. Multilayer Switch sends the frame out that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/22 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":9,"device":"DIST-01","previous_device":"ACC-02","in_port":"GigabitEthernet1/0/4","out_port":"GigabitEthernet1/0/1","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84279,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/4 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":2,"inbound":true,"description":"Sending with a load balance 6 in the channel Port-channel1."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":10,"device":"ACC-02","previous_device":"PC-B08-OPS","in_port":"FastEthernet0/19","out_port":"GigabitEthernet0/1","source":"PC-B08-OPS","destination":"SRV-MGMT","sim_time":84279,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0/19 receives the frame."},{"layer":2,"inbound":true,"description":"Port security is enabled on this port. The device checks the frame against port security."},{"layer":2,"inbound":true,"description":"This port already has a MAC entry for this MAC address. The frame passes port security."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Switch sends out the frame to that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":11,"device":"SRV-DMZ","previous_device":"CORE-01","in_port":"FastEthernet0","out_port":"FastEthernet0","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84280,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The packet's destination IP address matches the device's IP address or the broadcast address. The device de-encapsulates the packet."},{"layer":3,"inbound":true,"description":"The packet is an ICMP packet. The ICMP process processes it."},{"layer":3,"inbound":true,"description":"The ICMP process received an Echo Request message."},{"layer":3,"inbound":false,"description":"The ICMP process replies to the Echo Request by setting ICMP type to Echo Reply."},{"layer":3,"inbound":false,"description":"The ICMP process sends an Echo Reply."},{"layer":3,"inbound":false,"description":"The destination IP address 10.24.50.108 is not in the same subnet and is not the broadcast address."},{"layer":3,"inbound":false,"description":"The default gateway is set. The device sets the next-hop to default gateway."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"FastEthernet0 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":12,"device":"CORE-01","previous_device":"DIST-01","in_port":"GigabitEthernet1/0/1","out_port":"GigabitEthernet1/0/23","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84280,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame is neither LACP or a PAgP type."},{"layer":2,"inbound":true,"description":"Receiving on the port channel GigabitEthernet1/0/1."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"The frame destination MAC address matches the MAC address of the active VLAN interface."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The receiving port has an inbound traffic access-list with an ID of CAMPUS-UNAUTH-IN. The device checks the packet against the access-list."},{"layer":3,"inbound":true,"description":"The packet matches the criteria of the following statement: permit ip any any. The packet is permitted."},{"layer":3,"inbound":true,"description":"The device looks up the destination IP address in the routing table."},{"layer":3,"inbound":false,"description":"The routing table finds a routing entry to the destination IP address."},{"layer":3,"inbound":false,"description":"The device decrements the TTL on the packet."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/23 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":13,"device":"DIST-01","previous_device":"ACC-02","in_port":"GigabitEthernet1/0/4","out_port":"GigabitEthernet1/0/1","source":"PC-B08-OPS","destination":"SRV-MGMT","sim_time":84280,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/4 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":2,"inbound":true,"description":"Sending with a load balance 6 in the channel Port-channel1."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":14,"device":"CORE-01","previous_device":"SRV-DMZ","in_port":"GigabitEthernet1/0/22","out_port":"GigabitEthernet1/0/2","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84281,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/22 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"The frame destination MAC address matches the MAC address of the active VLAN interface."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The receiving port has an inbound traffic access-list with an ID of CAMPUS-UNAUTH-IN. The device checks the packet against the access-list."},{"layer":3,"inbound":true,"description":"The packet matches the criteria of the following statement: permit ip any any. The packet is permitted."},{"layer":3,"inbound":true,"description":"The device looks up the destination IP address in the routing table."},{"layer":3,"inbound":false,"description":"The routing table finds a routing entry to the destination IP address."},{"layer":3,"inbound":false,"description":"The destination network is directly connected. The device sets destination as the next-hop."},{"layer":3,"inbound":false,"description":"The device decrements the TTL on the packet."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":2,"inbound":false,"description":"The Multilayer Switch uses the active VLAN interface as the outgoing VLAN number."},{"layer":2,"inbound":false,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":2,"inbound":true,"description":"Sending with a load balance 6 in the channel Port-channel1."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/2 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":15,"device":"EDGE-01","previous_device":"CORE-01","in_port":"GigabitEthernet0/0","out_port":"GigabitEthernet0/1","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84281,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet0/0 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The device looks up the destination IP address in the CEF table."},{"layer":3,"inbound":false,"description":"The CEF table has an entry for the destination IP address."},{"layer":3,"inbound":false,"description":"The device decrements the TTL on the packet."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the adjacency table. The device sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"GigabitEthernet0/1 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":16,"device":"CORE-01","previous_device":"DIST-01","in_port":"GigabitEthernet1/0/1","out_port":null,"source":"PC-B08-OPS","destination":"SRV-MGMT","sim_time":84281,"transit_time":1,"sent":false,"accepted":false,"dropped":true,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame is neither LACP or a PAgP type."},{"layer":2,"inbound":true,"description":"Receiving on the port channel GigabitEthernet1/0/1."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"The frame destination MAC address matches the MAC address of the active VLAN interface."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The receiving port has an inbound traffic access-list with an ID of CAMPUS-UNAUTH-IN. The device checks the packet against the access-list."},{"layer":3,"inbound":true,"description":"The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"dropped"},{"index":17,"device":"CORE-01","previous_device":null,"in_port":null,"out_port":null,"source":"CORE-01","destination":"10.24.50.108","sim_time":84282,"transit_time":0,"sent":false,"accepted":false,"dropped":false,"buffered":true,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":3,"inbound":false,"description":"The device sends back an ICMP Administratively Prohibited Unreachable message."},{"layer":3,"inbound":false,"description":"The device looks up the destination IP address in the routing table."},{"layer":3,"inbound":false,"description":"The routing table finds a routing entry to the destination IP address."},{"layer":3,"inbound":false,"description":"The destination network is directly connected. The device sets destination as the next-hop."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":2,"inbound":false,"description":"The Multilayer Switch uses the active VLAN interface as the outgoing VLAN number."},{"layer":2,"inbound":false,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":2,"inbound":true,"description":"Sending with a load balance 6 in the channel Port-channel1."},{"layer":1,"inbound":false,"description":"The port GigabitEthernet1/0/2 is sending another frame at this time. The device buffers the frame to be sent later."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"buffered"},{"index":18,"device":"DIST-01","previous_device":"CORE-01","in_port":"GigabitEthernet1/0/2","out_port":"GigabitEthernet1/0/4","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84282,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/2 receives the frame."},{"layer":2,"inbound":true,"description":"The frame is neither LACP or a PAgP type."},{"layer":2,"inbound":true,"description":"Receiving on the port channel GigabitEthernet1/0/2."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/4 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":19,"device":"SRV-INTERNET","previous_device":"EDGE-01","in_port":"FastEthernet0","out_port":"FastEthernet0","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84282,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The packet's destination IP address matches the device's IP address or the broadcast address. The device de-encapsulates the packet."},{"layer":3,"inbound":true,"description":"The packet is an ICMP packet. The ICMP process processes it."},{"layer":3,"inbound":true,"description":"The ICMP process received an Echo Request message."},{"layer":3,"inbound":false,"description":"The ICMP process replies to the Echo Request by setting ICMP type to Echo Reply."},{"layer":3,"inbound":false,"description":"The ICMP process sends an Echo Reply."},{"layer":3,"inbound":false,"description":"The destination IP address 10.24.50.108 is not in the same subnet and is not the broadcast address."},{"layer":3,"inbound":false,"description":"The default gateway is set. The device sets the next-hop to default gateway."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"FastEthernet0 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":20,"device":"CORE-01","previous_device":null,"in_port":null,"out_port":"GigabitEthernet1/0/2","source":"CORE-01","destination":"10.24.50.108","sim_time":84283,"transit_time":0,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":false,"description":"The device takes out this frame from the buffer and sends it."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/2 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":21,"device":"ACC-02","previous_device":"DIST-01","in_port":"GigabitEthernet0/1","out_port":"FastEthernet0/19","source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84283,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is an access port. Switch sends the frame out that port."},{"layer":1,"inbound":false,"description":"FastEthernet0/19 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":22,"device":"DIST-01","previous_device":"CORE-01","in_port":"GigabitEthernet1/0/2","out_port":"GigabitEthernet1/0/4","source":"CORE-01","destination":"10.24.50.108","sim_time":84283,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/2 receives the frame."},{"layer":2,"inbound":true,"description":"The frame is neither LACP or a PAgP type."},{"layer":2,"inbound":true,"description":"Receiving on the port channel GigabitEthernet1/0/2."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/4 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":23,"device":"EDGE-01","previous_device":"SRV-INTERNET","in_port":"GigabitEthernet0/1","out_port":"GigabitEthernet0/0","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84283,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The device looks up the destination IP address in the CEF table."},{"layer":3,"inbound":false,"description":"The CEF table has an entry for the destination IP address."},{"layer":3,"inbound":false,"description":"The device decrements the TTL on the packet."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the adjacency table. The device sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":1,"inbound":false,"description":"GigabitEthernet0/0 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":24,"device":"PC-B08-OPS","previous_device":"ACC-02","in_port":"FastEthernet0","out_port":null,"source":"PC-B08-OPS","destination":"SRV-DMZ","sim_time":84284,"transit_time":1,"sent":false,"accepted":true,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The packet's destination IP address matches the device's IP address or the broadcast address. The device de-encapsulates the packet."},{"layer":3,"inbound":true,"description":"The packet is an ICMP packet. The ICMP process processes it."},{"layer":3,"inbound":true,"description":"The ICMP process received an Echo Reply message."},{"layer":3,"inbound":true,"description":"The Ping process received an Echo Reply message."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"accepted"},{"index":25,"device":"ACC-02","previous_device":"DIST-01","in_port":"GigabitEthernet0/1","out_port":"FastEthernet0/19","source":"CORE-01","destination":"10.24.50.108","sim_time":84284,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is an access port. Switch sends the frame out that port."},{"layer":1,"inbound":false,"description":"FastEthernet0/19 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":26,"device":"CORE-01","previous_device":"EDGE-01","in_port":"GigabitEthernet1/0/23","out_port":"GigabitEthernet1/0/2","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84284,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/23 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The receiving port has an inbound traffic access-list with an ID of CAMPUS-UNAUTH-IN. The device checks the packet against the access-list."},{"layer":3,"inbound":true,"description":"The packet matches the criteria of the following statement: permit ip any any. The packet is permitted."},{"layer":3,"inbound":true,"description":"The device looks up the destination IP address in the routing table."},{"layer":3,"inbound":false,"description":"The routing table finds a routing entry to the destination IP address."},{"layer":3,"inbound":false,"description":"The destination network is directly connected. The device sets destination as the next-hop."},{"layer":3,"inbound":false,"description":"The device decrements the TTL on the packet."},{"layer":2,"inbound":false,"description":"The next-hop IP address is a unicast. The ARP process looks it up in the ARP table."},{"layer":2,"inbound":false,"description":"The next-hop IP address is in the ARP table. The ARP process sets the frame's destination MAC address to the one found in the table."},{"layer":2,"inbound":false,"description":"The device encapsulates the PDU into an Ethernet frame."},{"layer":2,"inbound":false,"description":"The Multilayer Switch uses the active VLAN interface as the outgoing VLAN number."},{"layer":2,"inbound":false,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":2,"inbound":true,"description":"Sending with a load balance 6 in the channel Port-channel1."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/2 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":27,"device":"PC-B08-OPS","previous_device":"ACC-02","in_port":"FastEthernet0","out_port":null,"source":"CORE-01","destination":"10.24.50.108","sim_time":84285,"transit_time":1,"sent":false,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":true,"decisions":[{"layer":1,"inbound":true,"description":"FastEthernet0 receives the frame."},{"layer":2,"inbound":true,"description":"The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address."},{"layer":2,"inbound":true,"description":"The device decapsulates the PDU from the Ethernet frame."},{"layer":3,"inbound":true,"description":"The packet's destination IP address matches the device's IP address or the broadcast address. The device de-encapsulates the packet."},{"layer":3,"inbound":true,"description":"The packet is an ICMP packet. The ICMP process processes it."},{"layer":3,"inbound":true,"description":"The ICMP process received an Administratively Prohibited Unreachable message."},{"layer":3,"inbound":true,"description":"The Ping process received an Echo Reply message."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"unexpected"},{"index":28,"device":"DIST-01","previous_device":"CORE-01","in_port":"GigabitEthernet1/0/2","out_port":"GigabitEthernet1/0/4","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84285,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet1/0/2 receives the frame."},{"layer":2,"inbound":true,"description":"The frame is neither LACP or a PAgP type."},{"layer":2,"inbound":true,"description":"Receiving on the port channel GigabitEthernet1/0/2."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Multilayer Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Multilayer Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is a trunk port and the incoming port VLAN number is allowed in the trunk. Multilayer Switch sends out the frame to that port."},{"layer":1,"inbound":false,"description":"GigabitEthernet1/0/4 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"},{"index":29,"device":"ACC-02","previous_device":"DIST-01","in_port":"GigabitEthernet0/1","out_port":"FastEthernet0/19","source":"PC-B08-OPS","destination":"SRV-INTERNET","sim_time":84286,"transit_time":1,"sent":true,"accepted":false,"dropped":false,"buffered":false,"in_transit":false,"collided_at_device":false,"collided_on_link":false,"not_forwarded":false,"unexpected":false,"decisions":[{"layer":1,"inbound":true,"description":"GigabitEthernet0/1 receives the frame."},{"layer":2,"inbound":true,"description":"The frame source MAC address was found in the MAC table of Switch."},{"layer":2,"inbound":true,"description":"This is a unicast frame. Switch looks in its MAC table for the destination MAC address."},{"layer":2,"inbound":false,"description":"The outgoing port is an access port. Switch sends the frame out that port."},{"layer":1,"inbound":false,"description":"FastEthernet0/19 sends out the frame."}],"traffic_type":"ICMP","endpoints_from":"pdu","status":"sent"}],"summary":"⚠ 2 frame(s) did not reach their destination. The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped.; The Ping process received an Echo Reply message."},"summary":"PC-B08-OPS → SRV-MGMT: ⚠ 2 frame(s) did not reach their destination. The packet matches the criteria of the following statement: deny ip any 10.24.70.0 0.0.0.255. The packet is denied and dropped.; The Ping process received an Echo Reply message."}
+
+p2intervlan-ping
+PC-B03-GV (Command Prompt) — 1 command(s): 1 TIMEOUT
+
+> ping 10.24.30.106    [TIMEOUT]
+Pinging 10.24.30.106 with 32 bytes of data:
+
+Reply from 10.24.30.106: bytes=32 time=42ms TTL=127
+
+Ping statistics for 10.24.30.106:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 42ms, Maximum = 42ms, Average = 42ms
+
+Control-C
+^C
+  ↳ aborted after 45s without the prompt coming back
+
+Final prompt: C:\>  (mode: user)
+
+p2pc-ping-help
+PC-B03-GV (Command Prompt) — 1 command(s): 1 ok
+
+> ping    [ok]
+Cisco Packet Tracer PC Ping
+
+Usage: ping [-n count | -v TOS | -t ] target
+
+Final prompt: C:\>  (mode: user)
+
+p2intervlan-ping-single
+PC-B03-GV (Command Prompt) — 1 command(s): 1 ok
+
+> ping -n 1 10.24.30.106    [ok]
+Pinging 10.24.30.106 with 32 bytes of data:
+
+Reply from 10.24.30.106: bytes=32 time=14ms TTL=127
+
+Ping statistics for 10.24.30.106:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 14ms, Maximum = 14ms, Average = 14ms
+
+Final prompt: C:\>  (mode: user)

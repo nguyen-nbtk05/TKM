@@ -1,0 +1,92 @@
+P2 live prototype observations, Packet Tracer 9.0.1.0858, 2026-11-24.
+Source projects: campus-prototype-working.pkt and explicitly named diagnostic/recovery checkpoints. Final accepted prototype is pending PRO-09. Runtime output is retained unmodified. Initial failures and successful retries are distinct records.
+
+p2initial-pt_project_metadata
+{"found":true,"saved_filename":"","pt_version":"9.0.1.0858","description":"","devices":0,"links":0,"updated_description":false,"summary":"0 device(s), 0 link(s). Project NOT saved — use pt_save_project to persist it."}
+
+p2initial-pt_query_topology
+DEVICES:0|LINKS:0
+
+
+p2prototype-inventory
+=== Topology Export: 16 devices, 18 links ===
+
+  CORE-01 [3650-24PS] @ (667, 82)
+    GigabitEthernet1/0/1 [linked]
+    GigabitEthernet1/0/2 [linked]
+    GigabitEthernet1/0/3 [linked]
+    GigabitEthernet1/0/4 [linked]
+    GigabitEthernet1/0/21 [linked]
+    GigabitEthernet1/0/22 [linked]
+    GigabitEthernet1/0/23 [linked]
+    Vlan10 IP=10.24.10.1/255.255.255.0
+    Vlan20 IP=10.24.20.1/255.255.255.0
+    Vlan30 IP=10.24.30.1/255.255.255.0
+    Vlan40 IP=10.24.40.1/255.255.255.0
+    Vlan50 IP=10.24.50.1/255.255.255.0
+    Vlan60 IP=10.24.60.1/255.255.255.0
+    Vlan70 IP=10.24.70.1/255.255.255.0
+  Power Distribution Device0 [Power Distribution Device] @ (3897, 3885)
+  DIST-01 [3650-24PS] @ (387, 212)
+    GigabitEthernet1/0/1 [linked]
+    GigabitEthernet1/0/2 [linked]
+    GigabitEthernet1/0/3 [linked]
+    GigabitEthernet1/0/4 [linked]
+  DIST-02 [3650-24PS] @ (947, 212)
+    GigabitEthernet1/0/1 [linked]
+    GigabitEthernet1/0/2 [linked]
+    GigabitEthernet1/0/3 [linked]
+    GigabitEthernet1/0/4 [linked]
+  ACC-01 [2960-24TT] @ (367, 318)
+    FastEthernet0/1 [linked]
+    FastEthernet0/13 [linked]
+    FastEthernet0/14 [linked]
+    GigabitEthernet0/1 [linked]
+    GigabitEthernet0/2 [linked]
+  ACC-02 [2960-24TT] @ (967, 318)
+    FastEthernet0/1 [linked]
+    FastEthernet0/7 [linked]
+    FastEthernet0/19 [linked]
+    GigabitEthernet0/1 [linked]
+    GigabitEthernet0/2 [linked]
+  EDGE-01 [2911] @ (1077, 85)
+    GigabitEthernet0/0 IP=10.24.254.2/255.255.255.252 [linked]
+    GigabitEthernet0/1 IP=198.51.100.1/255.255.255.0 [linked]
+  SRV-MGMT [Server-PT] @ (500, 74)
+    FastEthernet0 IP=10.24.70.10/255.255.255.0 [linked]
+  SRV-DMZ [Server-PT] @ (820, 74)
+    FastEthernet0 IP=10.24.60.10/255.255.255.0 [linked]
+  SRV-INTERNET [Server-PT] @ (1280, 74)
+    FastEthernet0 IP=198.51.100.10/255.255.255.0 [linked]
+  PC-A1-AUTH [PC-PT] @ (187, 387)
+    FastEthernet0 IP=10.24.10.101/255.255.255.0 [linked]
+  PC-B03-GV [PC-PT] @ (357, 387)
+    FastEthernet0 IP=10.24.20.103/255.255.255.0 [linked]
+  PC-B03-VPK [PC-PT] @ (527, 387)
+    FastEthernet0 IP=10.24.10.203/255.255.255.0 [linked]
+  PC-B05-LAB [PC-PT] @ (847, 387)
+    FastEthernet0 IP=10.24.40.105/255.255.255.0 [linked]
+  PC-B06-SV [PC-PT] @ (1017, 387)
+    FastEthernet0 IP=10.24.30.106/255.255.255.0 [linked]
+  PC-B08-OPS [PC-PT] @ (1187, 387)
+    FastEthernet0 IP=10.24.50.108/255.255.255.0 [linked]
+
+--- Links ---
+  CORE-01:GigabitEthernet1/0/1  <--[cross]-->  DIST-01:GigabitEthernet1/0/1
+  CORE-01:GigabitEthernet1/0/2  <--[cross]-->  DIST-01:GigabitEthernet1/0/2
+  CORE-01:GigabitEthernet1/0/3  <--[cross]-->  DIST-02:GigabitEthernet1/0/1
+  CORE-01:GigabitEthernet1/0/4  <--[cross]-->  DIST-02:GigabitEthernet1/0/2
+  ACC-01:GigabitEthernet0/1  <--[cross]-->  DIST-01:GigabitEthernet1/0/3
+  ACC-01:GigabitEthernet0/2  <--[cross]-->  DIST-02:GigabitEthernet1/0/3
+  ACC-02:GigabitEthernet0/1  <--[cross]-->  DIST-01:GigabitEthernet1/0/4
+  ACC-02:GigabitEthernet0/2  <--[cross]-->  DIST-02:GigabitEthernet1/0/4
+  CORE-01:GigabitEthernet1/0/21  <--[straight]-->  SRV-MGMT:FastEthernet0
+  CORE-01:GigabitEthernet1/0/22  <--[straight]-->  SRV-DMZ:FastEthernet0
+  CORE-01:GigabitEthernet1/0/23  <--[straight]-->  EDGE-01:GigabitEthernet0/0
+  EDGE-01:GigabitEthernet0/1  <--[cross]-->  SRV-INTERNET:FastEthernet0
+  PC-A1-AUTH:FastEthernet0  <--[straight]-->  ACC-01:FastEthernet0/1
+  PC-B03-GV:FastEthernet0  <--[straight]-->  ACC-01:FastEthernet0/13
+  PC-B03-VPK:FastEthernet0  <--[straight]-->  ACC-01:FastEthernet0/14
+  PC-B05-LAB:FastEthernet0  <--[straight]-->  ACC-02:FastEthernet0/1
+  PC-B06-SV:FastEthernet0  <--[straight]-->  ACC-02:FastEthernet0/7
+  PC-B08-OPS:FastEthernet0  <--[straight]-->  ACC-02:FastEthernet0/19

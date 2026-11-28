@@ -1,0 +1,1889 @@
+P3 | 2026-11-25 | PT 9.0.1.0858 | reopen
+Expected root CORE-01 00E0.8F7E.4BBE for every carried VLAN. Access Gi0/1 Root FWD, Gi0/2 Altn BLK. Distribution Po uplink Root FWD, downlinks to Access Desg FWD. CORE server ports and Po Desg FWD.
+Device | VLAN | Root bridge | Root path cost | Observed roles | Result
+CORE-01 | 10 | 00E0.8F7E.4BBE | local | Po1=Desg FWD, Po2=Desg FWD | PASS
+CORE-01 | 20 | 00E0.8F7E.4BBE | local | Po1=Desg FWD, Po2=Desg FWD | PASS
+CORE-01 | 30 | 00E0.8F7E.4BBE | local | Po1=Desg FWD, Po2=Desg FWD | PASS
+CORE-01 | 40 | 00E0.8F7E.4BBE | local | Po1=Desg FWD, Po2=Desg FWD | PASS
+CORE-01 | 50 | 00E0.8F7E.4BBE | local | Po1=Desg FWD, Po2=Desg FWD | PASS
+CORE-01 | 60 | 00E0.8F7E.4BBE | local | Gi1/0/22=Desg FWD | PASS
+CORE-01 | 70 | 00E0.8F7E.4BBE | local | Gi1/0/21=Desg FWD | PASS
+CORE-01 | 999 | 00E0.8F7E.4BBE | local | Po1=Desg FWD, Po2=Desg FWD | PASS
+DIST-01 | 10 | 00E0.8F7E.4BBE | 3 | Po1=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/9=Desg FWD | PASS
+DIST-01 | 20 | 00E0.8F7E.4BBE | 3 | Po1=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-01 | 30 | 00E0.8F7E.4BBE | 3 | Po1=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-01 | 40 | 00E0.8F7E.4BBE | 3 | Po1=Root FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-01 | 50 | 00E0.8F7E.4BBE | 3 | Po1=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-01 | 999 | 00E0.8F7E.4BBE | 3 | Po1=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-02 | 10 | 00E0.8F7E.4BBE | 3 | Po2=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/9=Desg FWD | PASS
+DIST-02 | 20 | 00E0.8F7E.4BBE | 3 | Po2=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-02 | 30 | 00E0.8F7E.4BBE | 3 | Po2=Root FWD, Gi1/0/3=Altn BLK, Gi1/0/4=Altn BLK, Gi1/0/5=Altn BLK, Gi1/0/6=Desg FWD, Gi1/0/7=Altn BLK, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Altn BLK | FAIL
+DIST-02 | 40 | 00E0.8F7E.4BBE | 3 | Po2=Root FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+DIST-02 | 50 | 00E0.8F7E.4BBE | 3 | Po2=Root FWD, Gi1/0/3=Altn BLK, Gi1/0/4=Desg FWD, Gi1/0/5=Altn BLK, Gi1/0/6=Altn BLK, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Altn BLK | FAIL
+DIST-02 | 999 | 00E0.8F7E.4BBE | 3 | Po2=Root FWD, Gi1/0/3=Desg FWD, Gi1/0/4=Desg FWD, Gi1/0/5=Desg FWD, Gi1/0/6=Desg FWD, Gi1/0/7=Desg FWD, Gi1/0/8=Desg FWD, Gi1/0/9=Desg FWD, Gi1/0/10=Desg FWD | PASS
+ACC-01 | 10 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-01 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-01 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-01 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-01 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-02 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-02 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-02 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-02 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-02 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-03 | 10 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-03 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-03 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-03 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-03 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-03 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-04 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-04 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-04 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-04 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-04 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-05 | 10 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-05 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-05 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-05 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-05 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-05 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-06 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-06 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-06 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-06 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-06 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-07 | 10 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-07 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-07 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-07 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-07 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-07 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-08 | 20 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-08 | 30 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-08 | 40 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+ACC-08 | 50 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Desg FWD | FAIL
+ACC-08 | 999 | 00E0.8F7E.4BBE | 7 | Gi0/1=Root FWD, Gi0/2=Altn BLK | PASS
+
+CORE-01 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+CORE-01#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4106  (priority 4096 sys-id-ext 10)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 3         128.29   P2p
+Po2              Desg FWD 3         128.30   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4116  (priority 4096 sys-id-ext 20)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 3         128.29   P2p
+Po2              Desg FWD 3         128.30   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4126  (priority 4096 sys-id-ext 30)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 3         128.29   P2p
+Po2              Desg FWD 3         128.30   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4136  (priority 4096 sys-id-ext 40)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 3         128.29   P2p
+Po2              Desg FWD 3         128.30   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4146  (priority 4096 sys-id-ext 50)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 3         128.29   P2p
+Po2              Desg FWD 3         128.30   P2p
+
+VLAN0060
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4156
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4156  (priority 4096 sys-id-ext 60)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/22         Desg FWD 19        128.22   P2p
+
+VLAN0070
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4166
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    4166  (priority 4096 sys-id-ext 70)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/21         Desg FWD 19        128.21   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    5095  (priority 4096 sys-id-ext 999)
+             Address     00E0.8F7E.4BBE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 3         128.29   P2p
+Po2              Desg FWD 3         128.30   P2p
+
+CORE-01#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+Po2         on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,50,999
+Po2         10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,50,999
+Po2         10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,50,999
+Po2         10,20,30,40,50,999
+
+CORE-01#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P) 
+2      Po2(SU)           LACP   Gig1/0/3(P) Gig1/0/4(P)
+
+Final prompt: CORE-01#  (mode: enable)
+
+DIST-01 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-01#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8202  (priority 8192 sys-id-ext 10)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Po1              Root FWD 3         128.29   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8212  (priority 8192 sys-id-ext 20)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po1              Root FWD 3         128.29   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8222  (priority 8192 sys-id-ext 30)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po1              Root FWD 3         128.29   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8232  (priority 8192 sys-id-ext 40)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po1              Root FWD 3         128.29   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8242  (priority 8192 sys-id-ext 50)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po1              Root FWD 3         128.29   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    9191  (priority 8192 sys-id-ext 999)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po1              Root FWD 3         128.29   P2p
+
+DIST-01#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+Gig1/0/3    on           802.1q         trunking      999
+Gig1/0/4    on           802.1q         trunking      999
+Gig1/0/5    on           802.1q         trunking      999
+Gig1/0/6    on           802.1q         trunking      999
+Gig1/0/7    on           802.1q         trunking      999
+Gig1/0/8    on           802.1q         trunking      999
+Gig1/0/9    on           802.1q         trunking      999
+Gig1/0/10   on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+Gig1/0/7    10,20,30,40,50,999
+Gig1/0/8    20,30,40,50,999
+Gig1/0/9    10,20,30,40,50,999
+Gig1/0/10   20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+Gig1/0/7    10,20,30,40,50,999
+Gig1/0/8    20,30,40,50,999
+Gig1/0/9    10,20,30,40,50,999
+Gig1/0/10   20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+Gig1/0/7    10,20,30,40,50,999
+Gig1/0/8    20,30,40,50,999
+Gig1/0/9    10,20,30,40,50,999
+Gig1/0/10   20,30,40,50,999
+
+DIST-01#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P)
+
+Final prompt: DIST-01#  (mode: enable)
+
+DIST-02 (CLI) — 4 command(s): 4 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-02#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12298  (priority 12288 sys-id-ext 10)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Po2              Root FWD 3         128.29   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12308  (priority 12288 sys-id-ext 20)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po2              Root FWD 3         128.29   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12318  (priority 12288 sys-id-ext 30)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Altn BLK 4         128.3    P2p
+Gi1/0/4          Altn BLK 4         128.4    P2p
+Gi1/0/5          Altn BLK 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Altn BLK 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Altn BLK 4         128.10   P2p
+Po2              Root FWD 3         128.29   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12328  (priority 12288 sys-id-ext 40)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po2              Root FWD 3         128.29   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12338  (priority 12288 sys-id-ext 50)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Altn BLK 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Altn BLK 4         128.5    P2p
+Gi1/0/6          Altn BLK 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Altn BLK 4         128.10   P2p
+Po2              Root FWD 3         128.29   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    13287  (priority 12288 sys-id-ext 999)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Po2              Root FWD 3         128.29   P2p
+
+DIST-02#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Po2         on           802.1q         trunking      999
+Gig1/0/3    on           802.1q         trunking      999
+Gig1/0/4    on           802.1q         trunking      999
+Gig1/0/5    on           802.1q         trunking      999
+Gig1/0/6    on           802.1q         trunking      999
+Gig1/0/7    on           802.1q         trunking      999
+Gig1/0/8    on           802.1q         trunking      999
+Gig1/0/9    on           802.1q         trunking      999
+Gig1/0/10   on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po2         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+Gig1/0/7    10,20,30,40,50,999
+Gig1/0/8    20,30,40,50,999
+Gig1/0/9    10,20,30,40,50,999
+Gig1/0/10   20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Po2         10,20,30,40,50,999
+Gig1/0/3    10,20,30,50,999
+Gig1/0/4    20,30,40,50,999
+Gig1/0/5    10,20,30,40,50,999
+Gig1/0/6    20,30,40,50,999
+Gig1/0/7    10,20,30,40,50,999
+Gig1/0/8    20,30,40,50,999
+Gig1/0/9    10,20,30,40,50,999
+Gig1/0/10   20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po2         10,20,30,40,50,999
+Gig1/0/3    10,20,999
+Gig1/0/4    20,40,50,999
+Gig1/0/5    10,20,40,999
+Gig1/0/6    20,30,40,999
+Gig1/0/7    10,20,40,50,999
+Gig1/0/8    20,30,40,50,999
+Gig1/0/9    10,20,30,40,50,999
+Gig1/0/10   20,40,999
+
+DIST-02#show etherchannel summary    [ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P)
+
+Final prompt: DIST-02#  (mode: enable)
+
+ACC-01 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-01#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00E0.F75C.45E5
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+Fa0/14           Desg FWD 19        128.14   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00E0.F75C.45E5
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     00E0.F75C.45E5
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     00E0.F75C.45E5
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+Fa0/19           Desg FWD 19        128.19   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     00E0.F75C.45E5
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-01#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,50,999
+Gig0/2      10,20,30,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,50,999
+Gig0/2      10,20,30,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,50,999
+Gig0/2      30,50
+
+ACC-01#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/14        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-01#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  10    0002.1601.C464    SecureSticky                  Fa0/1        -
+  30    0001.969B.BCE3    SecureSticky                  Fa0/7        -
+  20    0001.6491.511B    SecureSticky                  Fa0/13       -
+  10    0001.63EE.87C1    SecureSticky                  Fa0/14       -
+  50    00D0.BC91.947D    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-01#  (mode: enable)
+
+ACC-02 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-02#show spanning-tree    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     0060.5C46.CBCB
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-02#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      30
+
+ACC-02#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-02#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    000C.8580.A669    SecureSticky                  Fa0/1        -
+  30    0002.1718.B754    SecureSticky                  Fa0/7        -
+  20    0010.1104.29ED    SecureSticky                  Fa0/13       -
+  50    0001.6464.30CA    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-02#  (mode: enable)
+
+ACC-03 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-03#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     0090.2B34.0D43
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     0090.2B34.0D43
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     0090.2B34.0D43
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0090.2B34.0D43
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0090.2B34.0D43
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     0090.2B34.0D43
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-03#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,40,50,999
+Gig0/2      30,50
+
+ACC-03#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/14        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-03#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    000B.BE3D.8046    SecureSticky                  Fa0/1        -
+  30    000A.F399.22B9    SecureSticky                  Fa0/7        -
+  20    000B.BE66.D34D    SecureSticky                  Fa0/13       -
+  10    0090.2B12.C339    SecureSticky                  Fa0/14       -
+  50    00D0.BC81.4260    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-03#  (mode: enable)
+
+ACC-04 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-04#show spanning-tree    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     000A.412E.D492
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     000A.412E.D492
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     000A.412E.D492
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     000A.412E.D492
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     000A.412E.D492
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-04#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      50
+
+ACC-04#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-04#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    0060.700D.C568    SecureSticky                  Fa0/1        -
+  30    0001.64DD.C8AB    SecureSticky                  Fa0/7        -
+  20    0001.6433.ED36    SecureSticky                  Fa0/13       -
+  50    0001.96CC.72DE    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-04#  (mode: enable)
+
+ACC-05 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-05#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-05#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,40,50,999
+Gig0/2      30
+
+ACC-05#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/14        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-05#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    000C.85E5.0838    SecureSticky                  Fa0/1        -
+  30    0001.C96C.8790    SecureSticky                  Fa0/7        -
+  20    0030.F2DC.4C22    SecureSticky                  Fa0/13       -
+  10    0001.C771.C24A    SecureSticky                  Fa0/14       -
+  50    000A.F352.38AA    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-05#  (mode: enable)
+
+ACC-06 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-06#show spanning-tree    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     0009.7CA1.052E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     0009.7CA1.052E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0009.7CA1.052E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0009.7CA1.052E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     0009.7CA1.052E
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-06#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      none
+
+ACC-06#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-06#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    0000.0C56.905B    SecureSticky                  Fa0/1        -
+  30    0090.2BC9.7C7C    SecureSticky                  Fa0/7        -
+  20    0001.9687.47D3    SecureSticky                  Fa0/13       -
+  50    000D.BD2E.6EBC    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-06#  (mode: enable)
+
+ACC-07 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-07#show spanning-tree    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     0010.1143.C9D6
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     0010.1143.C9D6
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     0010.1143.C9D6
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0010.1143.C9D6
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0010.1143.C9D6
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     0010.1143.C9D6
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-07#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,40,50,999
+Gig0/2      10,20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,40,50,999
+Gig0/2      none
+
+ACC-07#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/14        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-07#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    0001.C75A.2CD5    SecureSticky                  Fa0/1        -
+  30    0007.EC6E.188D    SecureSticky                  Fa0/7        -
+  20    000A.F3B4.E9E1    SecureSticky                  Fa0/13       -
+  10    00D0.BCA8.4029    SecureSticky                  Fa0/14       -
+  50    0010.113A.6E6C    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-07#  (mode: enable)
+
+ACC-08 (CLI) — 5 command(s): 5 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-08#show spanning-tree    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     0090.2125.C1E2
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0030
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4126
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     0090.2125.C1E2
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/7            Desg FWD 19        128.7    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0040
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4136
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32808  (priority 32768 sys-id-ext 40)
+             Address     0090.2125.C1E2
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4146
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0090.2125.C1E2
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/19           Desg FWD 19        128.19   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+VLAN0999
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    5095
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    33767  (priority 32768 sys-id-ext 999)
+             Address     0090.2125.C1E2
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-08#show interfaces trunk    [ok]
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      999
+Gig0/2      on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans allowed and active in management domain
+Gig0/1      20,30,40,50,999
+Gig0/2      20,30,40,50,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      20,30,40,50,999
+Gig0/2      30,50
+
+ACC-08#show port-security    [ok]
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        1          1                 0         Shutdown
+        Fa0/7        1          1                 0         Shutdown
+       Fa0/13        1          1                 0         Shutdown
+       Fa0/19        1          1                 0         Shutdown
+----------------------------------------------------------------------
+
+ACC-08#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    000B.BE21.DD19    SecureSticky                  Fa0/1        -
+  30    00D0.D32C.53DE    SecureSticky                  Fa0/7        -
+  20    0060.7014.B114    SecureSticky                  Fa0/13       -
+  50    0004.9ACD.2CC2    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-08#  (mode: enable)

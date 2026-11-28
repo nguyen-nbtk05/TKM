@@ -1,0 +1,1727 @@
+P5 | WEB-01 and BLD access controls | Cisco Packet Tracer 9.0.1.0858 | 2026-11-25
+Exact reopened campus-dlu.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+Each PC's IPv4, mask, gateway and sticky MAC were checked. DNS confirmation uses nslookup against the simulated SRV-DMZ. Fresh browser responses must contain the exact required text. Authorized sources also load the management HTTP page. Sequential denied tests follow in p5-management.txt.
+
+=== BLD-01 PC-A1-AUTH C1 10.24.10.101 VLAN 10 ACC-01 Fa0/1 AUTH-A1 ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true,"webMgmt":true}
+
+PC-A1-AUTH (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::202:16FF:FE01:C464
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.101
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0002.1601.C464
+   Link-local IPv6 Address.........: FE80::202:16FF:FE01:C464
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.101
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-99-55-C8-D2-00-02-16-01-C4-64
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0005.5EB6.B857
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-99-55-C8-D2-00-02-16-01-C4-64
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+DNS request timed out.
+	timeout was 15000 milli seconds.
+
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-A1-AUTH","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-A1-AUTH","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-A1-AUTH","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+=== BLD-02 PC-LIB-PUBLIC C1 10.24.30.102 VLAN 30 ACC-01 Fa0/7 SV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-LIB-PUBLIC (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:96FF:FE9B:BCE3
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.102
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.969B.BCE3
+   Link-local IPv6 Address.........: FE80::201:96FF:FE9B:BCE3
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.102
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-6A-EC-71-74-00-01-96-9B-BC-E3
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C772.A813
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-6A-EC-71-74-00-01-96-9B-BC-E3
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.30.1    [ok]
+Pinging 10.24.30.1 with 32 bytes of data:
+
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.30.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-LIB-PUBLIC","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-LIB-PUBLIC","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-03 PC-B03-GV C1 10.24.20.103 VLAN 20 ACC-01 Fa0/13 GV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B03-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:64FF:FE91:511B
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.103
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.6491.511B
+   Link-local IPv6 Address.........: FE80::201:64FF:FE91:511B
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.103
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-47-0A-49-34-00-01-64-91-51-1B
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.F9E1.7652
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-47-0A-49-34-00-01-64-91-51-1B
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B03-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B03-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-03-VPK PC-B03-VPK C1 10.24.10.203 VLAN 10 ACC-01 Fa0/14 AUTH-VPK ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true,"webMgmt":true}
+
+PC-B03-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:63FF:FEEE:87C1
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.203
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.63EE.87C1
+   Link-local IPv6 Address.........: FE80::201:63FF:FEEE:87C1
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.203
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-74-34-90-72-00-01-63-EE-87-C1
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.0C2C.E286
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-74-34-90-72-00-01-63-EE-87-C1
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B03-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B03-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+=== BLD-04 PC-B04-OPS C1 10.24.50.104 VLAN 50 ACC-01 Fa0/19 OPS ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B04-OPS (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::2D0:BCFF:FE91:947D
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.104
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.BC91.947D
+   Link-local IPv6 Address.........: FE80::2D0:BCFF:FE91:947D
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.104
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-68-B1-2D-07-00-D0-BC-91-94-7D
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.BA97.4EB9
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-68-B1-2D-07-00-D0-BC-91-94-7D
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.50.1    [ok]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B04-OPS","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B04-OPS","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-05 PC-B05-LAB C1 10.24.40.105 VLAN 40 ACC-02 Fa0/1 LAB ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B05-LAB (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::20C:85FF:FE80:A669
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.40.105
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.40.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000C.8580.A669
+   Link-local IPv6 Address.........: FE80::20C:85FF:FE80:A669
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.40.105
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.40.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-0A-B3-4C-04-00-0C-85-80-A6-69
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0005.5E89.EC84
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-0A-B3-4C-04-00-0C-85-80-A6-69
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.40.1    [ok]
+Pinging 10.24.40.1 with 32 bytes of data:
+
+Reply from 10.24.40.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.40.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.40.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B05-LAB","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B05-LAB","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-06 PC-B06-SV C1 10.24.30.106 VLAN 30 ACC-02 Fa0/7 SV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B06-SV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::202:17FF:FE18:B754
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.106
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0002.1718.B754
+   Link-local IPv6 Address.........: FE80::202:17FF:FE18:B754
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.106
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-42-57-2C-D7-00-02-17-18-B7-54
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.F7AC.C226
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-42-57-2C-D7-00-02-17-18-B7-54
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.30.1    [ok]
+Pinging 10.24.30.1 with 32 bytes of data:
+
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.30.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B06-SV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B06-SV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-07 PC-B07-GV C1 10.24.20.107 VLAN 20 ACC-02 Fa0/13 GV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B07-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::210:11FF:FE04:29ED
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.107
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0010.1104.29ED
+   Link-local IPv6 Address.........: FE80::210:11FF:FE04:29ED
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.107
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-B1-04-2A-CD-00-10-11-04-29-ED
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.9615.687A
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-B1-04-2A-CD-00-10-11-04-29-ED
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B07-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B07-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-08 PC-B08-OPS C1 10.24.50.108 VLAN 50 ACC-02 Fa0/19 OPS ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B08-OPS (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:64FF:FE64:30CA
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.108
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.6464.30CA
+   Link-local IPv6 Address.........: FE80::201:64FF:FE64:30CA
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.108
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-80-A8-90-DA-00-01-64-64-30-CA
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.2B9E.AADA
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-80-A8-90-DA-00-01-64-64-30-CA
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.50.1    [ok]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B08-OPS","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B08-OPS","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-09 PC-B09-LAB C1 10.24.40.109 VLAN 40 ACC-03 Fa0/1 LAB ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B09-LAB (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::20B:BEFF:FE3D:8046
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.40.109
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.40.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000B.BE3D.8046
+   Link-local IPv6 Address.........: FE80::20B:BEFF:FE3D:8046
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.40.109
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.40.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-21-A6-A9-9C-00-0B-BE-3D-80-46
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.42C9.95C2
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-21-A6-A9-9C-00-0B-BE-3D-80-46
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.40.1    [ok]
+Pinging 10.24.40.1 with 32 bytes of data:
+
+Reply from 10.24.40.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.40.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.40.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B09-LAB","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B09-LAB","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-10 PC-B10-SV C1 10.24.30.110 VLAN 30 ACC-03 Fa0/7 SV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B10-SV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::20A:F3FF:FE99:22B9
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.110
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000A.F399.22B9
+   Link-local IPv6 Address.........: FE80::20A:F3FF:FE99:22B9
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.110
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-1D-41-41-E2-00-0A-F3-99-22-B9
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.2B8A.AA72
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-1D-41-41-E2-00-0A-F3-99-22-B9
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.30.1    [ok]
+Pinging 10.24.30.1 with 32 bytes of data:
+
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.30.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B10-SV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B10-SV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-11 PC-B11-GV C1 10.24.20.111 VLAN 20 ACC-03 Fa0/13 GV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B11-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::20B:BEFF:FE66:D34D
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.111
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 000B.BE66.D34D
+   Link-local IPv6 Address.........: FE80::20B:BEFF:FE66:D34D
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.111
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-C8-CD-D9-48-00-0B-BE-66-D3-4D
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.B0E7.1C2C
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-C8-CD-D9-48-00-0B-BE-66-D3-4D
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B11-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B11-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-11-VPK PC-B11-VPK C1 10.24.10.211 VLAN 10 ACC-03 Fa0/14 AUTH-VPK ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true,"webMgmt":true}
+
+PC-B11-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::290:2BFF:FE12:C339
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.211
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.2B12.C339
+   Link-local IPv6 Address.........: FE80::290:2BFF:FE12:C339
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.211
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-71-88-61-D6-00-90-2B-12-C3-39
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.FF87.4048
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-71-88-61-D6-00-90-2B-12-C3-39
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B11-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B11-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B11-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+=== BLD-12 PC-B12-OPS C1 10.24.50.112 VLAN 50 ACC-03 Fa0/19 OPS ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B12-OPS (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::2D0:BCFF:FE81:4260
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.112
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.BC81.4260
+   Link-local IPv6 Address.........: FE80::2D0:BCFF:FE81:4260
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.112
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-40-CD-70-E5-00-D0-BC-81-42-60
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00D0.BC06.55DB
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-40-CD-70-E5-00-D0-BC-81-42-60
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.50.1    [ok]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B12-OPS","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B12-OPS","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-13 PC-B13-LAB C1 10.24.40.113 VLAN 40 ACC-04 Fa0/1 LAB ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B13-LAB (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::260:70FF:FE0D:C568
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.40.113
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.40.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.700D.C568
+   Link-local IPv6 Address.........: FE80::260:70FF:FE0D:C568
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.40.113
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.40.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-9A-EE-01-CB-00-60-70-0D-C5-68
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0060.2F19.0601
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-9A-EE-01-CB-00-60-70-0D-C5-68
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.40.1    [ok]
+Pinging 10.24.40.1 with 32 bytes of data:
+
+Reply from 10.24.40.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.40.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.40.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B13-LAB","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B13-LAB","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-14 PC-B14-SV C1 10.24.30.114 VLAN 30 ACC-04 Fa0/7 SV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B14-SV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:64FF:FEDD:C8AB
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.114
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.64DD.C8AB
+   Link-local IPv6 Address.........: FE80::201:64FF:FEDD:C8AB
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.30.114
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.30.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-29-00-78-93-00-01-64-DD-C8-AB
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.63EE.A8E0
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-29-00-78-93-00-01-64-DD-C8-AB
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.30.1    [ok]
+Pinging 10.24.30.1 with 32 bytes of data:
+
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.30.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.30.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B14-SV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B14-SV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-15 PC-B15-GV C1 10.24.20.115 VLAN 20 ACC-04 Fa0/13 GV ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B15-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:64FF:FE33:ED36
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.115
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.6433.ED36
+   Link-local IPv6 Address.........: FE80::201:64FF:FE33:ED36
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.115
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-98-7D-89-29-00-01-64-33-ED-36
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0000.0CCC.92B8
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-98-7D-89-29-00-01-64-33-ED-36
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B15-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B15-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+=== BLD-16 PC-B16-OPS C1 10.24.50.116 VLAN 50 ACC-04 Fa0/19 OPS ===
+
+{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}
+
+PC-B16-OPS (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:96FF:FECC:72DE
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.116
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.96CC.72DE
+   Link-local IPv6 Address.........: FE80::201:96FF:FECC:72DE
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.116
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4E-0D-0D-C7-00-01-96-CC-72-DE
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0003.E4D2.4E30
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-4E-0D-0D-C7-00-01-96-CC-72-DE
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.50.1    [ok]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B16-OPS","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B16-OPS","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}

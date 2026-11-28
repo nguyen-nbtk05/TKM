@@ -1,0 +1,167 @@
+P5 | Server-PT readback | 2026-11-25 | Cisco Packet Tracer 9.0.1.0858
+
+Exact reopened campus-dlu.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+
+Device panels, DNS A records and HTML served by the three simulated servers.
+
+{
+  "name": "SRV-MGMT",
+  "model": "Server-PT",
+  "type": 9,
+  "power": true,
+  "host": true,
+  "desktop": true,
+  "dhcp_flag": false,
+  "hostname": null,
+  "gateway": "10.24.70.1",
+  "ports": [
+    {
+      "name": "FastEthernet0",
+      "ip": "10.24.70.10",
+      "mask": "255.255.255.0",
+      "dhcp": false,
+      "mac": "0009.7CCB.DDEA",
+      "up": true,
+      "power": true,
+      "linked": true,
+      "ipv6": false,
+      "ipv6_auto": false,
+      "link_local": "FE80::209:7CFF:FECB:DDEA",
+      "ipv6_addresses": [],
+      "firewall": false,
+      "description": "",
+      "bandwidth_kbps": 100000,
+      "full_duplex": true
+    }
+  ],
+  "services": {
+    "DhcpServerMain": false,
+    "DnsServer": false,
+    "HttpServer": true,
+    "HttpsServer": false,
+    "TftpServer": true,
+    "FtpServer": true,
+    "SyslogServer": true,
+    "EmailServer": null,
+    "SmtpServer": true,
+    "Pop3Server": true,
+    "NtpServer": true
+  },
+  "dhcp_pools": 1
+}
+
+{
+  "name": "SRV-DMZ",
+  "model": "Server-PT",
+  "type": 9,
+  "power": true,
+  "host": true,
+  "desktop": true,
+  "dhcp_flag": false,
+  "hostname": null,
+  "gateway": "10.24.60.1",
+  "ports": [
+    {
+      "name": "FastEthernet0",
+      "ip": "10.24.60.10",
+      "mask": "255.255.255.0",
+      "dhcp": false,
+      "mac": "0002.1615.3139",
+      "up": true,
+      "power": true,
+      "linked": true,
+      "ipv6": false,
+      "ipv6_auto": false,
+      "link_local": "FE80::202:16FF:FE15:3139",
+      "ipv6_addresses": [],
+      "firewall": false,
+      "description": "",
+      "bandwidth_kbps": 100000,
+      "full_duplex": true
+    }
+  ],
+  "services": {
+    "DhcpServerMain": false,
+    "DnsServer": true,
+    "HttpServer": true,
+    "HttpsServer": false,
+    "TftpServer": true,
+    "FtpServer": true,
+    "SyslogServer": true,
+    "EmailServer": null,
+    "SmtpServer": true,
+    "Pop3Server": true,
+    "NtpServer": true
+  },
+  "dhcp_pools": 1
+}
+
+{
+  "name": "SRV-INTERNET",
+  "model": "Server-PT",
+  "type": 9,
+  "power": true,
+  "host": true,
+  "desktop": true,
+  "dhcp_flag": false,
+  "hostname": null,
+  "gateway": "198.51.100.1",
+  "ports": [
+    {
+      "name": "FastEthernet0",
+      "ip": "198.51.100.10",
+      "mask": "255.255.255.0",
+      "dhcp": false,
+      "mac": "0060.5CC8.5931",
+      "up": true,
+      "power": true,
+      "linked": true,
+      "ipv6": false,
+      "ipv6_auto": false,
+      "link_local": "FE80::260:5CFF:FEC8:5931",
+      "ipv6_addresses": [],
+      "firewall": false,
+      "description": "",
+      "bandwidth_kbps": 100000,
+      "full_duplex": true
+    }
+  ],
+  "services": {
+    "DhcpServerMain": false,
+    "DnsServer": false,
+    "HttpServer": true,
+    "HttpsServer": false,
+    "TftpServer": true,
+    "FtpServer": true,
+    "SyslogServer": true,
+    "EmailServer": null,
+    "SmtpServer": true,
+    "Pop3Server": true,
+    "NtpServer": true
+  },
+  "dhcp_pools": 1
+}
+
+DNS A records on SRV-DMZ
+
+{
+  "dlu.edu.vn": {
+    "type": "A",
+    "address": "10.24.60.10",
+    "present": true
+  },
+  "test.com": {
+    "type": "A",
+    "address": "198.51.100.10",
+    "present": true
+  }
+}
+
+SRV-MGMT index.html
+<!doctype html><html><head><meta charset="UTF-8"><title>DLU</title></head><body><p>DLU - Hệ thống quản trị đại học</p></body></html>
+
+SRV-DMZ index.html
+<!doctype html><html><head><meta charset="UTF-8"><title>DLU</title></head><body><p>Xin chào DLU - Bạn đang học môn thiết kế mạng</p></body></html>
+
+SRV-INTERNET index.html
+<!doctype html><html><head><meta charset="UTF-8"><title>DLU</title></head><body><p>Xin chào Internet, bạn đã truy cập Internet thành công</p></body></html>

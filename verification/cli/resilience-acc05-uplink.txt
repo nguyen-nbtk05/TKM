@@ -1,0 +1,1629 @@
+P5 | res-02-acc05 | 2026-11-25 | Cisco Packet Tracer 9.0.1.0858
+
+Operational copy /tmp/tkm-p5-4m8vjoc9/campus-p5-resilience.pkt opened from recoverable campus-services.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+
+Affected link ACC-05 GigabitEthernet0/1. Service probes PC-B19-VPK and PC-B19-GV. Fault measurements stay on the isolated copy.
+
+{"tag":"res-02-acc05","before":{"path":"DIST-01","full":true,"role":true},"baselineServices":{"pass":true,"service":{"entries":[["PC-B19-VPK",{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true,"webMgmt":true}],["PC-B19-GV",{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}]],"denied":true,"increase":[118,130],"control":true},"route":true},"down":{"interface":"GigabitEthernet0/1 is administratively down, line protocol is down (disabled)","physical":true,"downPath":"DIST-02","bundle":true,"role":true},"faultServices":{"pass":true,"service":{"entries":[["PC-B19-VPK",{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true,"webMgmt":true}],["PC-B19-GV",{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}]],"denied":true,"increase":[131,143],"control":true},"route":true},"restored":{"status":true,"path":"DIST-01","configMatches":true,"port":"GigabitEthernet0/1 is up, line protocol is up (connected)","bundle":true,"root":true},"recoveryServices":{"pass":true,"service":{"entries":[["PC-B19-VPK",{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true,"webMgmt":true}],["PC-B19-GV",{"address":true,"gateway":true,"dnsDlu":true,"dnsInternet":true,"webDlu":true,"webInternet":true}]],"denied":true,"increase":[144,156],"control":true},"route":true},"pass":true}
+
+
+
+Project opened: /tmp/tkm-p5-4m8vjoc9/campus-p5-resilience.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+
+{"found":true,"saved_filename":"/tmp/tkm-p5-4m8vjoc9/campus-p5-resilience.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /tmp/tkm-p5-4m8vjoc9/campus-p5-resilience.pkt."}
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":6,"sim_time":1157800,"summary":"Simulation mode. 6 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":6,"frames_after":407,"sim_time":1160904,"current_index":402,"action":"forward","steps":100,"summary":"forward x100 — 407 frame(s) in the event list (before 6)."}
+
+{"simulation_mode":true,"frames_before":407,"frames_after":652,"sim_time":1164811,"current_index":650,"action":"forward","steps":100,"summary":"forward x100 — 652 frame(s) in the event list (before 407)."}
+
+{"simulation_mode":true,"frames_before":652,"frames_after":899,"sim_time":1168739,"current_index":898,"action":"forward","steps":100,"summary":"forward x100 — 899 frame(s) in the event list (before 652)."}
+
+{"simulation_mode":true,"frames_before":899,"frames_after":1177,"sim_time":1172575,"current_index":1169,"action":"forward","steps":100,"summary":"forward x100 — 1177 frame(s) in the event list (before 899)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":1172575,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+ACC-05 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-05#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2757 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-05
+!
+!
+!
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.85E5.0838
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.C96C.8790
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0030.F2DC.4C22
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.C771.C24A
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000A.F352.38AA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-05#  (mode: enable)
+
+=== before ===
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Desg FWD 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+DIST-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+DIST-01#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8202  (priority 8192 sys-id-ext 10)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Root FWD 3         128.29   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+
+DIST-01#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8212  (priority 8192 sys-id-ext 20)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Root FWD 3         128.29   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+
+Final prompt: DIST-01#  (mode: enable)
+
+DIST-02 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+DIST-02#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12298  (priority 12288 sys-id-ext 10)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Altn BLK 4         128.7    P2p
+Po2              Root FWD 3         128.29   P2p
+
+DIST-02#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12308  (priority 12288 sys-id-ext 20)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Po2              Root FWD 3         128.29   P2p
+
+Final prompt: DIST-02#  (mode: enable)
+
+ACC-05 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-05#show interfaces GigabitEthernet0/1    [ok]
+GigabitEthernet0/1 is up, line protocol is up (connected)
+  Hardware is Lance, address is 0001.6447.4a19 (bia 0001.6447.4a19)
+ BW 1000000 Kbit, DLY 10 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 1000Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 00:04:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+Final prompt: ACC-05#  (mode: enable)
+
+baselineServices HTTP and controls
+
+PC-B19-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C771.C24A
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A3DA.1BC2
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B19-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.F2DC.4C22
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.437E.8919
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+HTTP denied case for PC-B19-GV
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (118 match(es))
+
+PC-B19-GV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (130 match(es))
+
+Positive control after denial for PC-B19-VPK
+
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+ACC-05 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-05#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-05(config)#interface GigabitEthernet0/1    [ok]
+
+ACC-05(config-if)#shutdown    [ok]
+
+ACC-05(config-if)#end    [ok]
+
+Final prompt: ACC-05#  (mode: enable)
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":6,"sim_time":1263186,"summary":"Simulation mode. 6 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":6,"frames_after":373,"sim_time":1266980,"current_index":371,"action":"forward","steps":100,"summary":"forward x100 — 373 frame(s) in the event list (before 6)."}
+
+{"simulation_mode":true,"frames_before":373,"frames_after":623,"sim_time":1270972,"current_index":622,"action":"forward","steps":100,"summary":"forward x100 — 623 frame(s) in the event list (before 373)."}
+
+{"simulation_mode":true,"frames_before":623,"frames_after":876,"sim_time":1274980,"current_index":875,"action":"forward","steps":100,"summary":"forward x100 — 876 frame(s) in the event list (before 623)."}
+
+{"simulation_mode":true,"frames_before":876,"frames_after":1129,"sim_time":1278991,"current_index":1127,"action":"forward","steps":100,"summary":"forward x100 — 1129 frame(s) in the event list (before 876)."}
+
+{"simulation_mode":true,"frames_before":1129,"frames_after":1381,"sim_time":1283003,"current_index":1380,"action":"forward","steps":100,"summary":"forward x100 — 1381 frame(s) in the event list (before 1129)."}
+
+{"simulation_mode":true,"frames_before":1381,"frames_after":1631,"sim_time":1287010,"current_index":1630,"action":"forward","steps":100,"summary":"forward x100 — 1631 frame(s) in the event list (before 1381)."}
+
+{"simulation_mode":true,"frames_before":1631,"frames_after":1902,"sim_time":1290994,"current_index":1901,"action":"forward","steps":100,"summary":"forward x100 — 1902 frame(s) in the event list (before 1631)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":1290994,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+=== one link administratively down ===
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/2            Root FWD 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/2            Root FWD 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+DIST-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+DIST-01#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8202  (priority 8192 sys-id-ext 10)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Root FWD 3         128.29   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+
+DIST-01#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8212  (priority 8192 sys-id-ext 20)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Root FWD 3         128.29   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+
+Final prompt: DIST-01#  (mode: enable)
+
+DIST-02 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+DIST-02#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12298  (priority 12288 sys-id-ext 10)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Po2              Root FWD 3         128.29   P2p
+
+DIST-02#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12308  (priority 12288 sys-id-ext 20)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Po2              Root FWD 3         128.29   P2p
+
+Final prompt: DIST-02#  (mode: enable)
+
+ACC-05 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-05#show interfaces GigabitEthernet0/1    [ok]
+GigabitEthernet0/1 is administratively down, line protocol is down (disabled)
+  Hardware is Lance, address is 0001.6447.4a19 (bia 0001.6447.4a19)
+ BW 1000000 Kbit, DLY 10 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 1000Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 00:04:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+Final prompt: ACC-05#  (mode: enable)
+
+faultServices HTTP and controls
+
+PC-B19-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C771.C24A
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A3DA.1BC2
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B19-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.F2DC.4C22
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.437E.8919
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+HTTP denied case for PC-B19-GV
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (131 match(es))
+
+PC-B19-GV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (143 match(es))
+
+Positive control after denial for PC-B19-VPK
+
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show mac address-table    [ok]
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+  10    0001.c747.a501    DYNAMIC     Gig1/0/3
+  10    0001.c747.a502    DYNAMIC     Gig1/0/4
+  10    0002.1733.cd01    DYNAMIC     Gig1/0/1
+  10    0002.1733.cd02    DYNAMIC     Gig1/0/2
+  60    0002.1615.3139    DYNAMIC     Gig1/0/22
+  70    0009.7ccb.ddea    DYNAMIC     Gig1/0/21
+
+Final prompt: CORE-01#  (mode: enable)
+
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show mac address-table    [ok]
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+  10    0001.c747.a501    DYNAMIC     Gig1/0/3
+  10    0001.c747.a502    DYNAMIC     Gig1/0/4
+  10    0002.1733.cd01    DYNAMIC     Gig1/0/1
+  10    0002.1733.cd02    DYNAMIC     Gig1/0/2
+  60    0002.1615.3139    DYNAMIC     Gig1/0/22
+  70    0009.7ccb.ddea    DYNAMIC     Gig1/0/21
+
+Final prompt: CORE-01#  (mode: enable)
+
+ACC-05 (CLI) — 5 command(s): 5 ok
+
+> enable    [ok]
+
+ACC-05#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-05(config)#interface GigabitEthernet0/1    [ok]
+
+ACC-05(config-if)#no shutdown    [ok]
+
+ACC-05(config-if)#end    [ok]
+
+Final prompt: ACC-05#  (mode: enable)
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":6,"sim_time":1377521,"summary":"Simulation mode. 6 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":6,"frames_after":446,"sim_time":1381287,"current_index":444,"action":"forward","steps":100,"summary":"forward x100 — 446 frame(s) in the event list (before 6)."}
+
+{"simulation_mode":true,"frames_before":446,"frames_after":707,"sim_time":1385163,"current_index":699,"action":"forward","steps":100,"summary":"forward x100 — 707 frame(s) in the event list (before 446)."}
+
+{"simulation_mode":true,"frames_before":707,"frames_after":952,"sim_time":1387491,"current_index":951,"action":"forward","steps":100,"summary":"forward x100 — 952 frame(s) in the event list (before 707)."}
+
+{"simulation_mode":true,"frames_before":952,"frames_after":1203,"sim_time":1391287,"current_index":1202,"action":"forward","steps":100,"summary":"forward x100 — 1203 frame(s) in the event list (before 952)."}
+
+{"simulation_mode":true,"frames_before":1203,"frames_after":1423,"sim_time":1394498,"current_index":1422,"action":"forward","steps":100,"summary":"forward x100 — 1423 frame(s) in the event list (before 1203)."}
+
+{"simulation_mode":true,"frames_before":1423,"frames_after":1689,"sim_time":1397383,"current_index":1688,"action":"forward","steps":100,"summary":"forward x100 — 1689 frame(s) in the event list (before 1423)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":1397383,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+=== restored ===
+
+ACC-05 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-05#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/14           Desg FWD 19        128.14   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+ACC-05#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        7
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)
+             Address     00D0.BC76.E030
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+
+Final prompt: ACC-05#  (mode: enable)
+
+DIST-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+DIST-01#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8202  (priority 8192 sys-id-ext 10)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Root FWD 3         128.29   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+
+DIST-01#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    8212  (priority 8192 sys-id-ext 20)
+             Address     0050.0F88.BA7A
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Root FWD 3         128.29   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+
+Final prompt: DIST-01#  (mode: enable)
+
+DIST-02 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-02#show spanning-tree vlan 10    [ok]
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4106
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12298  (priority 12288 sys-id-ext 10)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Po2              Root FWD 3         128.29   P2p
+
+DIST-02#show spanning-tree vlan 20    [ok]
+VLAN0020
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4116
+             Address     00E0.8F7E.4BBE
+             Cost        3
+             Port        29(Port-channel2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    12308  (priority 12288 sys-id-ext 20)
+             Address     0001.C933.35A8
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/8          Desg FWD 4         128.8    P2p
+Gi1/0/9          Desg FWD 4         128.9    P2p
+Gi1/0/10         Desg FWD 4         128.10   P2p
+Gi1/0/3          Desg FWD 4         128.3    P2p
+Gi1/0/4          Desg FWD 4         128.4    P2p
+Gi1/0/5          Desg FWD 4         128.5    P2p
+Gi1/0/6          Desg FWD 4         128.6    P2p
+Gi1/0/7          Desg FWD 4         128.7    P2p
+Po2              Root FWD 3         128.29   P2p
+
+Final prompt: DIST-02#  (mode: enable)
+
+ACC-05 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-05#show interfaces GigabitEthernet0/1    [ok]
+GigabitEthernet0/1 is up, line protocol is up (connected)
+  Hardware is Lance, address is 0001.6447.4a19 (bia 0001.6447.4a19)
+ BW 1000000 Kbit, DLY 10 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 1000Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 00:04:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+Final prompt: ACC-05#  (mode: enable)
+
+ACC-05 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-05#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2757 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-05
+!
+!
+!
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.85E5.0838
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.C96C.8790
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0030.F2DC.4C22
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.C771.C24A
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000A.F352.38AA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-05#  (mode: enable)
+
+recoveryServices HTTP and controls
+
+PC-B19-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.C771.C24A
+   Link-local IPv6 Address.........: FE80::201:C7FF:FE71:C24A
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.219
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.A3DA.1BC2
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-2E-7D-0E-EC-00-01-C7-71-C2-4A
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B19-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0030.F2DC.4C22
+   Link-local IPv6 Address.........: FE80::230:F2FF:FEDC:4C22
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.119
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.437E.8919
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-3A-5C-3E-55-00-30-F2-DC-4C-22
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B19-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B19-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+HTTP denied case for PC-B19-GV
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (144 match(es))
+
+PC-B19-GV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (156 match(es))
+
+Positive control after denial for PC-B19-VPK
+
+{"device":"PC-B19-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}

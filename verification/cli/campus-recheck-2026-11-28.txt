@@ -1,0 +1,347 @@
+KIỂM TRA LẠI MÔ PHỎNG CAMPUS DLU
+Ngày 28/11/2026, giờ Việt Nam
+Cisco Packet Tracer 9.0.1.0858
+Tệp /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt
+SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+Phạm vi yêu cầu kỹ thuật ở mục 1 và 5 của references/TKM.pdf.
+
+Project opened: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+
+{"found":true,"saved_filename":"/home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /home/nora/Projects/TKM/packet-tracer/campus-dlu.pkt."}
+
+{"applied":[],"failed":[],"auto_cabling":true,"external_network_access":false,"show_port_labels":false,"show_link_lights":true,"show_device_labels":true,"using_metric":true,"language":"default.ptl","config_path":"./","changed":0,"summary":"Read only. Default configuration."}
+
+{"healthy":true,"down_links":[],"cabled_without_ip":[],"duplicate_ips":{},"summary":"✅ Healthy topology."}
+
+TOPOLOGY, VLAN, CHUYỂN MẠCH VÀ LƯU CẤU HÌNH
+PASS | 32 mã tòa, 36 PC, 51 thiết bị mạng, một đối tượng phụ trợ của PT và 60 liên kết. Đối chiếu đúng model, địa chỉ IPv4, mask, cáp và cổng theo ba bảng thiết kế.
+PASS | 12/12 thiết bị IOS có running-config, startup-config và tệp xuất khớp nhau sau khi bỏ tiêu đề CLI và khoảng trắng cuối dòng.
+PASS | 11 switch có đủ tám VLAN thiết kế, VTP v2 cùng miền, revision 143, digest và mật khẩu lab khớp. CORE-01 ở vai trò Server, 10 switch còn lại là Client.
+PASS | 36/36 đầu trunk trên 16 đường Access–Distribution và hai Port-channel có native VLAN 999, allowed VLAN đúng quy hoạch. VLAN 10 bị loại khỏi cả hai uplink của các Access số chẵn.
+PASS | Có 63 trường hợp switch/VLAN xác nhận CORE-01 là root, bao gồm VLAN 60 tại DMZ. Cả 43 cặp Access/VLAN có Gi0/1 Root/FWD và đúng một đầu liên kết dự phòng bị chặn.
+PASS | Hai kênh LACP Po1 và Po2 hoạt động với hai member P trên mỗi đầu. 36/36 cổng PC đúng VLAN, bật PortFast/BPDU Guard, một địa chỉ SecureSticky và hành động Shutdown.
+PASS | Các SVI cần thiết đều hoạt động. CORE-01 có default route qua 10.24.254.2. EDGE-01 có tuyến về Campus qua 10.24.254.1.
+Các lần tạo vi phạm port security, thử ngắt đường và chứng minh VTP Client học VLAN dùng bộ minh chứng nghiệm thu tương ứng trong checklist. Tệp mô phỏng lần này có cùng SHA-256.
+
+[ok]
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/1(P) Gig1/0/2(P) 
+2      Po2(SU)           LACP   Gig1/0/3(P) Gig1/0/4(P)
+
+CORE-01#show ip route    [ok]
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.24.254.2 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 16 subnets, 3 masks
+C       10.24.10.0/24 is directly connected, Vlan10
+L       10.24.10.1/32 is directly connected, Vlan10
+C       10.24.20.0/24 is directly connected, Vlan20
+L       10.24.20.1/32 is directly connected, Vlan20
+C       10.24.30.0/24 is directly connected, Vlan30
+L       10.24.30.1/32 is directly connected, Vlan30
+C       10.24.40.0/24 is directly connected, Vlan40
+L       10.24.40.1/32 is directly connected, Vlan40
+C       10.24.50.0/24 is directly connected, Vlan50
+L       10.24.50.1/32 is directly connected, Vlan50
+C       10.24.60.0/24 is directly connected, Vlan60
+L       10.24.60.1/32 is directly connected, Vlan60
+C       10.24.70.0/24 is directly connected, Vlan70
+L       10.24.70.1/32 is directly connected, Vlan70
+C       10.24.254.0/30 is directly connected, GigabitEthernet1/0/23
+L       10.24.254.1/32 is directly connected, GigabitEthernet1/0/23
+S*   0.0.0.0/0 [1/0] via 10.24.254.2
+
+[ok]
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks
+S       10.24.0.0/16 [1/0] via 10.24.254.1
+C       10.24.254.0/30 is directly connected, GigabitEthernet0/0
+L       10.24.254.2/32 is directly connected, GigabitEthernet0/0
+     198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C       198.51.100.0/24 is directly connected, GigabitEthernet0/1
+L       198.51.100.1/32 is directly connected, GigabitEthernet0/1
+
+PING LIÊN VLAN
+PC-B03-GV (10.24.20.103, VLAN 20) → PC-B06-SV (10.24.30.106, VLAN 30).
+PC-B03-GV (Command Prompt) — 1 command(s): 1 ok
+
+> ping -n 1 10.24.30.106    [ok]
+Pinging 10.24.30.106 with 32 bytes of data:
+
+Reply from 10.24.30.106: bytes=32 time=16ms TTL=127
+
+Ping statistics for 10.24.30.106:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 16ms, Maximum = 16ms, Average = 16ms
+
+Final prompt: C:\>  (mode: user)
+
+HTTP QUẢN TRỊ
+5/5 nguồn có quyền đã tải đúng trang. Bốn phép thử từ chối có đường Campus hoạt động. Bộ đếm dòng deny của CAMPUS-UNAUTH-IN tăng từ 3 lên 11 trong lô thử.
+
+PC-A1-AUTH
+{"device":"PC-A1-AUTH","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học","notes":["The page is identical to the last one loaded in this browser."]}
+
+PC-B11-VPK
+{"device":"PC-B11-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B27-VPK
+{"device":"PC-B27-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B19-VPK
+{"device":"PC-B19-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B03-VPK
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học","notes":["GUI: could not show it (presenting in PT's GUI only works on Windows). The work was still done through the API."]}
+
+PC-B03-GV
+PC-B03-GV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+PC-B05-LAB
+PC-B05-LAB → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+PC-B24-OPS
+PC-B24-OPS → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+PC-B14-SV
+PC-B14-SV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+Bộ đếm trước lô thử
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (3 match(es))
+    20 permit ip any any (186 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (16 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www (5 match(es))
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www (5 match(es))
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www (5 match(es))
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www (5 match(es))
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo (3 match(es))
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+Bộ đếm sau lô thử
+CORE-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+CORE-01#show access-lists    [ok]
+Extended IP access list CAMPUS-UNAUTH-IN
+    10 deny ip any 10.24.70.0 0.0.0.255 (11 match(es))
+    20 permit ip any any (196 match(es))
+Extended IP access list MGMT-SERVER-OUT
+    10 permit tcp host 10.24.10.101 host 10.24.70.10 eq www (16 match(es))
+    20 permit tcp host 10.24.10.203 host 10.24.70.10 eq www (5 match(es))
+    30 permit tcp host 10.24.10.211 host 10.24.70.10 eq www (5 match(es))
+    40 permit tcp host 10.24.10.219 host 10.24.70.10 eq www (5 match(es))
+    50 permit tcp host 10.24.10.227 host 10.24.70.10 eq www (5 match(es))
+    60 permit icmp host 10.24.10.101 host 10.24.70.10 echo (3 match(es))
+    70 permit icmp host 10.24.10.203 host 10.24.70.10 echo
+    80 permit icmp host 10.24.10.211 host 10.24.70.10 echo
+    90 permit icmp host 10.24.10.219 host 10.24.70.10 echo
+    100 permit icmp host 10.24.10.227 host 10.24.70.10 echo
+    110 deny ip any any
+
+Final prompt: CORE-01#  (mode: enable)
+
+DNS VÀ HAI WEBSITE
+Đọc lại các cổng và dịch vụ của ba Server-PT. SRV-DMZ cung cấp DNS, cả ba máy có HTTP và đúng subnet. Kiểm tra nội dung UTF-8 bằng phản hồi của trình duyệt mô phỏng. 10 PC qua cả tám Access trả trực tiếp đúng câu của cả hai website trong lần kiểm tra này. Hồ sơ nghiệm thu ngày 25/11 ghi đủ 36 PC thuộc 32 tòa cho cùng SHA-256.
+
+{"name":"SRV-MGMT","model":"Server-PT","type":9,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"10.24.70.1","ports":[{"name":"FastEthernet0","ip":"10.24.70.10","mask":"255.255.255.0","dhcp":false,"mac":"0009.7CCB.DDEA","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::209:7CFF:FECB:DDEA","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true}],"services":{"DhcpServerMain":false,"DnsServer":false,"HttpServer":true,"HttpsServer":false,"TftpServer":true,"FtpServer":true,"SyslogServer":true,"EmailServer":null,"SmtpServer":true,"Pop3Server":true,"NtpServer":true},"dhcp_pools":1}
+
+{"name":"SRV-DMZ","model":"Server-PT","type":9,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"10.24.60.1","ports":[{"name":"FastEthernet0","ip":"10.24.60.10","mask":"255.255.255.0","dhcp":false,"mac":"0002.1615.3139","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::202:16FF:FE15:3139","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true}],"services":{"DhcpServerMain":false,"DnsServer":true,"HttpServer":true,"HttpsServer":false,"TftpServer":true,"FtpServer":true,"SyslogServer":true,"EmailServer":null,"SmtpServer":true,"Pop3Server":true,"NtpServer":true},"dhcp_pools":1}
+
+{"name":"SRV-INTERNET","model":"Server-PT","type":9,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"198.51.100.1","ports":[{"name":"FastEthernet0","ip":"198.51.100.10","mask":"255.255.255.0","dhcp":false,"mac":"0060.5CC8.5931","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::260:5CFF:FEC8:5931","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true}],"services":{"DhcpServerMain":false,"DnsServer":false,"HttpServer":true,"HttpsServer":false,"TftpServer":true,"FtpServer":true,"SyslogServer":true,"EmailServer":null,"SmtpServer":true,"Pop3Server":true,"NtpServer":true},"dhcp_pools":1}
+
+PC-A1-AUTH | ACC-01 | 10.24.10.101
+{"device":"PC-A1-AUTH","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-A1-AUTH","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B05-LAB | ACC-02 | 10.24.40.105
+{"device":"PC-B05-LAB","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B05-LAB","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B11-VPK | ACC-03 | 10.24.10.211
+{"device":"PC-B11-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B11-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B27-VPK | ACC-07 | 10.24.10.227
+{"device":"PC-B27-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B27-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B14-SV | ACC-04 | 10.24.30.114
+{"device":"PC-B14-SV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B14-SV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B24-OPS | ACC-06 | 10.24.50.124
+{"device":"PC-B24-OPS","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B24-OPS","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B03-GV | ACC-01 | 10.24.20.103
+{"device":"PC-B03-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B03-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B31-GV | ACC-08 | 10.24.20.131
+{"device":"PC-B31-GV","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B31-GV","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B29-LAB | ACC-08 | 10.24.40.129
+{"device":"PC-B29-LAB","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+{"device":"PC-B29-LAB","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+PC-B31-GV, truy vấn DNS và mở index.html sau lượt chờ đầu
+nslookup dlu.edu.vn
+PC-B31-GV (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/index.html
+{"device":"PC-B31-GV","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+nslookup test.com
+PC-B31-GV (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://test.com/index.html
+{"device":"PC-B31-GV","url":"http://test.com/index.html","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+ĐỐI CHIẾU CA PC-B19-VPK → test.com
+PC-B19-VPK phân giải test.com ra 198.51.100.10 và ping 1/1 đến IP đó. Một số lượt gọi pt_web_browser hết thời gian chờ. Truy vết tại cả máy khách và máy chủ cho thấy TCP bắt tay trên cổng 80, SRV-INTERNET nhận yêu cầu HTTP và gửi phản hồi, máy khách nhận phản hồi và ghi thao tác hiển thị trang trong trình duyệt. Lần đọc qua MCP chưa thu riêng được văn bản trang của máy này. Nội dung đúng được đọc từ cùng máy chủ qua các PC khác trong lần kiểm tra này và đã được ghi riêng cho B19-VPK trong nhật ký nghiệm thu cụm C2 trên cùng tệp.
+PC-B19-VPK (Command Prompt) — 1 command(s): 1 ok
+
+> nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+PC-B19-VPK (Command Prompt) — 1 command(s): 1 ok
+
+> ping -n 1 198.51.100.10    [ok]
+Pinging 198.51.100.10 with 32 bytes of data:
+
+Reply from 198.51.100.10: bytes=32 time=10ms TTL=126
+
+Ping statistics for 198.51.100.10:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 10ms, Maximum = 10ms, Average = 10ms
+
+Final prompt: C:\>  (mode: user)
+PC-B19-VPK → http://test.com/: no answer within 42s (right IP/DNS? HTTP on at the server? is there a route?).
+{"device":"PC-B19-VPK","url":"http://test.com/","ok":false,"warning":"PC-B19-VPK's browser still shows the page it had before: http://test.com/ gave no new page within 20s (right IP/DNS? HTTP on at the server? is there a route? still loading?), or it serves byte-for-byte that same page. The old page is not returned as this URL's content."}
+
+Trace HTTP tại SRV-INTERNET
+[
+  {
+    "source": "PC-B19-VPK",
+    "destination": "HTTP CLIENT",
+    "dev": "SRV-INTERNET",
+    "prev": "EDGE-01",
+    "protocol": "HTTP",
+    "state": "sent",
+    "decisions": [
+      "The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address.",
+      "The packet's destination IP address matches the device's IP address or the broadcast address. The device de-encapsulates the packet.",
+      "The device receives a TCP PUSH+ACK segment on the connection to 10.24.10.219 on port 1031.",
+      "Received segment information: the sequence number 1, the ACK number 1, and the data length 97.",
+      "The TCP segment has the expected peer sequence number.",
+      "TCP processes payload data.",
+      "TCP reassembles all data segments and passes to the upper layer.",
+      "The server receives a HTTP request.",
+      "The server sends back a HTTP reply to the client.",
+      "Sent segment information: the sequence number 1, the ACK number 98, and the data length 266."
+    ]
+  }
+]
+
+Trace HTTP tại PC-B19-VPK
+[
+  {
+    "source": "PC-B19-VPK",
+    "destination": "HTTP CLIENT",
+    "dev": "PC-B19-VPK",
+    "prev": "ACC-05",
+    "protocol": "HTTP",
+    "state": "accepted",
+    "decisions": [
+      "The frame's destination MAC address matches the receiving port's MAC address, the broadcast address, or a multicast address.",
+      "The packet's destination IP address matches the device's IP address or the broadcast address. The device de-encapsulates the packet.",
+      "The device receives a TCP PUSH+ACK segment on the connection to 198.51.100.10 on port 80.",
+      "Received segment information: the sequence number 1, the ACK number 98, and the data length 266.",
+      "The TCP segment has the expected peer sequence number.",
+      "The TCP segment has the expected ACK number. The device pops the last sent segment from the buffer.",
+      "TCP processes payload data.",
+      "TCP reassembles all data segments and passes to the upper layer.",
+      "The HTTP client receives a HTTP reply from the server. It displays the page in the web browser."
+    ]
+  }
+]
+
+Đối chứng bổ sung PC-B19-GV tại cùng tòa B19 và cùng ACC-05 tải đúng nội dung của cả hai tên miền.
+{"device":"PC-B19-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+{"device":"PC-B19-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+Kết thúc ở Realtime với tệp mô phỏng chính đang mở.

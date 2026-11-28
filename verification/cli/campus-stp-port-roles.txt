@@ -1,0 +1,49 @@
+P5 | Campus Access path roles | Reopened campus-dlu.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+CORE-01 is the root on the carrying switches. Check one blocked backup cable endpoint per VLAN under the approved rule.
+Access | VLAN | Root MAC | Access main | DIST-01 peer | Access backup | DIST-02 peer | Result
+ACC-01 | 10 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-01 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-01 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-01 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-01 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-02 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-02 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-02 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-02 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-02 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-03 | 10 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+ACC-03 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-03 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-03 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-03 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+ACC-03 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-04 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-04 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-04 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-04 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-04 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-05 | 10 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-05 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-05 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-05 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-05 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+ACC-05 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-06 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-06 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-06 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-06 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-06 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-07 | 10 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-07 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-07 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-07 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-07 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+ACC-07 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-08 | 20 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+ACC-08 | 30 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-08 | 40 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Altn/BLK | Desg/FWD | PASS
+ACC-08 | 50 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+ACC-08 | 999 | 00E0.8F7E.4BBE | Root/FWD | Desg/FWD | Desg/FWD | Altn/BLK | PASS
+
+Switch/VLAN checks [["CORE-01",{"vlanCount":8,"spanningTreeCount":8,"securedPcPorts":0}],["DIST-01",{"vlanCount":8,"spanningTreeCount":6,"securedPcPorts":0}],["DIST-02",{"vlanCount":8,"spanningTreeCount":6,"securedPcPorts":0}],["ACC-01",{"vlanCount":8,"spanningTreeCount":5,"securedPcPorts":5}],["ACC-02",{"vlanCount":8,"spanningTreeCount":5,"securedPcPorts":4}],["ACC-03",{"vlanCount":8,"spanningTreeCount":6,"securedPcPorts":5}],["ACC-04",{"vlanCount":8,"spanningTreeCount":5,"securedPcPorts":4}],["ACC-05",{"vlanCount":8,"spanningTreeCount":6,"securedPcPorts":5}],["ACC-06",{"vlanCount":8,"spanningTreeCount":5,"securedPcPorts":4}],["ACC-07",{"vlanCount":8,"spanningTreeCount":6,"securedPcPorts":5}],["ACC-08",{"vlanCount":8,"spanningTreeCount":5,"securedPcPorts":4}]]
+All switching readback checks PASS. The eleven VTP revision checks were reconciled against the actual Server/Client readbacks in p5-switches.txt.

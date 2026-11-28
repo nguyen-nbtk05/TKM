@@ -1,0 +1,1132 @@
+PRO-02. Live prototype on Packet Tracer 9.0.1.0858, 2026-11-24. Client before/after evidence for VLAN 50. Working file campus-prototype-working.pkt. Lab VTP password is intentionally included.
+
+p2core-switching-initial
+CORE-01 (CLI) — 39 command(s): 39 ok
+
+> enable    [ok]
+
+Switch#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Switch(config)#hostname CORE-01    [ok]
+
+CORE-01(config)#no ip domain-lookup    [ok]
+
+CORE-01(config)#spanning-tree mode rapid-pvst    [ok]
+
+CORE-01(config)#vtp domain DLU-CAMPUS    [ok]
+Changing VTP domain name from NULL to DLU-CAMPUS
+
+CORE-01(config)#vtp password DLU-VTP-LAB-2026    [ok]
+Setting device VLAN database password to DLU-VTP-LAB-2026
+
+CORE-01(config)#vtp version 2    [ok]
+
+CORE-01(config)#vtp mode server    [ok]
+Device mode already VTP SERVER.
+
+CORE-01(config)#vlan 10    [ok]
+
+CORE-01(config-vlan)#name QUAN_TRI_TRUY_CAP    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#vlan 20    [ok]
+
+CORE-01(config-vlan)#name GIANG_VIEN    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#vlan 30    [ok]
+
+CORE-01(config-vlan)#name SINH_VIEN    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#vlan 40    [ok]
+
+CORE-01(config-vlan)#name PHONG_MAY    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#vlan 60    [ok]
+
+CORE-01(config-vlan)#name DMZ    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#vlan 70    [ok]
+
+CORE-01(config-vlan)#name MAY_CHU_QUAN_TRI    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#vlan 999    [ok]
+
+CORE-01(config-vlan)#name NATIVE    [ok]
+
+CORE-01(config-vlan)#exit    [ok]
+
+CORE-01(config)#spanning-tree vlan 10,20,30,40,50,60,70,999 priority 4096    [ok]
+
+CORE-01(config)#interface range GigabitEthernet1/0/1 - 24    [ok]
+
+CORE-01(config-if-range)#shutdown    [ok]
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/1, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/2, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/4, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/5, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/6, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/7, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/8, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/9, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/10, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/11, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/12, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/13, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/14, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/15, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/16, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/17, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/18, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/19, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/24, changed state to administratively down
+
+CORE-01(config-if-range)#exit    [ok]
+
+CORE-01(config)#interface range GigabitEthernet1/1/1 - 4    [ok]
+
+CORE-01(config-if-range)#shutdown    [ok]
+%LINK-5-CHANGED: Interface GigabitEthernet1/1/1, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/1/2, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/1/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/1/4, changed state to administratively down
+
+CORE-01(config-if-range)#end    [ok]
+
+CORE-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.6402.BB00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:01:40
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Server
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 12
+Configuration Revision            : 15
+MD5 digest                        : 0x2D 0x23 0x0F 0x61 0xBF 0x62 0xAD 0x33 
+                                    0xAD 0xAE 0xB1 0xE0 0xF8 0x25 0x0E 0xB6
+
+CORE-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/1, Gig1/0/2, Gig1/0/3, Gig1/0/4
+                                                Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2base-DIST-01
+DIST-01 (CLI) — 17 command(s): 17 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+Switch#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 1
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0002.1733.CD00
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Server
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 5
+Configuration Revision            : 0
+MD5 digest                        : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+                                    0xF0 0x58 0x10 0x6C 0x9C 0x0F 0xA0 0xF7
+
+Switch#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/1, Gig1/0/2, Gig1/0/3, Gig1/0/4
+                                                Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Switch#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Switch(config)#hostname DIST-01    [ok]
+
+DIST-01(config)#no ip domain-lookup    [ok]
+
+DIST-01(config)#vtp domain DLU-CAMPUS    [ok]
+Changing VTP domain name from NULL to DLU-CAMPUS
+
+DIST-01(config)#vtp password DLU-VTP-LAB-2026    [ok]
+Setting device VLAN database password to DLU-VTP-LAB-2026
+
+DIST-01(config)#vtp version 2    [ok]
+
+DIST-01(config)#vtp mode client    [ok]
+Setting device to VTP CLIENT mode.
+
+DIST-01(config)#spanning-tree mode rapid-pvst    [ok]
+
+DIST-01(config)#spanning-tree vlan 10,20,30,40,50,60,70,999 priority 8192    [ok]
+
+DIST-01(config)#interface range GigabitEthernet1/0/1 - 24    [ok]
+
+DIST-01(config-if-range)#shutdown    [ok]
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/1, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/2, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/4, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/5, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/6, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/7, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/8, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/9, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/10, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/11, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/12, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/13, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/14, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/15, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/16, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/17, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/18, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/19, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/24, changed state to administratively down
+
+DIST-01(config-if-range)#exit    [ok]
+
+DIST-01(config)#end    [ok]
+
+DIST-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0002.1733.CD00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:01:49
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 5
+Configuration Revision            : 1
+MD5 digest                        : 0x3F 0x1C 0x6A 0xFB 0x12 0x09 0x89 0xD1 
+                                    0x43 0xEB 0x78 0x8E 0x46 0xD8 0x3E 0x20
+
+Final prompt: DIST-01#  (mode: enable)
+
+p2base-DIST-02
+DIST-02 (CLI) — 17 command(s): 17 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+Switch#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 1
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.C747.A500
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Server
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 5
+Configuration Revision            : 0
+MD5 digest                        : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+                                    0xF0 0x58 0x10 0x6C 0x9C 0x0F 0xA0 0xF7
+
+Switch#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/1, Gig1/0/2, Gig1/0/3, Gig1/0/4
+                                                Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Switch#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Switch(config)#hostname DIST-02    [ok]
+
+DIST-02(config)#no ip domain-lookup    [ok]
+
+DIST-02(config)#vtp domain DLU-CAMPUS    [ok]
+Changing VTP domain name from NULL to DLU-CAMPUS
+
+DIST-02(config)#vtp password DLU-VTP-LAB-2026    [ok]
+Setting device VLAN database password to DLU-VTP-LAB-2026
+
+DIST-02(config)#vtp version 2    [ok]
+
+DIST-02(config)#vtp mode client    [ok]
+Setting device to VTP CLIENT mode.
+
+DIST-02(config)#spanning-tree mode rapid-pvst    [ok]
+
+DIST-02(config)#spanning-tree vlan 10,20,30,40,50,60,70,999 priority 12288    [ok]
+
+DIST-02(config)#interface range GigabitEthernet1/0/1 - 24    [ok]
+
+DIST-02(config-if-range)#shutdown    [ok]
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/1, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/2, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/4, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/5, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/6, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/7, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/8, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/9, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/10, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/11, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/12, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/13, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/14, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/15, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/16, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/17, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/18, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/19, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface GigabitEthernet1/0/24, changed state to administratively down
+
+DIST-02(config-if-range)#exit    [ok]
+
+DIST-02(config)#end    [ok]
+
+DIST-02#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.C747.A500
+Configuration last modified by 0.0.0.0 at 3-1-93 00:01:47
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 5
+Configuration Revision            : 1
+MD5 digest                        : 0x26 0xDF 0xDB 0x66 0x37 0x4C 0xC9 0x8D 
+                                    0x5F 0x9F 0x57 0x35 0xDE 0xA7 0x60 0xE2
+
+Final prompt: DIST-02#  (mode: enable)
+
+p2base-ACC-01
+ACC-01 (CLI) — 17 command(s): 17 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+Switch#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Switch#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Switch#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Switch(config)#hostname ACC-01    [ok]
+
+ACC-01(config)#no ip domain-lookup    [ok]
+
+ACC-01(config)#vtp domain DLU-CAMPUS    [ok]
+Changing VTP domain name from NULL to DLU-CAMPUS
+
+ACC-01(config)#vtp password DLU-VTP-LAB-2026    [ok]
+Setting device VLAN database password to DLU-VTP-LAB-2026
+
+ACC-01(config)#vtp version 2    [ok]
+
+ACC-01(config)#vtp mode client    [ok]
+Setting device to VTP CLIENT mode.
+
+ACC-01(config)#spanning-tree mode rapid-pvst    [ok]
+
+ACC-01(config)#spanning-tree vlan 10,20,30,40,50,60,70,999 priority 32768    [ok]
+
+ACC-01(config)#interface range FastEthernet0/1 - 24    [ok]
+
+ACC-01(config-if-range)#shutdown    [ok]
+%LINK-5-CHANGED: Interface FastEthernet0/1, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/2, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/4, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/5, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/6, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/7, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/8, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/9, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/10, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/11, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/12, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/14, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/15, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/16, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/17, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/18, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/19, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/24, changed state to administratively down
+
+ACC-01(config-if-range)#exit    [ok]
+
+ACC-01(config)#end    [ok]
+
+ACC-01#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 1
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x99 0xDD 0xD4 0x9A 0xBF 0x4D 0x4D 0xC2 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:01:09
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2base-ACC-02
+ACC-02 (CLI) — 17 command(s): 17 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+Switch#show vtp status    [ok]
+VTP Version                     : 1
+Configuration Revision          : 0
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Server
+VTP Domain Name                 : 
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Disabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x7D 0x5A 0xA6 0x0E 0x9A 0x72 0xA0 0x3A 
+Configuration last modified by 0.0.0.0 at 0-0-00 00:00:00
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Switch#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Switch#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+Switch(config)#hostname ACC-02    [ok]
+
+ACC-02(config)#no ip domain-lookup    [ok]
+
+ACC-02(config)#vtp domain DLU-CAMPUS    [ok]
+Changing VTP domain name from NULL to DLU-CAMPUS
+
+ACC-02(config)#vtp password DLU-VTP-LAB-2026    [ok]
+Setting device VLAN database password to DLU-VTP-LAB-2026
+
+ACC-02(config)#vtp version 2    [ok]
+
+ACC-02(config)#vtp mode client    [ok]
+Setting device to VTP CLIENT mode.
+
+ACC-02(config)#spanning-tree mode rapid-pvst    [ok]
+
+ACC-02(config)#spanning-tree vlan 10,20,30,40,50,60,70,999 priority 32768    [ok]
+
+ACC-02(config)#interface range FastEthernet0/1 - 24    [ok]
+
+ACC-02(config-if-range)#shutdown    [ok]
+%LINK-5-CHANGED: Interface FastEthernet0/1, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/2, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/3, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/4, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/5, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/6, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/7, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/8, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/9, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/10, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/11, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/12, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/14, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/15, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/16, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/17, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/18, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/19, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/20, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/21, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/22, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/23, changed state to administratively down
+
+%LINK-5-CHANGED: Interface FastEthernet0/24, changed state to administratively down
+
+ACC-02(config-if-range)#exit    [ok]
+
+ACC-02(config)#end    [ok]
+
+ACC-02#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 1
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 5
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0x99 0xDD 0xD4 0x9A 0xBF 0x4D 0x4D 0xC2 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:01:09
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2vtp-before50-DIST-01
+DIST-01 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0002.1733.CD00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:05:57
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 12
+Configuration Revision            : 29
+MD5 digest                        : 0xC5 0xC0 0x3D 0x70 0xA1 0x8F 0x3C 0x2E 
+                                    0xFC 0xF1 0xE1 0xFF 0xBF 0xC1 0x00 0x42
+
+DIST-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: DIST-01#  (mode: enable)
+
+p2vtp-before50-DIST-02
+DIST-02 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+DIST-02#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.C747.A500
+Configuration last modified by 0.0.0.0 at 3-1-93 00:05:57
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 12
+Configuration Revision            : 29
+MD5 digest                        : 0xC5 0xC0 0x3D 0x70 0xA1 0x8F 0x3C 0x2E 
+                                    0xFC 0xF1 0xE1 0xFF 0xBF 0xC1 0x00 0x42
+
+DIST-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: DIST-02#  (mode: enable)
+
+p2vtp-before50-ACC-01
+ACC-01 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-01#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 29
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 12
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0xC5 0xC0 0x3D 0x70 0xA1 0x8F 0x3C 0x2E 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:05:57
+
+ACC-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2vtp-before50-ACC-02
+ACC-02 (CLI) — 3 command(s): 3 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-02#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 29
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 12
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0xC5 0xC0 0x3D 0x70 0xA1 0x8F 0x3C 0x2E 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:05:57
+
+ACC-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: ACC-02#  (mode: enable)
+
+p2vtp-create50
+CORE-01 (CLI) — 7 command(s): 7 ok
+
+> enable    [ok]
+
+CORE-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+CORE-01(config)#vlan 50    [ok]
+
+CORE-01(config-vlan)#name GIAM_SAT    [ok]
+
+CORE-01(config-vlan)#end    [ok]
+
+CORE-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.6402.BB00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:06:13
+Local updater ID is 0.0.0.0 (no valid interface found)
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Server
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 13
+Configuration Revision            : 31
+MD5 digest                        : 0xB9 0xA9 0x2F 0x72 0xA1 0x25 0x94 0x6E 
+                                    0x72 0x97 0x13 0x5B 0x23 0x53 0x69 0x65
+
+CORE-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: CORE-01#  (mode: enable)
+
+p2vtp-after50-DIST-01
+DIST-01 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+DIST-01#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0002.1733.CD00
+Configuration last modified by 0.0.0.0 at 3-1-93 00:06:13
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 13
+Configuration Revision            : 31
+MD5 digest                        : 0xB9 0xA9 0x2F 0x72 0xA1 0x25 0x94 0x6E 
+                                    0x72 0x97 0x13 0x5B 0x23 0x53 0x69 0x65
+
+DIST-01#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+DIST-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: DIST-01#  (mode: enable)
+
+p2vtp-after50-DIST-02
+DIST-02 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+DIST-02#show vtp status    [ok]
+VTP Version capable             : 1 to 2
+VTP version running             : 2
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP Traps Generation            : Disabled
+Device ID                       : 0001.C747.A500
+Configuration last modified by 0.0.0.0 at 3-1-93 00:06:13
+
+Feature VLAN : 
+--------------
+VTP Operating Mode                : Client
+Maximum VLANs supported locally   : 1005
+Number of existing VLANs          : 13
+Configuration Revision            : 31
+MD5 digest                        : 0xB9 0xA9 0x2F 0x72 0xA1 0x25 0x94 0x6E 
+                                    0x72 0x97 0x13 0x5B 0x23 0x53 0x69 0x65
+
+DIST-02#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+DIST-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig1/0/5, Gig1/0/6, Gig1/0/7, Gig1/0/8
+                                                Gig1/0/9, Gig1/0/10, Gig1/0/11, Gig1/0/12
+                                                Gig1/0/13, Gig1/0/14, Gig1/0/15, Gig1/0/16
+                                                Gig1/0/17, Gig1/0/18, Gig1/0/19, Gig1/0/20
+                                                Gig1/0/21, Gig1/0/22, Gig1/0/23, Gig1/0/24
+                                                Gig1/1/1, Gig1/1/2, Gig1/1/3, Gig1/1/4
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: DIST-02#  (mode: enable)
+
+p2vtp-after50-ACC-01
+ACC-01 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+ACC-01#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 31
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0xB9 0xA9 0x2F 0x72 0xA1 0x25 0x94 0x6E 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:06:13
+
+ACC-01#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-01#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2vtp-after50-ACC-02
+ACC-02 (CLI) — 4 command(s): 4 ok
+
+> enable    [ok]
+
+ACC-02#show vtp status    [ok]
+VTP Version                     : 2
+Configuration Revision          : 31
+Maximum VLANs supported locally : 255
+Number of existing VLANs        : 13
+VTP Operating Mode              : Client
+VTP Domain Name                 : DLU-CAMPUS
+VTP Pruning Mode                : Disabled
+VTP V2 Mode                     : Enabled
+VTP Traps Generation            : Disabled
+MD5 digest                      : 0xB9 0xA9 0x2F 0x72 0xA1 0x25 0x94 0x6E 
+Configuration last modified by 0.0.0.0 at 3-1-93 00:06:13
+
+ACC-02#show vtp password    [ok]
+VTP Password: DLU-VTP-LAB-2026
+
+ACC-02#show vlan brief    [ok]
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+10   QUAN_TRI_TRUY_CAP                active    
+20   GIANG_VIEN                       active    
+30   SINH_VIEN                        active    
+40   PHONG_MAY                        active    
+50   GIAM_SAT                         active    
+60   DMZ                              active    
+70   MAY_CHU_QUAN_TRI                 active    
+999  NATIVE                           active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active
+
+Final prompt: ACC-02#  (mode: enable)

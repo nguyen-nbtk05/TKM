@@ -1,0 +1,1183 @@
+P5 | SW-06 controlled sticky MAC enforcement | 2026-11-25 | Cisco Packet Tracer 9.0.1.0858
+
+Recovery checkpoint campus-services.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57. Only the isolated verification copy is changed.
+
+PC-B03-GV=0001.6491.511B normally on ACC-01 FastEthernet0/13. PC-B08-OPS=0001.6464.30CA temporarily replaces it, then returns to ACC-02 FastEthernet0/19.
+
+{"baseline":true,"enforcement":true,"violationCount":[0,1],"recovery":true,"b03":true,"b08":true,"pass":true}
+
+
+
+{"found":true,"saved_filename":"/tmp/tkm-p5-4m8vjoc9/campus-p5-resilience.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /tmp/tkm-p5-4m8vjoc9/campus-p5-resilience.pkt."}
+
+{"name":"PC-B03-GV","model":"PC-PT","type":8,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"10.24.20.1","ports":[{"name":"FastEthernet0","ip":"10.24.20.103","mask":"255.255.255.0","dhcp":false,"mac":"0001.6491.511B","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::201:64FF:FE91:511B","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true},{"name":"Bluetooth","ip":"0.0.0.0","mask":"0.0.0.0","dhcp":false,"mac":"00E0.F9E1.7652","up":false,"power":false,"linked":null,"ipv6":false,"ipv6_auto":false,"link_local":null,"ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":25000,"full_duplex":false}],"services":{"TftpServer":true,"NtpServer":false}}
+
+{"name":"PC-B08-OPS","model":"PC-PT","type":8,"power":true,"host":true,"desktop":true,"dhcp_flag":false,"hostname":null,"gateway":"10.24.50.1","ports":[{"name":"FastEthernet0","ip":"10.24.50.108","mask":"255.255.255.0","dhcp":false,"mac":"0001.6464.30CA","up":true,"power":true,"linked":true,"ipv6":false,"ipv6_auto":false,"link_local":"FE80::201:64FF:FE64:30CA","ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":100000,"full_duplex":true},{"name":"Bluetooth","ip":"0.0.0.0","mask":"0.0.0.0","dhcp":false,"mac":"0090.2B9E.AADA","up":false,"power":false,"linked":null,"ipv6":false,"ipv6_auto":false,"link_local":null,"ipv6_addresses":[],"firewall":false,"description":"","bandwidth_kbps":25000,"full_duplex":false}],"services":{"TftpServer":true,"NtpServer":false}}
+
+ACC-01 (CLI) — 2 command(s): 2 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2815 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-01
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1601.C464
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.969B.BCE3
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6491.511B
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.63EE.87C1
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 00D0.BC91.947D
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-01#  (mode: enable)
+
+ACC-02 (CLI) — 2 command(s): 2 ok
+(console primed: answered the initial dialog / Press RETURN)
+
+> enable    [ok]
+
+ACC-02#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2586 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-02
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.8580.A669
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1718.B754
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0010.1104.29ED
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6464.30CA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-02#  (mode: enable)
+
+ACC-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-01#show port-security interface FastEthernet0/13    [ok]
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6491.511B:20
+Security Violation Count   : 0
+
+ACC-01#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  10    0002.1601.C464    SecureSticky                  Fa0/1        -
+  30    0001.969B.BCE3    SecureSticky                  Fa0/7        -
+  20    0001.6491.511B    SecureSticky                  Fa0/13       -
+  10    0001.63EE.87C1    SecureSticky                  Fa0/14       -
+  50    00D0.BC91.947D    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-01#  (mode: enable)
+
+{"peer":{"device":"ACC-01","port":"FastEthernet0/13"},"local_free":true,"peer_free":true,"verified":true,"cable":"straight","summary":"✅ Link PC-B03-GV/FastEthernet0 <-> ACC-01/FastEthernet0/13 deleted (verified on both ends)."}
+
+{"peer":{"device":"ACC-02","port":"FastEthernet0/19"},"local_free":true,"peer_free":true,"verified":true,"cable":"straight","summary":"✅ Link PC-B08-OPS/FastEthernet0 <-> ACC-02/FastEthernet0/19 deleted (verified on both ends)."}
+
+Link created: PC-B08-OPS/FastEthernet0 <--[straight]--> ACC-01/FastEthernet0/13
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":11,"sim_time":2379946,"summary":"Simulation mode. 11 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":11,"frames_after":336,"sim_time":2383582,"current_index":334,"action":"forward","steps":100,"summary":"forward x100 — 336 frame(s) in the event list (before 11)."}
+
+{"simulation_mode":true,"frames_before":336,"frames_after":562,"sim_time":2387059,"current_index":555,"action":"forward","steps":100,"summary":"forward x100 — 562 frame(s) in the event list (before 336)."}
+
+{"simulation_mode":true,"frames_before":562,"frames_after":818,"sim_time":2390588,"current_index":817,"action":"forward","steps":100,"summary":"forward x100 — 818 frame(s) in the event list (before 562)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2390588,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+PC-B08-OPS (Command Prompt) — 1 command(s): 1 ok
+
+> ping -n 1 10.24.50.1    [ok]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+Request timed out.
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 1, Received = 0, Lost = 1 (100% loss),
+
+Final prompt: C:\>  (mode: user)
+
+ACC-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-01#show port-security interface FastEthernet0/13    [ok]
+Port Security              : Enabled
+Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6464.30CA:20
+Security Violation Count   : 1
+
+ACC-01#show interfaces FastEthernet0/13    [ok]
+FastEthernet0/13 is down, line protocol is down (err-disabled)
+  Hardware is Lance, address is 00e0.a30a.8a0d (bia 00e0.a30a.8a0d)
+ BW 100000 Kbit, DLY 100 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 00:04:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+Final prompt: ACC-01#  (mode: enable)
+
+{"peer":{"device":"ACC-01","port":"FastEthernet0/13"},"local_free":true,"peer_free":true,"verified":true,"cable":"straight","summary":"✅ Link PC-B08-OPS/FastEthernet0 <-> ACC-01/FastEthernet0/13 deleted (verified on both ends)."}
+
+Link created: PC-B03-GV/FastEthernet0 <--[straight]--> ACC-01/FastEthernet0/13
+
+Link created: PC-B08-OPS/FastEthernet0 <--[straight]--> ACC-02/FastEthernet0/19
+
+ACC-01 (CLI) — 6 command(s): 6 ok
+
+> enable    [ok]
+
+ACC-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-01(config)#interface FastEthernet0/13    [ok]
+
+ACC-01(config-if)#shutdown    [ok]
+%LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+
+ACC-01(config-if)#no shutdown    [ok]
+
+ACC-01(config-if)#end    [ok]
+
+Final prompt: ACC-01#  (mode: enable)
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+{"before":false,"after":true,"frames":11,"sim_time":2447479,"summary":"Simulation mode. 11 frame(s) in the event list."}
+
+{"simulation_mode":true,"frames_before":11,"frames_after":407,"sim_time":2450904,"current_index":406,"action":"forward","steps":100,"summary":"forward x100 — 407 frame(s) in the event list (before 11)."}
+
+{"simulation_mode":true,"frames_before":407,"frames_after":703,"sim_time":2454126,"current_index":702,"action":"forward","steps":100,"summary":"forward x100 — 703 frame(s) in the event list (before 407)."}
+
+{"simulation_mode":true,"frames_before":703,"frames_after":964,"sim_time":2458148,"current_index":963,"action":"forward","steps":100,"summary":"forward x100 — 964 frame(s) in the event list (before 703)."}
+
+{"simulation_mode":true,"frames_before":964,"frames_after":1271,"sim_time":2461924,"current_index":1270,"action":"forward","steps":100,"summary":"forward x100 — 1271 frame(s) in the event list (before 964)."}
+
+{"simulation_mode":true,"frames_before":1271,"frames_after":1534,"sim_time":2465926,"current_index":1532,"action":"forward","steps":100,"summary":"forward x100 — 1534 frame(s) in the event list (before 1271)."}
+
+{"before":true,"after":false,"frames":0,"sim_time":2465926,"summary":"Realtime mode. 0 frame(s) in the event list."}
+
+ACC-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-01#show port-security interface FastEthernet0/13    [ok]
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6491.511B:20
+Security Violation Count   : 0
+
+ACC-01#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  10    0002.1601.C464    SecureSticky                  Fa0/1        -
+  30    0001.969B.BCE3    SecureSticky                  Fa0/7        -
+  20    0001.6491.511B    SecureSticky                  Fa0/13       -
+  10    0001.63EE.87C1    SecureSticky                  Fa0/14       -
+  50    00D0.BC91.947D    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-01#  (mode: enable)
+
+ACC-02 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-02#show port-security interface FastEthernet0/19    [ok]
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6464.30CA:50
+Security Violation Count   : 0
+
+ACC-02#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  40    000C.8580.A669    SecureSticky                  Fa0/1        -
+  30    0002.1718.B754    SecureSticky                  Fa0/7        -
+  20    0010.1104.29ED    SecureSticky                  Fa0/13       -
+  50    0001.6464.30CA    SecureSticky                  Fa0/19       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-02#  (mode: enable)
+
+ACC-01 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-01#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2815 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-01
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1601.C464
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.969B.BCE3
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6491.511B
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.63EE.87C1
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 00D0.BC91.947D
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-01#  (mode: enable)
+
+ACC-02 (CLI) — 2 command(s): 2 ok
+
+> enable    [ok]
+
+ACC-02#show running-config    [ok]
+Building configuration...
+
+Current configuration : 2586 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ACC-02
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000C.8580.A669
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0002.1718.B754
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0010.1104.29ED
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 0001.6464.30CA
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,50,999
+ switchport mode trunk
+ switchport nonegotiate
+ speed 1000
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+Final prompt: ACC-02#  (mode: enable)
+
+PC-B03-VPK (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:63FF:FEEE:87C1
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.203
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.63EE.87C1
+   Link-local IPv6 Address.........: FE80::201:63FF:FEEE:87C1
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.10.203
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.10.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-74-34-90-72-00-01-63-EE-87-C1
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.0C2C.E286
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-74-34-90-72-00-01-63-EE-87-C1
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.10.1    [ok]
+Pinging 10.24.10.1 with 32 bytes of data:
+
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.10.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.10.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B03-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B03-VPK","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+http://10.24.70.10/index.html
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B03-GV (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:64FF:FE91:511B
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.103
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.6491.511B
+   Link-local IPv6 Address.........: FE80::201:64FF:FE91:511B
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.20.103
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.20.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-47-0A-49-34-00-01-64-91-51-1B
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 00E0.F9E1.7652
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-47-0A-49-34-00-01-64-91-51-1B
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.20.1    [ok]
+Pinging 10.24.20.1 with 32 bytes of data:
+
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.20.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.20.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B03-GV","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B03-GV","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+HTTP denied case for PC-B03-GV
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (230 match(es))
+
+PC-B03-GV → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (242 match(es))
+
+Positive control after denial for PC-B03-VPK
+
+{"device":"PC-B03-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+PC-B08-OPS (Command Prompt) — 5 command(s): 5 ok
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::201:64FF:FE64:30CA
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.108
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ipconfig /all    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0001.6464.30CA
+   Link-local IPv6 Address.........: FE80::201:64FF:FE64:30CA
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.50.108
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.50.1
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-80-A8-90-DA-00-01-64-64-30-CA
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Physical Address................: 0090.2B9E.AADA
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+   DHCP Servers....................: 0.0.0.0
+   DHCPv6 IAID.....................: 
+   DHCPv6 Client DUID..............: 00-01-00-01-80-A8-90-DA-00-01-64-64-30-CA
+   DNS Servers.....................: ::
+                                     10.24.60.10
+
+C:\>ping -n 2 10.24.50.1    [ok]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+Reply from 10.24.50.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>nslookup dlu.edu.vn    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   dlu.edu.vn
+Address:   10.24.60.10
+
+C:\>nslookup test.com    [ok]
+Server: [10.24.60.10]
+Address:  10.24.60.10
+
+Non-authoritative answer:
+Name:   test.com
+Address:   198.51.100.10
+
+Final prompt: C:\>  (mode: user)
+
+http://dlu.edu.vn/
+{"device":"PC-B08-OPS","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+http://test.com/
+{"device":"PC-B08-OPS","url":"http://test.com/","html_bytes":155,"text":"DLU\nXin chào Internet, bạn đã truy cập Internet thành công"}
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (242 match(es))
+
+PC-B08-OPS → http://10.24.70.10/index.html: no answer within 10s (right IP/DNS? HTTP on at the server? is there a route?).
+
+    10 deny ip any 10.24.70.0 0.0.0.255 (254 match(es))
+
+{"device":"PC-B03-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}

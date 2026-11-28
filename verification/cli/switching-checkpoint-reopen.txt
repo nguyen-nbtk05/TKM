@@ -1,0 +1,23 @@
+Project saved to /home/nora/Projects/TKM/packet-tracer/campus-dlu-working.pkt (249595 bytes).
+
+Source and verification copy SHA-256 ca565cdcebdc65001240cd9aed4d8d6cb4797f194f10d4a304c83e38792648c6
+
+Project opened: /tmp/tkm-p3-rwd4vn6o/campus-switching.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+
+{"found":true,"saved_filename":"/tmp/tkm-p3-rwd4vn6o/campus-switching.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /tmp/tkm-p3-rwd4vn6o/campus-switching.pkt."}
+
+{"ok":true,"fast_forwarded":true,"simulation_mode":false,"summary":"PT's clock moved ahead: links cabled moments ago are past STP."}
+
+DEVICES:52|LINKS:60
+
+All 60 cable type/port/peer pairs matched the P2 baseline.
+
+The reopened switch outputs reproduced all 36 sticky MAC/VLAN/access-port entries, all native-999 trunk endpoint rows and the LACP SU/P member rows recorded prior to saving. See p3-switching-live.txt and p3-switching-reopened.txt.
+
+Final working session after service regression completed on the verification copy. The diagnostic ICMP PDU and port fault tests stayed on that copy.
+Project opened: /home/nora/Projects/TKM/packet-tracer/campus-dlu-working.pkt (fileOpen returned 0). Devices on the canvas: 52 before → 52 now.
+{"found":true,"saved_filename":"/home/nora/Projects/TKM/packet-tracer/campus-dlu-working.pkt","pt_version":"9.0.1.0858","description":"","devices":52,"links":60,"updated_description":false,"summary":"52 device(s), 60 link(s). File: /home/nora/Projects/TKM/packet-tracer/campus-dlu-working.pkt."}
+ca565cdcebdc65001240cd9aed4d8d6cb4797f194f10d4a304c83e38792648c6  packet-tracer/campus-dlu-working.pkt
+ca565cdcebdc65001240cd9aed4d8d6cb4797f194f10d4a304c83e38792648c6  packet-tracer/checkpoints/campus-switching.pkt
+
+All 60 network links on return matched the initial Campus endpoint/port/cable mapping.

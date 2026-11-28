@@ -1,0 +1,304 @@
+P5 | SEC-01/02 and the management HTTP decision for each restricted source | 2026-11-25
+
+Cisco Packet Tracer 9.0.1.0858, exact reopened campus-dlu.pkt SHA-256 dfaccd364970ace9c11eeb603f2f07b79647aed30f5f4b8e5c45dd6cb49ede57
+
+One source per negative test. CORE-01 inbound deny counter samples are taken immediately before and after. PC IP, working gateway, DNS and the assigned website controls are recorded in p5-campus-c1.txt and p5-campus-c2.txt. The first and last controls load the actual protected HTTP service on authorized PCs.
+
+{"control":"before","source":"PC-A1-AUTH","pass":true}
+
+PC-A1-AUTH http://dlu.edu.vn/
+{"device":"PC-A1-AUTH","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+PC-A1-AUTH http://10.24.70.10/index.html
+{"device":"PC-A1-AUTH","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
+
+{"source":"PC-LIB-PUBLIC","pass":true,"reached":false,"before":0,"after":12,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255
+PC-LIB-PUBLIC http://10.24.70.10/index.html
+PC-LIB-PUBLIC → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (12 match(es))
+
+{"source":"PC-B03-GV","pass":true,"reached":false,"before":12,"after":24,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (12 match(es))
+PC-B03-GV http://10.24.70.10/index.html
+PC-B03-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (24 match(es))
+
+{"source":"PC-B04-OPS","pass":true,"reached":false,"before":24,"after":36,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (24 match(es))
+PC-B04-OPS http://10.24.70.10/index.html
+PC-B04-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (36 match(es))
+
+{"source":"PC-B05-LAB","pass":true,"reached":false,"before":36,"after":48,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (36 match(es))
+PC-B05-LAB http://10.24.70.10/index.html
+PC-B05-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (48 match(es))
+
+{"source":"PC-B06-SV","pass":true,"reached":false,"before":48,"after":60,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (48 match(es))
+PC-B06-SV http://10.24.70.10/index.html
+PC-B06-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (60 match(es))
+
+{"source":"PC-B07-GV","pass":true,"reached":false,"before":60,"after":72,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (60 match(es))
+PC-B07-GV http://10.24.70.10/index.html
+PC-B07-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (72 match(es))
+
+{"source":"PC-B08-OPS","pass":true,"reached":false,"before":72,"after":83,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (72 match(es))
+PC-B08-OPS http://10.24.70.10/index.html
+PC-B08-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (83 match(es))
+
+{"source":"PC-B09-LAB","pass":true,"reached":false,"before":84,"after":95,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (84 match(es))
+PC-B09-LAB http://10.24.70.10/index.html
+PC-B09-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (95 match(es))
+
+{"source":"PC-B10-SV","pass":true,"reached":false,"before":96,"after":107,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (96 match(es))
+PC-B10-SV http://10.24.70.10/index.html
+PC-B10-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (107 match(es))
+
+{"source":"PC-B11-GV","pass":true,"reached":false,"before":108,"after":120,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (108 match(es))
+PC-B11-GV http://10.24.70.10/index.html
+PC-B11-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (120 match(es))
+
+{"source":"PC-B12-OPS","pass":true,"reached":false,"before":120,"after":132,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (120 match(es))
+PC-B12-OPS http://10.24.70.10/index.html
+PC-B12-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (132 match(es))
+
+{"source":"PC-B13-LAB","pass":true,"reached":false,"before":132,"after":135,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (132 match(es))
+PC-B13-LAB http://10.24.70.10/index.html
+PC-B13-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (132 match(es))
+Retry PC-B13-LAB http://10.24.70.10/index.html
+PC-B13-LAB → http://10.24.70.10/index.html: no answer within 22s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (135 match(es))
+
+{"source":"PC-B14-SV","pass":true,"reached":false,"before":137,"after":140,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (137 match(es))
+PC-B14-SV http://10.24.70.10/index.html
+PC-B14-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (140 match(es))
+
+{"source":"PC-B15-GV","pass":true,"reached":false,"before":140,"after":144,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (140 match(es))
+PC-B15-GV http://10.24.70.10/index.html
+PC-B15-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (144 match(es))
+
+{"source":"PC-B16-OPS","pass":true,"reached":false,"before":144,"after":149,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (144 match(es))
+PC-B16-OPS http://10.24.70.10/index.html
+PC-B16-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (149 match(es))
+
+{"source":"PC-B17-LAB","pass":true,"reached":false,"before":153,"after":160,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (153 match(es))
+PC-B17-LAB http://10.24.70.10/index.html
+PC-B17-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (160 match(es))
+
+{"source":"PC-B18-SV","pass":true,"reached":false,"before":161,"after":163,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (161 match(es))
+PC-B18-SV http://10.24.70.10/index.html
+PC-B18-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (163 match(es))
+
+{"source":"PC-B19-GV","pass":true,"reached":false,"before":165,"after":167,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (165 match(es))
+PC-B19-GV http://10.24.70.10/index.html
+PC-B19-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (167 match(es))
+
+{"source":"PC-B20-OPS","pass":true,"reached":false,"before":168,"after":175,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (168 match(es))
+PC-B20-OPS http://10.24.70.10/index.html
+PC-B20-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (175 match(es))
+
+{"source":"PC-B21-LAB","pass":true,"reached":false,"before":175,"after":186,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (175 match(es))
+PC-B21-LAB http://10.24.70.10/index.html
+PC-B21-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (186 match(es))
+
+{"source":"PC-B22-SV","pass":true,"reached":false,"before":186,"after":209,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (186 match(es))
+PC-B22-SV http://10.24.70.10/index.html
+PC-B22-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (186 match(es))
+Retry PC-B22-SV http://10.24.70.10/index.html
+PC-B22-SV → http://10.24.70.10/index.html: no answer within 22s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (209 match(es))
+
+{"source":"PC-B23-GV","pass":true,"reached":false,"before":209,"after":227,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (209 match(es))
+PC-B23-GV http://10.24.70.10/index.html
+PC-B23-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (227 match(es))
+
+{"source":"PC-B24-OPS","pass":true,"reached":false,"before":231,"after":250,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (231 match(es))
+PC-B24-OPS http://10.24.70.10/index.html
+PC-B24-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (250 match(es))
+
+{"source":"PC-B25-LAB","pass":true,"reached":false,"before":253,"after":267,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (253 match(es))
+PC-B25-LAB http://10.24.70.10/index.html
+PC-B25-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (267 match(es))
+
+{"source":"PC-B26-SV","pass":true,"reached":false,"before":269,"after":273,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (269 match(es))
+PC-B26-SV http://10.24.70.10/index.html
+PC-B26-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (273 match(es))
+
+{"source":"PC-B27-GV","pass":true,"reached":false,"before":273,"after":284,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (273 match(es))
+PC-B27-GV http://10.24.70.10/index.html
+PC-B27-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (284 match(es))
+
+{"source":"PC-B28-OPS","pass":true,"reached":false,"before":285,"after":289,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (285 match(es))
+PC-B28-OPS http://10.24.70.10/index.html
+PC-B28-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (289 match(es))
+
+{"source":"PC-B29-LAB","pass":true,"reached":false,"before":295,"after":304,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (295 match(es))
+PC-B29-LAB http://10.24.70.10/index.html
+PC-B29-LAB → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (304 match(es))
+
+{"source":"PC-B30-SV","pass":true,"reached":false,"before":306,"after":307,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (306 match(es))
+PC-B30-SV http://10.24.70.10/index.html
+PC-B30-SV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (307 match(es))
+
+{"source":"PC-B31-GV","pass":true,"reached":false,"before":307,"after":317,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (307 match(es))
+PC-B31-GV http://10.24.70.10/index.html
+PC-B31-GV → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (317 match(es))
+
+{"source":"PC-B32-OPS","pass":true,"reached":false,"before":317,"after":329,"normalPath":true}
+    10 deny ip any 10.24.70.0 0.0.0.255 (317 match(es))
+PC-B32-OPS http://10.24.70.10/index.html
+PC-B32-OPS → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (329 match(es))
+
+{"source":"SRV-DMZ","pass":true,"reached":false,"before":349,"after":356,"normalPath":true}
+SRV-DMZ (Command Prompt) — 3 command(s): 1 ok, 2 TIMEOUT
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::202:16FF:FE15:3139
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.24.60.10
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.24.60.1
+
+C:\>ping -n 2 10.24.60.1    [TIMEOUT]
+Pinging 10.24.60.1 with 32 bytes of data:
+
+Reply from 10.24.60.1: bytes=32 time=44ms TTL=255
+
+Ping statistics for 10.24.60.1:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 44ms, Maximum = 44ms, Average = 44ms
+
+Control-C
+^C
+  ↳ aborted after 27s without the prompt coming back
+
+C:\>ping -n 2 10.24.30.106    [TIMEOUT]
+Pinging 10.24.30.106 with 32 bytes of data:
+
+Reply from 10.24.30.106: bytes=32 time=24ms TTL=127
+
+Ping statistics for 10.24.30.106:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 24ms, Maximum = 24ms, Average = 24ms
+
+Control-C
+^C
+  ↳ aborted after 27s without the prompt coming back
+
+Final prompt: C:\>  (mode: user)
+    10 deny ip any 10.24.70.0 0.0.0.255 (349 match(es))
+SRV-DMZ http://10.24.70.10/index.html
+SRV-DMZ → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (356 match(es))
+
+{"source":"SRV-INTERNET","pass":true,"reached":false,"before":382,"after":385,"normalPath":true}
+SRV-INTERNET (Command Prompt) — 3 command(s): 2 ok, 1 TIMEOUT
+
+> ipconfig    [ok]
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::260:5CFF:FEC8:5931
+   IPv6 Address....................: ::
+   IPv4 Address....................: 198.51.100.10
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     198.51.100.1
+
+C:\>ping -n 2 198.51.100.1    [ok]
+Pinging 198.51.100.1 with 32 bytes of data:
+
+Reply from 198.51.100.1: bytes=32 time=10ms TTL=255
+Reply from 198.51.100.1: bytes=32 time=8ms TTL=255
+
+Ping statistics for 198.51.100.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 8ms, Maximum = 10ms, Average = 9ms
+
+C:\>ping -n 2 10.24.30.106    [TIMEOUT]
+Pinging 10.24.30.106 with 32 bytes of data:
+
+Reply from 10.24.30.106: bytes=32 time=96ms TTL=126
+
+Ping statistics for 10.24.30.106:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 96ms, Maximum = 96ms, Average = 96ms
+
+Control-C
+^C
+  ↳ aborted after 27s without the prompt coming back
+
+Final prompt: C:\>  (mode: user)
+    10 deny ip any 10.24.70.0 0.0.0.255 (382 match(es))
+SRV-INTERNET http://10.24.70.10/index.html
+SRV-INTERNET → http://10.24.70.10/index.html: no answer within 9s (right IP/DNS? HTTP on at the server? is there a route?).
+    10 deny ip any 10.24.70.0 0.0.0.255 (385 match(es))
+
+{"control":"after","source":"PC-B27-VPK","pass":true}
+PC-B27-VPK http://dlu.edu.vn/
+{"device":"PC-B27-VPK","url":"http://dlu.edu.vn/","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+PC-B27-VPK http://10.24.70.10/index.html
+{"device":"PC-B27-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}

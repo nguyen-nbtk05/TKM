@@ -1,0 +1,177 @@
+P2 live prototype observations, Packet Tracer 9.0.1.0858, 2026-11-24.
+Source projects: campus-prototype-working.pkt and explicitly named diagnostic/recovery checkpoints. Final accepted prototype is pending PRO-09. Runtime output is retained unmodified. Initial failures and successful retries are distinct records.
+
+p2port-security-checkpoint
+Project saved to /home/nora/Projects/TKM/packet-tracer/checkpoints/campus-prototype-pre-port-security.pkt (127069 bytes).
+
+p2portsecurity-before
+ACC-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-01#show port-security interface FastEthernet0/13    [ok]
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6491.511B:20
+Security Violation Count   : 0
+
+ACC-01#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  10    0002.1601.C464    SecureSticky                  Fa0/1        -
+  20    0001.6491.511B    SecureSticky                  Fa0/13       -
+  10    0001.63EE.87C1    SecureSticky                  Fa0/14       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2portsecurity-unlink-PC-B03-GV
+{"peer":{"device":"ACC-01","port":"FastEthernet0/13"},"local_free":true,"peer_free":true,"verified":true,"cable":"straight","summary":"✅ Link PC-B03-GV/FastEthernet0 <-> ACC-01/FastEthernet0/13 deleted (verified on both ends)."}
+
+p2portsecurity-unlink-PC-B08-OPS
+{"peer":{"device":"ACC-02","port":"FastEthernet0/19"},"local_free":true,"peer_free":true,"verified":true,"cable":"straight","summary":"✅ Link PC-B08-OPS/FastEthernet0 <-> ACC-02/FastEthernet0/19 deleted (verified on both ends)."}
+
+p2portsecurity-testlink
+Link created: PC-B08-OPS/FastEthernet0 <--[straight]--> ACC-01/FastEthernet0/13
+
+p2portsecurity-provoke
+PC-B08-OPS (Command Prompt) — 1 command(s): 1 TIMEOUT
+
+> ping -n 1 10.24.50.1    [TIMEOUT]
+Pinging 10.24.50.1 with 32 bytes of data:
+
+
+Ping statistics for 10.24.50.1:
+    Packets: Sent = 1, Received = 0, Lost = 1 (100% loss),
+
+Control-C
+^C
+  ↳ aborted after 12s without the prompt coming back
+
+Final prompt: C:\>  (mode: user)
+
+p2portsecurity-violation
+ACC-01 (CLI) — 3 command(s): 3 ok
+
+> enable    [ok]
+
+ACC-01#show port-security interface FastEthernet0/13    [ok]
+Port Security              : Enabled
+Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6464.30CA:20
+Security Violation Count   : 1
+
+ACC-01#show interfaces FastEthernet0/13    [ok]
+FastEthernet0/13 is down, line protocol is down (err-disabled)
+  Hardware is Lance, address is 00e0.a30a.8a0d (bia 00e0.a30a.8a0d)
+ BW 100000 Kbit, DLY 100 usec,
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is off, output flow-control is off
+  ARP type: ARPA, ARP Timeout 00:04:00
+  Last input 00:00:08, output 00:00:05, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue :0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     956 packets input, 193351 bytes, 0 no buffer
+     Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     2357 packets output, 263570 bytes, 0 underruns
+     0 output errors, 0 collisions, 10 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2portsecurity-remove-testlink
+{"peer":{"device":"ACC-01","port":"FastEthernet0/13"},"local_free":true,"peer_free":true,"verified":true,"cable":"straight","summary":"✅ Link PC-B08-OPS/FastEthernet0 <-> ACC-01/FastEthernet0/13 deleted (verified on both ends)."}
+
+p2portsecurity-restorelink-PC-B03-GV
+Link created: PC-B03-GV/FastEthernet0 <--[straight]--> ACC-01/FastEthernet0/13
+
+p2portsecurity-restorelink-PC-B08-OPS
+Link created: PC-B08-OPS/FastEthernet0 <--[straight]--> ACC-02/FastEthernet0/19
+
+p2portsecurity-recovered
+ACC-01 (CLI) — 8 command(s): 8 ok
+
+> enable    [ok]
+
+ACC-01#configure terminal    [ok]
+Enter configuration commands, one per line.  End with CNTL/Z.
+
+ACC-01(config)#interface FastEthernet0/13    [ok]
+
+ACC-01(config-if)#shutdown    [ok]
+%LINK-5-CHANGED: Interface FastEthernet0/13, changed state to administratively down
+
+ACC-01(config-if)#no shutdown    [ok]
+
+ACC-01(config-if)#end    [ok]
+
+ACC-01#show port-security interface FastEthernet0/13    [ok]
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0001.6464.30CA:20
+Security Violation Count   : 0
+
+ACC-01#show port-security address    [ok]
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)
+----    -----------       ----                          -----   -------------
+  10    0002.1601.C464    SecureSticky                  Fa0/1        -
+  20    0001.6491.511B    SecureSticky                  Fa0/13       -
+  10    0001.63EE.87C1    SecureSticky                  Fa0/14       -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 1024
+
+Final prompt: ACC-01#  (mode: enable)
+
+p2portsecurity-gv-regression
+{"device":"PC-B03-GV","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2portsecurity-vpk-fresh-http://dlu.edu.vn/index.html
+{"device":"PC-B03-VPK","url":"http://dlu.edu.vn/index.html","html_bytes":146,"text":"DLU\nXin chào DLU - Bạn đang học môn thiết kế mạng"}
+
+p2portsecurity-vpk-fresh-http://10.24.70.10/index.html
+{"device":"PC-B03-VPK","url":"http://10.24.70.10/index.html","html_bytes":132,"text":"DLU\nDLU - Hệ thống quản trị đại học"}
